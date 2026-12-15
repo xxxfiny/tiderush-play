@@ -1348,24 +1348,87 @@ kbd {
   }
 }
 
-/* Multi-track selector, live race rank, dual nitro pips, and podium standings. */
+/* Menu stamina/score strip + 5-zone unlockable tracks. */
+#menuStatus {
+  display: flex;
+  align-items: center;
+  gap: 0.42em;
+  margin-bottom: 0.45em;
+  font-size: 0.82em;
+}
+.stPill,
+.scPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28em;
+  padding: 0.34em 0.68em;
+  border-radius: 999px;
+  background: #042845d9;
+  border: 1px solid #97f2ff55;
+  color: #dffaff;
+  font-weight: 700;
+}
+.stPill svg {
+  width: 1em;
+  height: 1em;
+  color: #77ffea;
+}
+.scPill svg {
+  width: 1em;
+  height: 1em;
+  color: #ffe27c;
+}
+.stPill b,
+.scPill b {
+  font-family: var(--num);
+  color: #fff6c2;
+}
+.eatMini {
+  margin-left: auto;
+  padding: 0.34em 0.72em;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #b2fff0, #59e2d2);
+  color: #053548;
+  font-weight: 800;
+  font-size: 0.96em;
+}
+#menuBuff {
+  margin-bottom: 0.38em;
+  padding: 0.26em 0.72em;
+  border-radius: 999px;
+  background: #4e2b5cd4;
+  border: 1px solid #ffbdf088;
+  color: #ffe9fa;
+  font-size: 0.78em;
+  font-weight: 700;
+  text-align: center;
+}
 .tracks {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.38em;
-  padding: 0.3em;
+  gap: 0.32em;
+  padding: 0.28em;
   border: 1px solid #a9f7ff6e;
   border-radius: 1.05em;
   background: linear-gradient(130deg, #063652eb, #041f40eb);
   box-shadow: 0 4px 16px #00182c44;
 }
+.tracks .wideTrack {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+.tracks button.locked {
+  opacity: 0.68;
+}
 .tracks button {
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: 0.14em;
-  padding: 0.48em 0.72em;
-  border-radius: 0.76em;
+  gap: 0.12em;
+  padding: 0.42em 0.66em;
+  border-radius: 0.72em;
   color: #e6faff;
   background: #ffffff08;
   border: 1px solid transparent;
@@ -1373,6 +1436,15 @@ kbd {
     color 0.18s,
     background-color 0.18s,
     border-color 0.18s;
+}
+.tracks #jellybay svg {
+  color: #ffa6f0;
+}
+.tracks #jellybay[aria-pressed='true'] {
+  background: linear-gradient(150deg, #ffd4f8, #9ae5ff);
+}
+.tracks #jellybay[aria-pressed='true'] svg {
+  color: #5c1f63;
 }
 .tracks .tName {
   display: inline-flex;
@@ -1809,6 +1881,272 @@ body[data-view='home'] #guide {
 #openGoals {
   position: relative;
 }
+.staminaPill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34em;
+  margin-left: auto;
+  padding: 0.48em 0.8em;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #165e69de, #073348e6);
+  border: 1px solid #8efce477;
+  color: #e9ffff;
+  font-size: 0.92em;
+  font-weight: 700;
+  pointer-events: auto;
+}
+.staminaPill svg {
+  width: 0.96em;
+  height: 0.96em;
+  color: #7dffea;
+}
+.staminaPill b {
+  font-family: var(--num);
+  color: #a8fff0;
+}
+.staminaPill span {
+  font-size: 0.88em;
+  color: #ffe891;
+}
+.appealPill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36em;
+  padding: 0.48em 0.85em;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #105574de, #063050e6);
+  border: 1px solid #9ef7ff77;
+  color: #e9ffff;
+  font-size: 0.92em;
+  font-weight: 700;
+  pointer-events: auto;
+}
+.appealPill svg {
+  width: 1em;
+  height: 1em;
+  color: #ffe37e;
+}
+.appealPill b {
+  font-family: var(--num);
+  color: #ffe891;
+}
+.appealPill span {
+  font-size: 0.88em;
+  color: #9bf9eb;
+}
+.appealPill[data-badge]:not([data-badge=''])::after {
+  content: attr(data-badge);
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 1.35em;
+  height: 1.35em;
+  border-radius: 50%;
+  background: linear-gradient(155deg, #fff3b0, #ff8d5c);
+  color: #2d1221;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.35em;
+  text-align: center;
+}
+#roomTabs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.42em;
+  margin-top: 0.48em;
+  z-index: 2;
+  pointer-events: none;
+}
+#roomTabs[hidden] {
+  display: none;
+}
+#roomTabs button {
+  pointer-events: auto;
+  padding: 0.38em 0.85em;
+  border-radius: 999px;
+  font-size: 0.86em;
+  font-weight: 700;
+  background: #042b47d2;
+  border: 1px solid #9df2ff55;
+  color: #d9f8ff;
+  backdrop-filter: blur(8px);
+}
+#roomTabs button[aria-pressed='true'] {
+  background: linear-gradient(145deg, #a7fff1, #5fe3da);
+  color: #053549;
+  border-color: #d7fff8;
+}
+#roomTabs button.locked {
+  opacity: 0.78;
+}
+#roomTabs button.tipBtn {
+  background: linear-gradient(150deg, #fff2a8, #ffb84d);
+  color: #2c1604;
+  border-color: #fff6c2;
+  font-weight: 850;
+}
+#kitchenSheet,
+#expandSheet {
+  width: min(93vw, 720px);
+  height: min(88dvh, 740px);
+  padding: 1.55em 1.56em 1.2em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85em;
+}
+#kitchenSummary,
+#expandSummary {
+  color: #aff9ed;
+  font-size: 0.95em;
+}
+#kitchenBody,
+#expandBody {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.72em;
+  padding-right: 4px;
+  touch-action: pan-y;
+}
+#kitchenBody h3,
+#expandBody h3 {
+  margin: 0.25em 0 0;
+  font-size: 1em;
+  color: #9bf9eb;
+  letter-spacing: 0.04em;
+}
+.ingBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.48em;
+}
+.ingChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28em;
+  padding: 0.36em 0.72em;
+  border-radius: 999px;
+  background: #0a3c56;
+  border: 1px solid #94f0ff44;
+  font-size: 0.88em;
+  color: #e7fbff;
+}
+.ingChip b {
+  font-family: var(--num);
+  color: #ffe88c;
+}
+.ingReq {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em;
+  margin-top: 0.25em;
+  color: #9ef0e6 !important;
+}
+.ingReq .lack {
+  color: #ff9c9c;
+}
+.expHero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8em;
+  padding: 0.9em 1.05em;
+  border-radius: 1em;
+  background: linear-gradient(135deg, #125878, #083956);
+  border: 1px solid #9df7ff55;
+}
+.expHero strong {
+  display: block;
+  font-size: 1.15em;
+  color: #ffe891;
+}
+.expHero small {
+  display: block;
+  margin-top: 0.2em;
+  color: #d3f5fc;
+  font-size: 0.86em;
+}
+.expHero button {
+  padding: 0.52em 1em;
+  border-radius: 0.8em;
+  font-size: 0.9em;
+}
+.expList {
+  display: grid;
+  gap: 0.52em;
+}
+.expCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85em;
+  padding: 0.82em 1em;
+  border-radius: 0.95em;
+  background: #0d445f;
+  border: 1px solid #aefaff28;
+}
+.expCard.ready {
+  border-color: #ffe28c99;
+  background: linear-gradient(135deg, #135d78, #0e4663);
+}
+.expCard.owned {
+  border-color: #84f5e466;
+}
+.expCard strong {
+  display: block;
+  font-size: 0.98em;
+}
+.expCard small {
+  display: block;
+  margin-top: 0.18em;
+  color: #b5e4ee;
+  font-size: 0.84em;
+}
+.expSide {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  flex-shrink: 0;
+}
+.expSide button {
+  padding: 0.48em 0.95em;
+  border-radius: 0.75em;
+  font-size: 0.88em;
+  background: #1c617e;
+  border: 1px solid transparent;
+}
+.setGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5em;
+}
+.setChip {
+  padding: 0.65em 0.85em;
+  border-radius: 0.85em;
+  background: #093750;
+  border: 1px solid #9df2ff22;
+}
+.setChip.on {
+  background: linear-gradient(135deg, #145e73, #0b4158);
+  border-color: #8ff7e799;
+}
+.setChip b {
+  display: block;
+  font-size: 0.92em;
+  color: #f0ffff;
+}
+.setChip small {
+  display: block;
+  margin-top: 0.16em;
+  font-size: 0.78em;
+  color: #9de2ec;
+}
 #homeEntry svg {
   color: var(--gold);
 }
@@ -1922,13 +2260,15 @@ body[data-view='haven'] #haven {
   font-weight: 800;
 }
 .purse {
-  margin-left: auto;
   gap: 1.13em;
   border-radius: 3em;
   padding: 0.57em 1em;
   background: #02233fd6;
   border: var(--rim);
   font-size: 1.11em;
+}
+.shopHead .purse {
+  margin-left: auto;
 }
 .purse span,
 .cost span {
@@ -2479,10 +2819,36 @@ body[data-view='haven'] #haven {
     font-size: 1.14em;
   }
   .bayTitle small {
-    font-size: 0.75em;
+    font-size: 0.72em;
+    white-space: nowrap;
   }
   .bayHeader {
-    gap: 0.5em;
+    gap: 0.32em;
+  }
+  .staminaPill,
+  .appealPill {
+    padding: 0.38em 0.56em;
+    font-size: 0.84em;
+  }
+  .staminaPill span,
+  .appealPill span {
+    display: none;
+  }
+  #roomTabs {
+    margin-top: 46px;
+  }
+  #lot {
+    margin-top: 6px;
+  }
+  .setGrid {
+    grid-template-columns: 1fr;
+  }
+  .expCard {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .expSide {
+    justify-content: flex-end;
   }
   .purse {
     padding: 0.49em 0.7em;
@@ -3278,11 +3644,18 @@ body[data-view='haven'] #warning {
       <h1 data-text="逐潮">逐潮</h1>
       <div class="wordmark"><i></i>TIDE RUSH<i></i></div>
     </div>
-    <div class="tracks" role="group" aria-label="选择赛道">
+    <div id="menuStatus">
+      <span class="stPill"><svg><use href="#boosticon"/></svg>体力 <b id="menuStamina">100/100</b></span>
+      <span class="scPill"><svg><use href="#cup"/></svg>积分 <b id="menuScore">0</b></span>
+      <button id="menuEat" class="eatMini" title="吃饭或做菜恢复体力">🍙 吃饭</button>
+    </div>
+    <div id="menuBuff" hidden></div>
+    <div class="tracks" role="group" aria-label="选择竞速海域">
       <button id="bay" aria-pressed="true"><span class="tName"><svg><use href="#wave"/></svg>珊瑚海湾</span><small>2.4 km · ★★</small></button>
-      <button id="trench" aria-pressed="false"><span class="tName"><svg><use href="#boosticon"/></svg>深渊海沟</span><small>3.2 km · ★★★</small></button>
-      <button id="temple" aria-pressed="false"><span class="tName"><svg><use href="#cup"/></svg>沉星回环</span><small>3.6 km · ★★★★</small></button>
-      <button id="daily" aria-pressed="false"><span class="tName"><svg><use href="#sparkIcon"/></svg>每日海潮</span><small>3.0 km · 限时</small></button>
+      <button id="jellybay" aria-pressed="false"><span class="tName"><svg><use href="#sparkIcon"/></svg>水母星湾</span><small data-sub="2.8 km · 水母群">2.8 km · 水母群</small></button>
+      <button id="daily" aria-pressed="false"><span class="tName"><svg><use href="#clock"/></svg>每日海潮</span><small data-sub="3.0 km · 限时">3.0 km · 限时</small></button>
+      <button id="trench" aria-pressed="false"><span class="tName"><svg><use href="#boosticon"/></svg>深渊海沟</span><small data-sub="3.2 km · ★★★">3.2 km · ★★★</small></button>
+      <button id="temple" class="wideTrack" aria-pressed="false"><span class="tName"><svg><use href="#cup"/></svg>沉星回环 · 终极海域</span><small data-sub="3.6 km · ★★★★ · 全机关">3.6 km · ★★★★ · 全机关</small></button>
     </div>
     <div class="route" id="route" aria-live="polite">2,400 m · 4人竞速 · 洋流加速带 · 弹跳水母</div>
     <button class="mainbtn" id="start" disabled><span id="loadLabel">加载中…</span><svg><use href="#go"/></svg></button>
@@ -3402,10 +3775,13 @@ body[data-view='haven'] #warning {
     <header class="bayHeader">
       <button id="exitBay" class="round" aria-label="返回主菜单" title="返回主菜单"><svg><use href="#return"/></svg></button>
     <div class="bayTitle"><strong id="homeTitle">海底家园</strong><small id="homeSave"></small></div>
+      <button data-open="kitchen" id="openKitchen" class="staminaPill" title="人鱼体力 · 餐厅与厨房"><svg><use href="#boosticon"/></svg><b id="havenStamina">100</b><span>厨房</span></button>
+      <button data-open="expand" id="openExpand" class="appealPill" title="家园人气与扩建"><svg><use href="#sparkIcon"/></svg><b id="appealVal">0</b><span>扩建</span></button>
       <div class="purse" id="funds" title="珍珠 · 彩贝"></div>
       <button data-open="goals" id="openGoals" class="round" aria-label="海潮目标" title="海潮目标"><svg><use href="#cup"/></svg></button>
       <button data-open="manual" class="round" aria-label="家园帮助" title="家园帮助"><svg><use href="#helpicon"/></svg></button>
     </header>
+    <div id="roomTabs" aria-label="切换房间"></div>
     <div id="lot" aria-label="家园地块"></div>
     <div id="cameraBar">
       <button id="toggleRoof" aria-pressed="false" title="显示屋顶">屋顶</button>
@@ -3471,6 +3847,14 @@ body[data-view='haven'] #warning {
           <button id="buyPlace" class="coralAction">兑换并摆放</button>
         </div>
       </div>
+      <div id="kitchenSheet" hidden>
+        <div class="shopHead"><h2>餐厅与贝壳厨房</h2><span id="kitchenSummary"></span><div id="kitchenMoney" class="purse"></div></div>
+        <div id="kitchenBody"></div>
+      </div>
+      <div id="expandSheet" hidden>
+        <div class="shopHead"><h2>扩建与经营</h2><span id="expandSummary"></span><div id="expandMoney" class="purse"></div></div>
+        <div id="expandBody"></div>
+      </div>
       <div id="goalsSheet" hidden>
         <div class="shopHead"><h2>海潮目标</h2><span id="goalsCount"></span><div id="goalsMoney" class="purse"></div></div>
         <div id="goalsList"></div>
@@ -3491,4 +3875,4 @@ body[data-view='haven'] #warning {
 </section>
 
 <div id="warning" role="alert" hidden></div>
-<script src="./tiderush-64287ea40f.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
+<script src="./tiderush-0add881be7.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
