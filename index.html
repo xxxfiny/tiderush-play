@@ -5,8 +5,8 @@
 <meta name="description" content="自由捏脸换装，游过 1,800 米海底赛道，收集珍珠和彩贝，亲手搭建自己的海底家园。支持键盘和触屏操作。">
 <meta property="og:title" content="逐潮 · Tide Rush｜海底竞速与家园">
 <meta property="og:description" content="从六套造型中挑选你的美人鱼，自由捏脸换装，挑战海底赛道，布置贝壳小屋。">
-<link rel="preload" href="./swimmer-14edbe8683.glb" as="fetch" crossorigin>
-<link rel="preload" href="./parts-d27bb8f085.glb" as="fetch" crossorigin>
+<link rel="preload" href="./swimmer-e7174e1e67.glb" as="fetch" crossorigin>
+<link rel="preload" href="./parts-dafe094838.glb" as="fetch" crossorigin>
 <link rel="icon" type="image/svg+xml" href="./fin.svg">
 <style>* {
   box-sizing: border-box;
@@ -2620,7 +2620,7 @@ body[data-view='haven'] #warning {
   overflow: hidden;
 }
 .studioRow .headshot {
-  background-image: url(./portraits-77532f5003.webp);
+  background-image: url(./portraits-049a8a81cd.webp);
   background-size: 300% 200%;
   background-repeat: no-repeat;
   display: block;
@@ -2654,8 +2654,14 @@ body[data-view='haven'] #warning {
   width: 100%;
   font-size: 0.91em;
 }
+.studioRow.portraits {
+  gap: 0.32em;
+}
 .portraits span {
   font-size: 0.8em;
+}
+.portraits [aria-pressed='true']:after {
+  transform: translate(20%, -20%) scale(0.74);
 }
 .cards [aria-pressed='true']:after,
 .portraits [aria-pressed='true']:after {
@@ -3179,4 +3185,4 @@ body[data-view='haven'] #warning {
 </section>
 
 <div id="warning" role="alert" hidden></div>
-<script src="./tiderush-2d2b99e605.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
+<script src="./tiderush-03e3092a87.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
