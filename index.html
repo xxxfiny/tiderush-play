@@ -1,0 +1,3182 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#04203d"><title>逐潮 · Tide Rush｜海底竞速与家园</title>
+<meta name="description" content="游过 1,800 米海底赛道，收集珍珠和彩贝，兑换家具，亲手搭建自己的海底家园。支持键盘和触屏操作。">
+<meta property="og:title" content="逐潮 · Tide Rush｜海底竞速与家园">
+<meta property="og:description" content="穿环续时，甩尾加速。把珍珠和彩贝带回小岛，布置属于你的海底小屋。">
+<link rel="preload" href="./swimmer-029e10cce5.glb" as="fetch" crossorigin>
+<link rel="preload" href="./parts-35627cd9a1.glb" as="fetch" crossorigin>
+<link rel="icon" type="image/svg+xml" href="./fin.svg">
+<style>* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: dark;
+  --cyan: #79fff5;
+  --gold: #ffe488;
+  --pad: clamp(18px, 3.1vw, 64px);
+  --top: clamp(17px, 3.8vh, 55px);
+  --bottom: clamp(22px, 5.6vh, 82px);
+  --num: 'Avenir Next', Arial, sans-serif;
+  --ui: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+}
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #032443;
+}
+body {
+  font: 500 16px var(--ui);
+  color: #f6ffff;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  font: inherit;
+  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  cursor: pointer;
+  border: 0;
+  color: inherit;
+  background: none;
+  padding: 0;
+  position: relative;
+  touch-action: none;
+  transition:
+    filter 0.18s,
+    background-color 0.18s,
+    transform 0.18s,
+    box-shadow 0.18s;
+  white-space: nowrap;
+}
+button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 5px;
+}
+button:hover {
+  filter: brightness(1.14);
+  transform: translateY(-2px);
+}
+button:active {
+  transform: scale(0.969);
+}
+svg:not(.crest) {
+  width: 1.31em;
+  height: 1.31em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.layer,
+#ocean,
+#cover,
+#wash,
+#spray,
+#flash {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#ocean {
+  display: block;
+}
+#spray,
+#flash {
+  z-index: 1;
+}
+#cover {
+  background: transparent;
+}
+#cover:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(1, 19, 48, 0.74), rgba(4, 35, 69, 0.22) 30%, transparent 58%),
+    linear-gradient(
+      0deg,
+      rgba(0, 17, 54, 0.53),
+      transparent 22%,
+      transparent 87%,
+      rgba(0, 23, 43, 0.11)
+    );
+}
+body:not([data-view='home']):not([data-view='help']) #cover,
+body[data-under='pause'] #cover {
+  display: none;
+}
+#flash {
+  opacity: 0;
+  background: radial-gradient(ellipse, transparent 45%, #55ffffab 100%);
+}
+#toolbar {
+  display: flex;
+  position: absolute;
+  z-index: 6;
+  right: var(--pad);
+  top: var(--top);
+  gap: 12px;
+}
+.round,
+.soft,
+.subtle {
+  border: 1px solid #bcf5ff79;
+  background: linear-gradient(140deg, #0d436798, #042449af);
+  box-shadow:
+    0 3px 14px #001a3a25,
+    inset 0 0 13px #53c6ff11;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.round:hover,
+.soft:hover {
+  background-color: #1c81a9;
+}
+.round {
+  height: 46px;
+  width: 46px;
+  border-radius: 50%;
+  font-size: 17px;
+}
+.soft {
+  border-radius: 13px;
+  height: 3.03em;
+  flex: 1;
+  letter-spacing: 0.055em;
+}
+.subtle {
+  font-size: 0.89em;
+  padding: 0.46em 1.12em;
+  border-radius: 20px;
+  background: #082f4863;
+  border-color: #b7f6ff50;
+  margin-top: 1.37em;
+  color: #c9f5ff;
+}
+#pause,
+.layer {
+  display: none;
+}
+body[data-view='home'] #menu,
+body[data-view='style'] #wardrobe,
+body:is([data-view='live'], [data-view='count']) #hud {
+  display: block;
+}
+body[data-view='help'] #how,
+body[data-view='pause'] #paused,
+body[data-view='over'] #finish,
+body:is([data-view='count'], [data-view='live']) #pause {
+  display: flex;
+}
+body:is([data-view='count'], [data-view='live']) #full {
+  display: none;
+}
+.layer {
+  z-index: 2;
+}
+.layer button {
+  pointer-events: auto;
+}
+.select,
+.outfits {
+  --w: min(28vw, 45vh, 500px);
+  position: absolute;
+  top: 50%;
+  width: var(--w);
+  left: 9vw;
+  transform: translateY(-50%);
+  font-size: clamp(14px, calc(var(--w) * 0.046), 23px);
+}
+.select {
+  margin-top: -0.6vh;
+}
+.logo {
+  position: relative;
+  width: 134%;
+  aspect-ratio: 2.1;
+  left: -18%;
+  margin-bottom: calc(var(--w) * 0.1);
+  filter: drop-shadow(0 0.095em 0.13em #004a8b) drop-shadow(0 0.34em 0.66em #04255385);
+}
+.crest {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+h1 {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  line-height: 1;
+  font: 1000 calc(var(--w) * 0.39) / 1 var(--ui);
+  margin: 0;
+  letter-spacing: -0.056em;
+  transform: translateX(-50%) skew(-12deg) scaleX(1.035) rotate(-2deg);
+  color: #067cbc;
+  white-space: nowrap;
+  -webkit-text-stroke: 0.066em #046dac;
+  filter: drop-shadow(0 0.037em #1f417c);
+}
+h1:before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  transform: translateY(-0.05em);
+  background: linear-gradient(174deg, #fff 51%, #a4fcff 74%, #62e9fb);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0.016em #f6ffff;
+}
+.wordmark {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.52em;
+  position: absolute;
+  white-space: nowrap;
+  bottom: 0.01em;
+  width: 100%;
+  font: italic 900 calc(var(--w) * 0.06) / 1.4 var(--num);
+  letter-spacing: 0.29em;
+  color: #fff7c4;
+  text-shadow: 0 0.12em 0.25em #093460;
+}
+.wordmark i {
+  display: block;
+  width: 1.63em;
+  height: 0.09em;
+  background: linear-gradient(90deg, transparent, #ffec97);
+  position: relative;
+}
+.wordmark i:last-child {
+  transform: rotate(180deg);
+  margin-left: -0.21em;
+}
+.wordmark i:after,
+.route b {
+  content: '';
+  display: inline-block;
+  width: 0.29em;
+  height: 0.29em;
+  background: #ffec98;
+  transform: rotate(45deg);
+}
+.wordmark i:after {
+  position: absolute;
+  right: 0;
+  top: -0.1em;
+}
+.route,
+.actions,
+#record,
+.dragHint,
+.area,
+.pearlCounter,
+.powerWrapper,
+.sub,
+.targets,
+.targets span,
+.amount,
+.rows > div,
+.stats,
+.road,
+.skid {
+  display: flex;
+  align-items: center;
+}
+.route {
+  justify-content: center;
+  gap: 0.89em;
+  letter-spacing: 0.075em;
+  text-shadow: 0 2px 5px #00112f;
+  font-size: 0.96em;
+  font-weight: 600;
+  margin-bottom: 1.18em;
+}
+.route svg {
+  color: var(--gold);
+  margin-right: -0.46em;
+}
+.route span {
+  font: 700 1.05em var(--num);
+  letter-spacing: 0.04em;
+}
+.mainbtn {
+  height: 2.82em;
+  width: 100%;
+  border-radius: 0.6em;
+  background: linear-gradient(165deg, #fff6af 0%, #ffe373 36%, #ffba43 98%);
+  border: 0.084em solid #fff4b7;
+  color: #123250;
+  box-shadow:
+    inset 0 0.09em 0 #ffffe27d,
+    0 4px 0 #bd732a,
+    0 0.31em 1.1em #062b5185,
+    0 0 1.7em #ffcf4340;
+  font-size: 1.48em;
+  font-weight: 900;
+  letter-spacing: 0.115em;
+  text-shadow: 0 1px #fff5cc99;
+  overflow: hidden;
+}
+.mainbtn:before {
+  content: '';
+  position: absolute;
+  inset: -35% -65%;
+  background: linear-gradient(96deg, transparent 44%, #ffffe16e 50%, transparent 56%);
+  transform: translateX(-60%) skew(-16deg);
+  animation: glide 5s infinite ease-in-out;
+}
+@keyframes glide {
+  30%,
+  100% {
+    transform: translateX(65%) skew(-16deg);
+  }
+}
+.mainbtn svg {
+  position: absolute;
+  right: 0.87em;
+  width: 1.05em;
+  height: 1.05em;
+}
+.actions {
+  margin-top: 1.23em;
+  gap: 0.79em;
+}
+#record {
+  position: absolute;
+  bottom: var(--bottom);
+  left: var(--pad);
+  gap: 0.78em;
+  color: #eaf9ff;
+  font-size: clamp(14px, 1.23vw, 21px);
+  text-shadow: 0 2px 7px #05172d;
+}
+#record svg {
+  color: var(--gold);
+}
+#record strong {
+  color: #fff;
+  font: italic 750 1.17em var(--num);
+  letter-spacing: 0.02em;
+}
+#wardrobe {
+  background:
+    linear-gradient(90deg, rgba(2, 20, 50, 0.92), #05264e9c 28%, transparent 53%),
+    linear-gradient(0deg, #0119348a, transparent 25%);
+}
+.back {
+  position: absolute;
+  top: var(--top);
+  left: var(--pad);
+}
+.outfits {
+  left: 7%;
+  --w: min(29vw, 45vh, 490px);
+}
+.eyebrow {
+  font: italic 800 0.78em var(--num);
+  letter-spacing: 0.22em;
+  color: var(--cyan);
+  line-height: 1.4;
+}
+h2 {
+  margin: 0.16em 0 0.54em;
+  font-size: 2.26em;
+  line-height: 1.21;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  transform: skew(-6deg);
+}
+#tops,
+#skins {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.58em;
+}
+.outfits {
+  --w: min(31vw, 54vh, 526px);
+  left: 6.8%;
+  font-size: clamp(13px, calc(var(--w) * 0.044), 23px);
+}
+.outfits h2 {
+  margin: 0.09em 0 0.52em;
+  font-size: 2.08em;
+}
+.group-title {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  line-height: 1.36;
+  margin-bottom: 0.52em;
+}
+.group-title h3 {
+  margin: 0;
+  font-size: 1em;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+}
+.group-title:after {
+  content: '';
+  flex: 1;
+  background: linear-gradient(90deg, #a9f2ff75, transparent);
+  height: 1px;
+  order: 1;
+}
+.group-title small {
+  order: 2;
+  color: #d2edff;
+  font-size: 0.77em;
+  text-shadow: 0 1px 5px #013056;
+}
+#tops {
+  margin-bottom: 1.06em;
+}
+.outfits .mainbtn {
+  height: 2.68em;
+  font-size: 1.33em;
+  margin-top: 1.12em;
+}
+.outfit {
+  display: flex;
+  flex-direction: column;
+  height: 6.82em;
+  border: 1px solid #9adefa63;
+  border-radius: 0.94em;
+  overflow: hidden;
+  padding: 0.38em 0.1em 0.52em;
+  gap: 0.28em;
+  background: linear-gradient(160deg, #114469df, #032544c9);
+  box-shadow: 0 4px 12px #00173526;
+}
+.outfit:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 39%, var(--light), transparent 70%);
+  opacity: 0.17;
+}
+.outfit[aria-pressed='true'] {
+  border-color: var(--light);
+  box-shadow:
+    inset 0 0 0 1px var(--light),
+    0 0 13px #00ebff25;
+}
+.outfit[aria-pressed='true']:before {
+  opacity: 0.43;
+}
+.sample {
+  display: block;
+  flex: none;
+  width: 4.48em;
+  height: 4.48em;
+  position: relative;
+  background: url('./swatches-e1c46d3ce0.png') no-repeat;
+  background-size: 300% 200%;
+  background-position: var(--column, 0%) var(--row, 0%);
+  filter: drop-shadow(0 0.13em 0.16em #011e43bf);
+}
+#skins .sample {
+  --row: 100%;
+  transform: rotate(-7deg) scale(0.96);
+}
+.outfit:nth-child(2) .sample {
+  --column: 50%;
+}
+.outfit:nth-child(3) .sample {
+  --column: 100%;
+}
+.outfit strong {
+  font-size: 0.86em;
+  font-weight: 650;
+  letter-spacing: 0.065em;
+  line-height: 1.22;
+  position: relative;
+  text-shadow: 0 2px 4px #00214a;
+}
+.outfit i {
+  position: absolute;
+  right: 0.34em;
+  top: 0.34em;
+  display: grid;
+  place-items: center;
+  background: var(--light);
+  color: #002448;
+  width: 1.07em;
+  height: 1.07em;
+  border-radius: 50%;
+}
+.outfit i svg {
+  width: 0.72em;
+  height: 0.72em;
+}
+.outfit[aria-pressed='false'] i {
+  visibility: hidden;
+}
+.dragHint {
+  position: absolute;
+  left: 64.9%;
+  bottom: var(--bottom);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  gap: 1.13em;
+  font-size: clamp(13px, min(1.24vw, 2.06vh), 20px);
+  letter-spacing: 0.055em;
+}
+.dragHint > span {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  color: #f0ffff;
+  text-shadow: 0 2px 4px #03214f;
+}
+.views {
+  display: flex;
+  background: #00284be3;
+  border: 1px solid #a7eeff80;
+  padding: 0.24em;
+  border-radius: 99px;
+  align-items: stretch;
+  box-shadow: 0 2px 16px #00244855;
+}
+.views button {
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 0.55em 1.12em;
+  border-radius: 99px;
+  line-height: 1.32;
+}
+.views button[aria-pressed='true'] {
+  color: #062744;
+  background: #8dffed;
+}
+#hud {
+  font-size: clamp(14px, 1.38vw, 26px);
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #00163094, transparent 21%, transparent 78%, #021b398a);
+  text-shadow: 0 2px 6px #00283e98;
+}
+.lap,
+.meter,
+.road,
+.pearlCounter,
+#charge,
+.skid,
+#bonus,
+#lesson,
+#countdown {
+  position: absolute;
+}
+.lap {
+  top: var(--top);
+  left: var(--pad);
+}
+.area {
+  gap: 0.56em;
+  letter-spacing: 0.065em;
+  font-weight: 700;
+  font-size: 0.9em;
+}
+.area b {
+  font: italic 850 0.91em var(--num);
+  padding: 0.15em 0.55em;
+  transform: skew(-8deg);
+  border-radius: 5px;
+  background: var(--cyan);
+  color: #07394d;
+  text-shadow: none;
+}
+.time {
+  font: italic 770 2.06em/1.24 var(--num);
+  letter-spacing: -0.026em;
+}
+#delta {
+  font-size: 0.78em;
+  font-weight: 700;
+}
+.road {
+  width: 30%;
+  top: calc(var(--top) + 0.5em);
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 0.62em;
+}
+.road b {
+  font: italic 800 1em var(--num);
+  width: 2.35em;
+}
+.road svg {
+  color: var(--gold);
+  width: 1.12em;
+}
+.line {
+  position: relative;
+  flex: 1;
+  height: 5px;
+  border-radius: 4px;
+  background: #05365099;
+  box-shadow: 0 0 0 1px #aaf6ff5c;
+}
+.line i,
+.line strong {
+  background: white;
+  position: absolute;
+  width: 0.54em;
+  height: 0.54em;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border-radius: 2px;
+  top: 50%;
+  left: 33.333%;
+  box-shadow: 0 0 5px #04568485;
+}
+.line i + i {
+  left: 66.666%;
+}
+.line strong {
+  width: 0.73em;
+  height: 0.73em;
+  left: 0;
+  background: var(--gold);
+  border: 2px solid white;
+  box-shadow: 0 0 0.58em #ffe695;
+}
+#doneLine {
+  height: 100%;
+  background: var(--cyan);
+  box-shadow: 0 0 0.59em #34fffb;
+}
+.pearlCounter {
+  top: calc(var(--top) + 22px);
+  transform: translateY(-50%);
+  right: calc(var(--pad) + 133px);
+  font: italic 800 1.24em var(--num);
+  gap: 0.29em;
+}
+.pearlCounter span {
+  font-size: 0.75em;
+  opacity: 0.88;
+}
+.ball,
+.loop,
+.spine {
+  display: inline-block;
+  width: 1.13em;
+  height: 1.13em;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.ball {
+  border-radius: 50%;
+  border: 2px solid #fffbc7;
+  background: radial-gradient(circle at 39% 26%, #fff 8%, #fff795 28%, #ffb32c 66%, #af5017);
+  box-shadow: 0 0 0.69em #fecc3a99;
+}
+.loop {
+  border-radius: 50%;
+  border: 3px solid var(--cyan);
+  box-shadow: 0 0 0.58em #44fbed;
+}
+.spine {
+  background: radial-gradient(#66113f 15%, #f42e54 60%, #ff9067);
+  transform: scale(1.55);
+  clip-path: polygon(
+    50% 0,
+    60% 27%,
+    84% 12%,
+    76% 36%,
+    100% 40%,
+    80% 60%,
+    97% 81%,
+    64% 75%,
+    50% 100%,
+    39% 75%,
+    10% 87%,
+    24% 63%,
+    0 47%,
+    26% 39%,
+    16% 12%,
+    40% 27%
+  );
+}
+.meter {
+  left: var(--pad);
+  bottom: var(--bottom);
+  width: 11.6em;
+  transform: skew(-9deg);
+}
+.meter strong {
+  font: italic 900 3em/0.96 var(--num);
+  letter-spacing: -0.055em;
+}
+.meter > div > span {
+  color: var(--cyan);
+  font: italic 800 0.83em var(--num);
+  margin-left: 0.62em;
+}
+.speedrail,
+.battery {
+  position: relative;
+  height: 0.55em;
+  margin: 0.39em 0 0.52em;
+  background: #011e359c;
+  overflow: hidden;
+  border-radius: 0.16em;
+}
+.speedrail {
+  clip-path: polygon(0 16%, 100% 0, 97% 89%, 0 100%);
+}
+.speedrail:after,
+.battery:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent calc(10% - 2px),
+    #08324a77 calc(10% - 2px),
+    #08324a77 10%
+  );
+}
+.speedrail:after {
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent calc(5% - 2px),
+    #08324a calc(5% - 2px),
+    #08324a 5%
+  );
+}
+#speed,
+#fill {
+  height: 100%;
+  width: 40%;
+  background: linear-gradient(90deg, #2797ec, #36f5ee 78%, #e2fff9);
+  box-shadow: 0 0 0.38em #7affff;
+}
+.skid,
+.sub {
+  gap: 0.55em;
+  font-size: 0.725em;
+  letter-spacing: 0.03em;
+}
+.meter .skid {
+  transform: skew(9deg);
+  position: relative;
+}
+.meter .skid span {
+  font: 600 1em var(--ui);
+  margin: 0;
+  color: white;
+}
+kbd {
+  border: 1px solid #b5eaff9e;
+  box-shadow: 0 2px 0 #b5eaff61;
+  background: #082f5096;
+  border-radius: 5px;
+  padding: 0.11em 0.39em;
+  font: bold 0.96em var(--num);
+  display: inline-block;
+  color: white;
+}
+#charge {
+  display: block;
+  bottom: var(--bottom);
+  right: var(--pad);
+  padding: 0.1em;
+  text-shadow: inherit;
+}
+.bolt {
+  font-size: 1.4em;
+  border: 2px solid var(--cyan);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--cyan);
+  background: #043350ae;
+  width: 2.15em;
+  height: 2.15em;
+  box-shadow: 0 0 0.56em #71feff54;
+}
+.powerWrapper {
+  gap: 0.63em;
+}
+.readout {
+  width: 9.52em;
+  transform: skew(-9deg);
+}
+.amount {
+  justify-content: space-between;
+  gap: 0.35em;
+  font-size: 0.93em;
+}
+.amount b {
+  color: var(--cyan);
+  font: 800 1.26em var(--num);
+}
+.battery {
+  height: 0.86em;
+  margin: 0.27em 0 0.12em;
+  box-shadow: 0 0 0 1px #c4fffbba;
+}
+.sub {
+  justify-content: flex-end;
+  margin-top: 0.48em;
+}
+.ready .amount b,
+.ready .bolt,
+.ready .sub {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+.ready .bolt {
+  box-shadow: 0 0 0.92em #ffcb38aa;
+}
+.ready #fill {
+  background: linear-gradient(90deg, #ff912a, #ffec7a);
+}
+#countdown,
+#bonus,
+#lesson {
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  text-align: center;
+  font-weight: 800;
+  pointer-events: none;
+}
+#countdown {
+  top: 41%;
+  font: italic 1000 clamp(84px, 17vh, 220px) / 1 var(--num);
+  color: #fffad1;
+  filter: drop-shadow(0 0.04em 0 #0594b3) drop-shadow(0 0.04em 0.19em #072348a1);
+}
+#countdown.beat {
+  animation: beat 0.995s both;
+}
+@keyframes beat {
+  0% {
+    margin-top: 6px;
+    opacity: 0.7;
+  }
+  16%,
+  81% {
+    margin-top: 0;
+    opacity: 1;
+  }
+  100% {
+    margin-top: -9px;
+    opacity: 0;
+  }
+}
+#bonus {
+  top: 22%;
+  font-size: 1.25em;
+  letter-spacing: 0.075em;
+  text-shadow:
+    0 0 6px #005377,
+    0 3px 2px #033955;
+  transform: translate(-50%, -50%) skew(-8deg);
+}
+#bonus.pop {
+  animation: pop 1.29s both;
+}
+@keyframes pop {
+  0% {
+    margin-top: 12px;
+    opacity: 0;
+  }
+  12%,
+  70% {
+    margin-top: 0;
+    opacity: 1;
+  }
+  100% {
+    margin-top: -15px;
+    opacity: 0;
+  }
+}
+#lesson {
+  bottom: 2.2vh;
+  border-radius: 2em;
+  background: #012348aa;
+  padding: 0.65em 1.44em;
+  font-size: 0.82em;
+  color: #efffff;
+  letter-spacing: 0.06em;
+  backdrop-filter: blur(8px);
+}
+#lesson:empty {
+  display: none;
+}
+#stick,
+#slideBtn {
+  display: none;
+}
+.dialog {
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 29%, #093d6055, #00182fa6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 4;
+  pointer-events: auto;
+}
+.panel {
+  width: min(26em, 91vw);
+  text-align: center;
+  padding: 2.24em 2.29em 1.94em;
+  border-radius: 1.59em;
+  border: 1px solid #94efff73;
+  box-shadow:
+    0 23px 70px #00102d65,
+    inset 0 0 5em #77d4ff11;
+  background: linear-gradient(150deg, #093e62eb, #052449f2 58%, #082d52f2);
+  font-size: clamp(15px, min(1.43vw, 2.37vh), 23px);
+  max-height: 94%;
+  overflow: auto;
+  touch-action: pan-y;
+}
+.panel p {
+  font-size: 0.91em;
+  line-height: 1.7;
+  color: #bbdeef;
+  margin: 0.5em 0 1.56em;
+}
+.panel .mainbtn {
+  font-size: 1.27em;
+}
+.helpPanel {
+  width: min(33em, 94vw);
+  padding: 1.96em 2.34em 2.22em;
+}
+.helpPanel h2 {
+  margin-bottom: 0.39em;
+}
+.helpPanel .mainbtn {
+  width: 80%;
+}
+.rows {
+  display: grid;
+  gap: 0.75em;
+}
+.rows > div {
+  text-align: left;
+  font-size: 0.91em;
+  gap: 1em;
+}
+.rows > div span:first-child {
+  width: 33%;
+  flex-shrink: 0;
+  font-size: 0.96em;
+  letter-spacing: 0.01em;
+}
+.rows kbd {
+  margin-right: 3px;
+}
+.panel .touchline {
+  margin: 1.3em 0 0.9em;
+  font-size: 0.843em;
+}
+.targets,
+.stats {
+  font-size: 0.89em;
+  justify-content: space-between;
+  padding: 1.26em 0.9em;
+  border-top: 1px solid #7bcaed3b;
+  border-bottom: 1px solid #7bcaed3b;
+  margin-bottom: 1.49em;
+}
+.targets span {
+  gap: 0.58em;
+}
+#total {
+  font: italic 850 3.75em/1.13 var(--num);
+  letter-spacing: -0.04em;
+  color: var(--gold);
+}
+.stats div {
+  color: #b3ddf2;
+  width: 33.33%;
+  letter-spacing: 0.08em;
+}
+.stats b {
+  display: block;
+  font: italic 800 1.54em var(--num);
+  color: white;
+  letter-spacing: -0.02em;
+}
+.result h2 {
+  margin-bottom: 0.37em;
+}
+#warning {
+  position: absolute;
+  z-index: 12;
+  bottom: 1em;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #062340ee;
+  border-radius: 0.86em;
+  text-align: center;
+  padding: 0.85em 1.2em;
+  width: max-content;
+  max-width: 90vw;
+}
+@media (max-width: 1050px) {
+  .select,
+  .outfits {
+    --w: min(33vw, 45vh, 415px);
+  }
+  .select {
+    left: 7.5%;
+  }
+  .outfits {
+    left: 5%;
+  }
+  #toolbar {
+    gap: 8px;
+  }
+  .round {
+    height: 39px;
+    width: 39px;
+    font-size: 15px;
+  }
+  .pearlCounter {
+    right: calc(var(--pad) + 105px);
+    top: calc(var(--top) + 19px);
+  }
+}
+@media (max-height: 570px) and (orientation: landscape) {
+  :root {
+    --top: 14px;
+    --bottom: 17px;
+  }
+  .select,
+  .outfits {
+    --w: min(32vw, 52vh);
+    font-size: calc(var(--w) * 0.051);
+  }
+  .outfits {
+    left: 10%;
+  }
+  .eyebrow {
+    font-size: 0.78em;
+  }
+  #hud {
+    font-size: 12px;
+  }
+  .meter strong {
+    font-size: 2.5em;
+  }
+  #record {
+    font-size: 11px;
+    bottom: 2.2vh;
+  }
+  .panel {
+    font-size: clamp(11px, 3.07vh, 16px);
+    padding: 1.3em 1.9em;
+  }
+  .helpPanel {
+    font-size: clamp(11px, 2.99vh, 15px);
+  }
+  .helpPanel p {
+    margin: 0.46em 0 0.85em;
+  }
+  #lesson {
+    bottom: 0;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  #cover {
+    background-position: 51% center;
+  }
+  #cover:after {
+    background: linear-gradient(0deg, #001833df, #032c539f 28%, transparent 66%);
+  }
+  .select {
+    --w: min(68vw, 38vh, 380px);
+    left: 50%;
+    top: auto;
+    bottom: 10%;
+    transform: translateX(-50%);
+  }
+  .logo {
+    width: 104%;
+    left: -2%;
+    margin: 0 auto 1.18em;
+    filter: drop-shadow(0 3px 8px #002459);
+  }
+  h1 {
+    font-size: calc(var(--w) * 0.306);
+  }
+  .wordmark {
+    font-size: calc(var(--w) * 0.051);
+  }
+  #record {
+    font-size: 13px;
+    bottom: 3.5%;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  #wardrobe {
+    background: linear-gradient(0deg, #011834fa, #062f56bf 26%, transparent 51%);
+  }
+  .outfits {
+    --w: min(90vw, 55vh, 524px);
+    left: 50%;
+    transform: translateX(-50%);
+    top: auto;
+    bottom: max(3.9%, env(safe-area-inset-bottom));
+    font-size: clamp(12px, min(3.5vw, 1.72vh), 20px);
+  }
+  .outfits .eyebrow,
+  .outfits h2,
+  .dragHint > span {
+    display: none;
+  }
+  .outfit {
+    height: 5.09em;
+    padding: 0.27em;
+    gap: 0.14em;
+    border-radius: 0.78em;
+  }
+  .outfit strong {
+    font-size: 0.93em;
+  }
+  .outfit .sample {
+    width: 3.2em;
+    height: 3.2em;
+  }
+  .group-title {
+    margin-bottom: 0.31em;
+  }
+  .group-title h3 {
+    font-size: 1.03em;
+  }
+  .group-title small {
+    font-size: 0.87em;
+  }
+  #tops {
+    margin-bottom: 0.76em;
+  }
+  .dragHint {
+    left: 50%;
+    top: var(--top);
+    bottom: auto;
+    font-size: clamp(12px, 3.42vw, 18px);
+  }
+  .views button {
+    padding: 0.54em min(2.64vw, 1em);
+  }
+  .outfits .mainbtn {
+    font-size: 1.18em;
+    margin-top: 0.82em;
+  }
+  #wardrobe {
+    background: linear-gradient(0deg, #011834f7, #062f56c9 29%, transparent 51%);
+  }
+  #hud {
+    font-size: 13px;
+  }
+  .road {
+    width: 57%;
+    top: calc(var(--top) + 6.7em);
+  }
+  .meter {
+    font-size: 0.93em;
+  }
+  #charge {
+    font-size: 0.94em;
+  }
+  .pearlCounter {
+    font-size: 1.2em;
+  }
+  #bonus {
+    top: 24%;
+  }
+  #lesson {
+    bottom: 14%;
+  }
+  #toolbar {
+    gap: 7px;
+  }
+  .round {
+    width: 38px;
+    height: 38px;
+  }
+  .panel {
+    padding: 1.75em 1.25em;
+  }
+  .helpPanel {
+    font-size: clamp(13px, 3.6vw, 17px);
+  }
+  .helpPanel .rows > div {
+    font-size: 0.92em;
+    gap: 0.56em;
+  }
+  .rows > div span:first-child {
+    width: 37%;
+  }
+  .targets {
+    padding: 1.2em 0.12em;
+  }
+}
+@media (pointer: coarse) {
+  #stick {
+    position: absolute;
+    width: 91px;
+    height: 91px;
+    border-radius: 50%;
+    background: #1ebcd837;
+    border: 1px solid #ffffff79;
+    transform: translate(-50%, -50%);
+  }
+  #stick i {
+    position: absolute;
+    display: block;
+    left: 29px;
+    top: 29px;
+    width: 33px;
+    height: 33px;
+    border: 2px solid #fff9;
+    background: #c6f9ff77;
+    border-radius: 50%;
+  }
+  #slideBtn {
+    display: flex;
+    position: absolute;
+    bottom: calc(var(--bottom) + 5.5em);
+    right: var(--pad);
+    height: 3.43em;
+    width: 3.43em;
+    border-radius: 50%;
+    font-size: 1.04em;
+  }
+  .meter .skid {
+    display: none;
+  }
+  .sub kbd {
+    display: none;
+  }
+  body[data-view='live'] #hud #charge:after {
+    content: '';
+    position: absolute;
+    inset: -12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mainbtn:before {
+    animation: none;
+  }
+}
+
+@media (max-height: 570px) and (orientation: landscape) {
+  .outfits {
+    left: 10%;
+    --w: min(33vw, 63vh);
+    font-size: calc(var(--w) * 0.045);
+  }
+  .outfits .eyebrow {
+    display: none;
+  }
+  .outfits h2 {
+    font-size: 1.87em;
+    margin-bottom: 0.32em;
+  }
+  .outfits .mainbtn {
+    margin-top: 0.81em;
+  }
+  .group-title small {
+    font-size: 0.87em;
+  }
+  .outfit {
+    height: 6.1em;
+  }
+  .outfit .sample {
+    width: 3.95em;
+    height: 3.95em;
+  }
+  .outfit strong {
+    font-size: 1.01em;
+  }
+  .dragHint {
+    font-size: clamp(11px, 3.1vh, 15px);
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 700px) {
+  .outfit {
+    height: 4.32em;
+  }
+  .outfit .sample {
+    width: 2.55em;
+    height: 2.55em;
+  }
+  .group-title {
+    margin-bottom: 0.12em;
+  }
+  #tops {
+    margin-bottom: 0.45em;
+  }
+  .outfits .mainbtn {
+    margin-top: 0.52em;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-width: 359px) {
+  body[data-view='style'] #full {
+    display: none;
+  }
+  .dragHint {
+    font-size: 11px;
+  }
+}
+
+/* Mode selection and high-contrast race signals. */
+.modes {
+  display: flex;
+  gap: 0.22em;
+  padding: 0.24em;
+  border: 1px solid #a9f7ff6e;
+  border-radius: 1em;
+  background: linear-gradient(130deg, #063652eb, #041f40eb);
+  box-shadow: 0 4px 14px #00182c3d;
+}
+.modes button {
+  flex: 1;
+  gap: 0.38em;
+  border-radius: 0.76em;
+  min-height: max(40px, 2.7em);
+  font-size: 1em;
+  color: #e6faff;
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+.modes button svg {
+  width: 1.12em;
+  height: 1.12em;
+}
+#challenge svg {
+  color: #ffe581;
+}
+.modes button[aria-pressed='true'] {
+  background: linear-gradient(150deg, #c2fff6, #5ae5eb);
+  color: #033450;
+  font-weight: 850;
+  box-shadow: inset 0 0 0 1px #ffffff61;
+}
+#challenge[aria-pressed='true'] {
+  background: linear-gradient(155deg, #fff4bc, #ffca54);
+}
+#challenge[aria-pressed='true'] svg {
+  color: inherit;
+}
+.select .route {
+  margin: 0.84em 0 1em;
+  letter-spacing: 0.055em;
+  font-weight: 700;
+  color: #ecffff;
+  text-shadow:
+    0 1px 4px #001934,
+    0 1px 10px #001934;
+}
+.select .actions {
+  margin-top: 1.04em;
+}
+.timer {
+  display: flex;
+  align-items: center;
+  gap: 0.48em;
+}
+.remaining {
+  display: none;
+  font-weight: 800;
+  color: var(--gold);
+  font-size: 0.91em;
+}
+[data-course='challenge'] .remaining {
+  display: inline;
+}
+[data-course='challenge'] .time {
+  color: #fff2bd;
+  min-width: 3.2em;
+}
+[data-course='challenge'] .time.urgent {
+  color: #ffad90;
+  text-shadow:
+    0 1px 5px #51011a,
+    0 0 12px #df1433;
+}
+#driftGauge {
+  text-align: center;
+  position: absolute;
+  left: 50%;
+  bottom: 7.5%;
+  transform: translateX(-50%);
+  width: clamp(138px, 16vw, 246px);
+  font-weight: 800;
+  font-size: max(0.9em, 14px);
+  text-shadow:
+    0 1px 5px #002138,
+    0 1px 12px #002138;
+}
+.timing {
+  position: relative;
+  margin: 0.45em 0;
+  height: 0.72em;
+  border-radius: 4px;
+  border: 1.5px solid #eaffffe0;
+  box-shadow: 0 1px 8px #002351;
+  background: linear-gradient(
+    to right,
+    #021c39bb 0 47.56%,
+    #21bace 47.56% 65%,
+    #ffc332 65% 90%,
+    #21bace 90%
+  );
+}
+#needle {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  height: 1.44em;
+  width: 0.3em;
+  background: white;
+  border: 1px solid #001c39;
+  border-radius: 5px;
+  box-shadow: 0 1px 5px #011732;
+}
+#driftGauge.gold,
+#slideBtn.gold {
+  color: #ffed8c;
+}
+#driftGauge.gold .timing,
+#slideBtn.gold {
+  box-shadow: 0 0 18px #ffb41dc4;
+  border-color: #fff4bb;
+}
+.stats {
+  padding: 1em 0.05em;
+  margin-bottom: 0;
+}
+.stats div {
+  width: 25%;
+}
+.stats b {
+  font-size: 1.29em;
+  margin-top: 0.2em;
+  white-space: nowrap;
+}
+.stats div:nth-child(3) b {
+  color: var(--gold);
+}
+.result #recap {
+  font-size: 0.88em;
+  margin: 0.9em 0 1.15em;
+  color: #c9f8ff;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-aspect-ratio: 1/1) {
+  .select {
+    bottom: max(8.7%, calc(env(safe-area-inset-bottom) + 34px));
+  }
+  .select .logo {
+    margin-bottom: 0.85em;
+  }
+  #driftGauge {
+    bottom: 18%;
+  }
+  #lesson {
+    max-width: 96vw;
+    white-space: normal;
+    width: max-content;
+  }
+  .result {
+    max-width: 94vw;
+  }
+  #record {
+    bottom: max(2.3%, env(safe-area-inset-bottom));
+  }
+  .select .route {
+    margin: 0.58em 0 0.76em;
+  }
+}
+@media (max-height: 570px) and (orientation: landscape) {
+  .select .logo {
+    width: 108%;
+    left: -4%;
+    margin-bottom: 0.85em;
+  }
+  .select h1 {
+    font-size: calc(var(--w) * 0.31);
+  }
+  .select .route {
+    margin: 0.45em 0 0.62em;
+  }
+  .select .actions {
+    margin-top: 0.8em;
+  }
+  .modes button {
+    min-height: max(28px, 2.6em);
+  }
+  #bonus {
+    top: 28%;
+  }
+  .road {
+    width: 26%;
+  }
+  #driftGauge {
+    bottom: 3%;
+  }
+  #lesson {
+    white-space: normal;
+    width: max-content;
+    max-width: 34vw;
+  }
+}
+@media (max-height: 700px) and (max-aspect-ratio: 1/1) {
+  .select .logo {
+    width: 83%;
+    left: 0;
+    margin-bottom: 0.45em;
+  }
+  .select h1 {
+    font-size: calc(var(--w) * 0.25);
+  }
+  .select .wordmark {
+    font-size: calc(var(--w) * 0.044);
+  }
+  #bonus {
+    top: 29%;
+  }
+}
+@media (pointer: coarse) {
+  .helpPanel .rows {
+    display: none;
+  }
+  .helpPanel .touchline {
+    font-size: 1em;
+  }
+  #slideBtn {
+    min-width: 48px;
+    min-height: 48px;
+  }
+}
+
+#start:disabled svg,
+.touchline span {
+  display: none;
+}
+#start:disabled,
+#closet:disabled {
+  cursor: progress;
+}
+#closet:disabled {
+  opacity: 0.58;
+}
+@media (pointer: coarse) {
+  .touchline span {
+    display: inline;
+  }
+}
+@media (max-width: 359px) {
+  .pearlCounter {
+    right: calc(var(--pad) + 92px);
+  }
+  .pearlCounter span {
+    display: none;
+  }
+  .stats b {
+    font-size: 1.14em;
+  }
+  .modes button {
+    font-size: 0.9em;
+  }
+}
+
+#guide,
+body[data-view='haven'] #toolbar {
+  display: none;
+}
+body[data-view='home'] #guide {
+  display: flex;
+}
+#homeEntry {
+  background: linear-gradient(135deg, #087e91ef, #05446dea);
+  color: #bdfff9;
+  border-color: #90f7eb;
+}
+#homeEntry svg {
+  color: var(--gold);
+}
+#shellCount {
+  display: flex;
+  align-items: center;
+  gap: 0.18em;
+  color: #ffe1ed;
+}
+#shellCount svg {
+  width: 1.21em;
+  height: 1.21em;
+  margin-left: 0.36em;
+}
+#bringHome,
+#pauseBay {
+  width: 100%;
+  font-size: 0.94em;
+  color: #fff1b6;
+  margin: 0 0 1em;
+  background: #175470;
+  border-color: #368d9d;
+}
+.panel .harvest {
+  font-size: 0.86em;
+  color: #fff0ac;
+}
+body[data-view='haven'] #haven {
+  display: block;
+  pointer-events: auto;
+}
+#haven {
+  --rim: 1px solid #b1f6ff66;
+  --glass: linear-gradient(145deg, #0a4965ee, #042543f7);
+  --shadow: 0 6px 18px #001b3855, inset 0 1px 0 #ffffff10;
+  --base: max(14px, env(safe-area-inset-bottom));
+  --head: max(16px, env(safe-area-inset-top));
+  font-size: clamp(14px, 1.15vw, 18px);
+}
+#bayMain {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--head) max(16px, env(safe-area-inset-right)) var(--base)
+    max(16px, env(safe-area-inset-left));
+  pointer-events: none;
+}
+#lot {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  touch-action: none;
+  pointer-events: auto;
+  cursor: grab;
+}
+#lot:active {
+  cursor: grabbing;
+}
+#haven:not([data-mode='view']) #lot {
+  cursor: crosshair;
+}
+.bayHeader,
+.purse,
+.purse span,
+.bayNav,
+#viewNav,
+#cameraBar,
+#cameraBar > div,
+.toolTabs,
+#tray,
+#buildPrompt,
+#selection,
+.shopHead,
+#shopTabs,
+.shopFoot,
+.cost,
+.cost span,
+.sheetActions {
+  display: flex;
+  align-items: center;
+  gap: 0.68em;
+}
+.bayHeader {
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 2px 6px #003449;
+}
+.bayHeader .round {
+  background: #032e4cd6;
+}
+.bayTitle {
+  display: grid;
+  line-height: 1.25;
+  gap: 0.16em;
+}
+.bayTitle strong {
+  font-size: 1.45em;
+  letter-spacing: 0.05em;
+  font-weight: 900;
+}
+.bayTitle small {
+  font-size: 0.86em;
+  color: #defaff;
+  font-weight: 600;
+}
+.purse,
+.cost {
+  font-family: var(--num);
+  font-weight: 800;
+}
+.purse {
+  margin-left: auto;
+  gap: 1.13em;
+  border-radius: 3em;
+  padding: 0.57em 1em;
+  background: #02233fd6;
+  border: var(--rim);
+  font-size: 1.11em;
+}
+.purse span,
+.cost span {
+  gap: 0.36em;
+}
+.purse .ball,
+.cost .ball {
+  font-size: 0.87em;
+}
+.cost svg,
+.purse svg {
+  color: #ffc6d6;
+}
+#cameraBar {
+  position: absolute;
+  right: max(17px, env(safe-area-inset-right));
+  top: calc(48% - 2.5em);
+  transform: translateY(-50%);
+  flex-direction: column;
+  gap: 0.45em;
+  align-items: stretch;
+  z-index: 2;
+}
+#cameraBar > button,
+#cameraBar > div,
+#viewHint,
+#buildPrompt {
+  border: var(--rim);
+  border-radius: 14px;
+  background: var(--glass);
+  box-shadow: var(--shadow);
+}
+#cameraBar > button {
+  padding: 0 0.7em;
+  gap: 0.38em;
+  min-height: 2.88em;
+}
+#cameraBar > div {
+  gap: 0;
+  overflow: hidden;
+  justify-content: space-evenly;
+}
+#cameraBar > div button {
+  width: 2.6rem;
+  height: 2.6rem;
+  font-size: 1.24em;
+}
+#cameraBar > div svg {
+  width: 1.04em;
+}
+#lookRight svg,
+#redoHome svg {
+  transform: scaleX(-1);
+}
+#cameraBar #centerView {
+  width: 2.8em;
+  align-self: flex-end;
+  border-radius: 50%;
+}
+#cameraBar [aria-pressed='true'] {
+  color: #07344a;
+  background: linear-gradient(150deg, #9cf9ea, #6de2da);
+  border-color: #d4fff8;
+  box-shadow:
+    0 4px 14px #2bd2c355,
+    inset 0 1px 0 #ffffff66;
+  font-weight: 800;
+}
+#cameraBar [aria-pressed='true'] svg {
+  color: #07344a;
+}
+#viewNav {
+  flex-direction: column;
+  gap: 0.65em;
+}
+#viewHint,
+#buildPrompt {
+  padding: 0.54em 1.17em;
+  border: 0;
+  border-radius: 1.1em;
+  font-size: 0.95em;
+  font-weight: 600;
+  background: #02203ebe;
+  box-shadow: none;
+  color: #f4ffff;
+  text-shadow: 0 2px 4px #001833;
+}
+.bayNav,
+.dock,
+.baySheet {
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  border: var(--rim);
+  backdrop-filter: blur(14px);
+  border-radius: 1.5em;
+  pointer-events: auto;
+}
+.bayNav {
+  padding: 0.5em;
+  gap: 0.42em;
+}
+.bayNav button,
+.dock button,
+.sheetActions button,
+.shopFoot button,
+#shopTabs button,
+#buildPrompt button {
+  padding: 0.75em 1.16em;
+  border-radius: 0.85em;
+  background: #baeaff11;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  font-size: 1em;
+  font-weight: 700;
+}
+.bayNav button {
+  font-size: 1.1em;
+  height: 3em;
+}
+.bayNav button svg,
+.buyMore svg {
+  color: var(--cyan);
+}
+#enterBag {
+  position: relative;
+}
+.bagCount {
+  background: #8ff7e7;
+  color: #07344a;
+  border-radius: 999px;
+  padding: 0.08em 0.48em;
+  font-size: 0.74em;
+  font-weight: 800;
+  line-height: 1.3;
+}
+#haven .coralAction {
+  color: #072f46;
+  background: linear-gradient(165deg, #fff3b5, #ffc24d);
+  box-shadow: inset 0 0 0 1px #fff6ae80;
+  font-weight: 850;
+}
+#haven .coralAction svg {
+  color: #094060;
+}
+#workbench {
+  width: min(100%, 912px);
+  margin: 0 auto;
+}
+#buildPrompt {
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto 0.5em;
+  gap: 0.66em;
+  min-height: 2.7em;
+  padding: 0.38em 1em;
+}
+#buildPrompt button {
+  background: #225779;
+  padding: 0.35em 0.73em;
+  color: #dfffff;
+}
+#buildPrompt span:empty {
+  display: none;
+}
+#selection {
+  gap: 0.43em;
+}
+#selection b {
+  color: #ffe09a;
+}
+.dock {
+  padding: 0.56em 0.76em 0.75em;
+  overflow: hidden;
+}
+#tray,
+#shopTabs,
+.toolTabs {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #b1fff866 transparent;
+  touch-action: pan-x;
+  overscroll-behavior: contain;
+}
+#tray *,
+#shopTabs *,
+.toolTabs button {
+  touch-action: pan-x;
+}
+#tray {
+  gap: 0.47em;
+  align-items: stretch;
+  padding-top: 0.5em;
+}
+.toolTabs {
+  gap: 0.36em;
+  justify-content: space-between;
+}
+.toolTabs button {
+  padding: 0.58em 0.9em;
+}
+#tray button {
+  position: relative;
+  flex: 1 0 5.6em;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  justify-content: stretch;
+  gap: 0.2em;
+  padding: 0 0 0.4em;
+  overflow: hidden;
+  border-radius: 0.78em;
+  background: #104c68;
+  font-size: 0.94em;
+  border: 2px solid transparent;
+}
+#tray img {
+  width: 100%;
+  height: 4.37em;
+  object-fit: contain;
+  pointer-events: none;
+}
+#tray b,
+#shopGoods small {
+  background: #03223edf;
+  color: #affff4;
+  position: absolute;
+  top: 0.23em;
+  right: 0.23em;
+  border-radius: 0.5em;
+  padding: 0.19em 0.45em;
+  font-weight: 700;
+  font-size: 0.86em;
+}
+#tray .buyMore {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3em;
+  background: #30888b78;
+}
+#tray .buyMore svg {
+  font-size: 1.9em;
+}
+#haven button:disabled {
+  opacity: 0.45;
+  filter: saturate(0.5);
+  transform: none;
+  cursor: default;
+}
+#tray button[data-placed='true'] {
+  background: #0d3a52;
+  opacity: 0.78;
+}
+#tray button[data-placed='true'] b {
+  background: #07283de6;
+  color: #a6cfd8;
+}
+#tray button[data-placed='true'][aria-pressed='true'] {
+  opacity: 1;
+}
+#tray button[aria-pressed='true'],
+#shopGoods button[aria-pressed='true'] {
+  border-color: var(--gold);
+  color: var(--gold);
+  box-shadow: inset 0 0 0 1px #ffdf79;
+}
+.toolTabs button[aria-pressed='true'],
+#shopTabs button[aria-pressed='true'] {
+  background: #8ff7e7;
+  color: #07344a;
+}
+.toolTabs #scrap[aria-pressed='true'] {
+  background: #ff9494;
+  color: #4f0d2e;
+}
+#homeModal {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  background: #001934ab;
+  backdrop-filter: blur(8px);
+}
+.baySheet {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #074765, #04223e);
+  border-radius: 1.65em;
+}
+#closeSheet {
+  position: absolute;
+  top: 1.05em;
+  right: 1.12em;
+  z-index: 2;
+  font-size: 1.2em;
+  width: 2.24em;
+  height: 2.24em;
+  line-height: 1;
+}
+#shopSheet {
+  width: min(93vw, 930px);
+  height: min(90dvh, 780px);
+  padding: 1.55em 1.56em 1.2em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.88em;
+}
+.shopHead {
+  padding-right: 3.24em;
+  gap: 1em;
+}
+.shopHead h2 {
+  margin: 0;
+  font-size: 1.83em;
+}
+#ownedCount {
+  color: #aff9ed;
+}
+#shopTabs {
+  flex-shrink: 0;
+}
+#shopTabs button {
+  padding: 0.57em 1.37em;
+}
+#shopGoods {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.7em;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #afe8ed78 transparent;
+  padding: 2px 8px 5px 0;
+  align-content: start;
+}
+#shopGoods,
+#shopGoods *,
+.words {
+  touch-action: pan-y;
+}
+#shopGoods button {
+  min-width: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  padding: 0.34em 0.4em 0.75em;
+  border: 2px solid #aefaff24;
+  border-radius: 1.05em;
+  background: #104c68;
+  gap: 0.24em;
+}
+#shopGoods img {
+  width: 100%;
+  height: clamp(75px, 14vh, 125px);
+  object-fit: contain;
+}
+.cost {
+  font-size: 0.96em;
+  color: #fff6d0;
+  gap: 0.7em;
+}
+#shopGoods small {
+  font-size: 0.75em;
+}
+.shopFoot {
+  border-top: 1px solid #90dbe24d;
+  padding-top: 1em;
+  flex-shrink: 0;
+}
+.shopFoot img {
+  height: 4.5em;
+  border-radius: 0.8em;
+}
+.shopFoot small {
+  display: block;
+  color: #b1e3ed;
+  margin-top: 0.4em;
+  font-size: 0.88em;
+}
+.shopFoot b {
+  font-size: 1.16em;
+}
+#shopBill {
+  margin-left: auto;
+  white-space: normal;
+  font-size: 1em;
+}
+.shopFoot button,
+.sheetActions button {
+  background: #1c617e;
+}
+.words {
+  width: min(92vw, 520px);
+  padding: 2em;
+  max-height: 90dvh;
+  overflow: auto;
+  line-height: 1.65;
+}
+.words h2 {
+  font-size: 1.75em;
+}
+.words p {
+  color: #d8f3fa;
+}
+.words b {
+  color: var(--cyan);
+}
+.sheetActions {
+  justify-content: center;
+}
+@media (max-width: 920px) {
+  .toolTabs button {
+    padding: 0.51em 0.62em;
+  }
+  #shopGoods {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .shopFoot img {
+    display: none;
+  }
+  #cameraBar {
+    font-size: 13px;
+  }
+}
+@media (max-width: 700px) {
+  #haven {
+    font-size: 14px;
+  }
+  #bayMain {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .bayTitle strong {
+    font-size: 1.14em;
+  }
+  .bayTitle small {
+    font-size: 0.75em;
+  }
+  .bayHeader {
+    gap: 0.5em;
+  }
+  .purse {
+    padding: 0.49em 0.7em;
+    font-size: 1em;
+    gap: 0.74em;
+  }
+  .bayNav {
+    width: min(100%, 420px);
+    gap: 0.27em;
+    justify-content: space-between;
+    border-radius: 1.22em;
+  }
+  .bayNav button {
+    flex: 1;
+    padding: 0.5em 0.46em;
+    font-size: 1em;
+    gap: 0.28em;
+    height: 4.1em;
+    flex-direction: column;
+  }
+  .bayNav .bagCount {
+    position: absolute;
+    top: 0.35em;
+    right: 0.45em;
+    font-size: 0.7em;
+  }
+  #cameraBar {
+    flex-direction: row;
+    top: calc(var(--head) + 48px);
+    right: 8px;
+    left: 8px;
+    justify-content: center;
+    gap: 0.3em;
+  }
+  #cameraBar > button {
+    padding: 0 0.64em;
+    gap: 0.27em;
+    min-height: 36px;
+  }
+  #cameraBar > div button {
+    width: 34px;
+    height: 36px;
+  }
+  #cameraBar #centerView {
+    width: 36px;
+  }
+  #lot {
+    margin-top: 44px;
+  }
+  #viewHint,
+  #buildPrompt {
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  .dock {
+    padding: 0.4em 0.42em 0.52em;
+  }
+  .toolTabs {
+    gap: 0.29em;
+  }
+  .toolTabs button {
+    padding: 0.62em 0.61em;
+    font-size: 0.93em;
+  }
+  #finishBuild {
+    position: sticky;
+    right: 0;
+  }
+  #tray button {
+    flex: 0 0 5.55em;
+    font-size: 12px;
+  }
+  #shopSheet {
+    width: 96vw;
+    height: 93dvh;
+    gap: 0.6em;
+    padding: 1em 0.8em;
+  }
+  .shopHead {
+    padding-right: 2.65em;
+  }
+  .shopHead h2 {
+    font-size: 1.41em;
+  }
+  #closeSheet {
+    top: 0.79em;
+    right: 0.69em;
+    font-size: 1.15em;
+  }
+  #ownedCount {
+    display: none;
+  }
+  #shopTabs {
+    gap: 0.32em;
+  }
+  #shopTabs button {
+    padding: 0.6em 0.76em;
+    flex: 1;
+  }
+  #shopGoods {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.42em;
+    padding-right: 0;
+  }
+  #shopGoods strong {
+    font-size: 13px;
+  }
+  #shopGoods img {
+    height: 76px;
+  }
+  .shopFoot {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5em;
+  }
+  .shopFoot small {
+    font-size: 11px;
+  }
+  .shopFoot button {
+    padding: 0.75em 0.6em;
+  }
+  #shopBill {
+    font-size: 0.93em;
+  }
+  .words {
+    padding: 1.65em 1.32em;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  #haven {
+    font-size: 12px;
+    --head: 6px;
+    --base: 6px;
+  }
+  #bayMain {
+    padding-inline: 10px;
+  }
+  .bayNav button {
+    height: 2.95em;
+  }
+  #viewNav {
+    gap: 0.36em;
+  }
+  #cameraBar {
+    top: 43%;
+    right: 9px;
+    left: auto;
+    transform: translateY(-50%);
+    flex-direction: column;
+    font-size: 11px;
+    gap: 0.26em;
+  }
+  #cameraBar > div button {
+    height: 30px;
+    width: 34px;
+  }
+  #cameraBar > button {
+    min-height: 30px;
+  }
+  #lot {
+    margin-top: 0;
+  }
+  .toolTabs button {
+    padding: 0.42em 0.68em;
+  }
+  #tray img {
+    height: 3em;
+  }
+  #tray button {
+    font-size: 11px;
+  }
+  .dock {
+    padding: 0.33em 0.56em;
+  }
+  #buildPrompt {
+    min-height: 2em;
+    margin-bottom: 0.27em;
+    padding: 0.2em 1em;
+  }
+  #shopSheet {
+    padding: 0.85em 1.2em;
+    gap: 0.39em;
+    height: 96dvh;
+  }
+  #closeSheet {
+    top: 0.53em;
+    right: 0.75em;
+  }
+  #shopTabs button,
+  .shopFoot button {
+    padding: 0.49em 1em;
+  }
+  .shopFoot {
+    display: flex;
+    padding-top: 0.4em;
+  }
+  #shopGoods {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  #shopGoods img {
+    height: 65px;
+  }
+}
+@media (max-width: 359px) {
+  #cameraBar > button {
+    padding: 0 0.39em;
+  }
+  #cameraBar > div button {
+    width: 30px;
+  }
+  #shopGoods {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 440px) {
+  .pearlCounter {
+    font-size: 1em;
+    right: calc(var(--pad) + 94px);
+  }
+  .pearlCounter > span {
+    display: none;
+  }
+  #shellCount svg {
+    margin-left: 0.15em;
+  }
+}
+#warning {
+  pointer-events: none;
+}
+body[data-view='haven'] #warning {
+  top: 12%;
+  bottom: auto;
+  width: max-content;
+  max-width: 93vw;
+  font-weight: 700;
+  color: #fff6cb;
+  border: 1px solid #a7f6ed55;
+  box-shadow: 0 2px 13px #021c3e48;
+}
+#haven .toolTabs button:disabled {
+  opacity: 0.48;
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  #cameraBar {
+    transform: none;
+  }
+  body[data-view='haven'] #warning {
+    top: 18%;
+  }
+  #tray button {
+    flex-basis: 5.1em;
+  }
+  .toolTabs {
+    gap: 2px;
+  }
+  .toolTabs button {
+    font-size: 12px;
+    padding: 0.67em 0.5em;
+  }
+  .toolTabs #rotateItem svg {
+    display: none;
+  }
+}
+
+/* Close-up view uses the same glass controls as the island. */
+#roomNav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.64em;
+}
+#roomHint {
+  padding: 0.53em 1.24em;
+  border-radius: 2em;
+  background: #02203ebe;
+  font-weight: 600;
+  font-size: 0.94em;
+  color: #edffff;
+  text-shadow: 0 2px 4px #001833;
+}
+#roomNav .bayNav [aria-pressed='true'],
+.bayNav #enterRoom,
+#buildPrompt #useItem {
+  background: linear-gradient(140deg, #b4fff1, #52e2ce);
+  color: #053a4e;
+  border-color: #cdfff7;
+}
+#roomNav [aria-pressed='true'] svg,
+.bayNav #enterRoom svg {
+  color: #054258;
+}
+#haven[data-mode='room'] {
+  background: linear-gradient(#021d409c, transparent 19%, transparent 78%, #011936ab);
+}
+#haven[data-mode='room'] #lot {
+  cursor: grab;
+}
+#haven[data-mode='room'] #toggleRoof {
+  display: none;
+}
+#haven[data-mode='room'] .bayTitle small {
+  color: #d7fff8;
+}
+@media (max-width: 380px) {
+  .bayNav button {
+    font-size: 12px;
+    padding-inline: 0.25em;
+  }
+  #roomHint {
+    font-size: 12px;
+  }
+  #selection b {
+    max-width: 4.5em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  #roomNav {
+    gap: 0.28em;
+  }
+  #roomHint {
+    font-size: 11px;
+    padding-block: 0.3em;
+  }
+}
+
+/* The panel stays clear of the model and the bottom camera controls. */
+#wardrobe .outfits {
+  --w: clamp(320px, min(35vw, 60vh), 542px);
+  left: clamp(56px, 6.4vw, 152px);
+  width: var(--w);
+  height: 38.5em;
+  max-height: 87%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1em;
+  font-size: clamp(14px, calc(var(--w) * 0.039), 21px);
+  pointer-events: auto;
+  filter: drop-shadow(0 8px 22px #0319354d);
+}
+#backStyle {
+  z-index: 2;
+  left: clamp(10px, 1.55vw, 32px);
+}
+.studioTitle,
+.studioTools,
+#lookTabs,
+.featureTabs {
+  display: flex;
+  align-items: center;
+}
+.studioTitle {
+  justify-content: space-between;
+  gap: 1em;
+}
+#wardrobe .outfits h2 {
+  margin: 0.12em 0 0;
+  font-size: 2em;
+}
+.studioTools {
+  gap: 0.4em;
+}
+.studioTools button {
+  padding: 0.48em 0.9em;
+  color: #d6f8ff;
+  font-size: 0.85em;
+  border-radius: 99px;
+  border: 1px solid #a8f5ff4d;
+  background: #04294fb0;
+}
+.studioTools button:disabled {
+  opacity: 0.46;
+  cursor: default;
+  transform: none;
+}
+#lookTabs {
+  padding: 0.25em;
+  background: #031e3fd6;
+  border: 1px solid #b1f9ff47;
+  border-radius: 1em;
+  gap: 0.12em;
+}
+#lookTabs button {
+  flex: 1;
+  font-size: 0.91em;
+  height: 2.6em;
+  border-radius: 0.8em;
+  color: #d5edff;
+}
+#lookTabs [aria-pressed='true'] {
+  background: linear-gradient(140deg, #c7fff4, #63f5eb);
+  color: #023554;
+  box-shadow: 0 2px 12px #51fdf441;
+}
+#lookShelf {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: #92fff099 transparent;
+  margin: -0.25em -0.5em;
+  padding: 0.45em 0.5em;
+}
+#lookShelf button {
+  touch-action: pan-y;
+}
+#lookPanel:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+}
+#lookPanel .group-title {
+  margin: 0;
+}
+.studioRow {
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  gap: 0.46em;
+}
+.studioRow button {
+  min-width: 0;
+  border: 1px solid #a2deff50;
+  color: #e8fbff;
+  background: linear-gradient(143deg, #184e72ed, #032c50e8);
+  border-radius: 0.72em;
+  overflow: hidden;
+}
+.studioRow .headshot {
+  background-image: url(./portraits-77532f5003.webp);
+  background-size: 300% 200%;
+  background-repeat: no-repeat;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+}
+.studioRow button[aria-pressed='true'] {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  box-shadow:
+    0 0 0 1px var(--cyan),
+    0 0 16px #37ebfe44;
+  background: radial-gradient(ellipse at 50% 30%, #218fb2, #07365e);
+}
+.studioRow.cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7em;
+}
+.cards button,
+.portraits button {
+  flex-direction: column;
+  background: radial-gradient(ellipse at 50% 25%, #26658d, #062648);
+  gap: 0;
+  padding-top: 0.28em;
+}
+.cards span,
+.portraits span {
+  line-height: 1.85;
+  background: #031c3dbd;
+  width: 100%;
+  font-size: 0.91em;
+}
+.portraits span {
+  font-size: 0.8em;
+}
+.cards [aria-pressed='true']:after,
+.portraits [aria-pressed='true']:after {
+  content: '✓';
+  color: #003050;
+  background: var(--cyan);
+  font-size: 0.84em;
+  font-weight: 900;
+  position: absolute;
+  top: 0.38em;
+  right: 0.38em;
+  border-radius: 50%;
+  width: 1.52em;
+  line-height: 1.52;
+  box-shadow: 0 1px 6px #00132a77;
+}
+.traitNames button {
+  font-size: 0.82em;
+  height: 2.74em;
+}
+.featureTabs {
+  gap: 1.35em;
+  padding: 0 0.08em;
+}
+.featureTabs button {
+  font-size: 0.96em;
+  letter-spacing: 0.09em;
+  padding: 0.17em 0.28em 0.42em;
+  border-bottom: 2px solid transparent;
+  color: #b3d2e5;
+}
+.featureTabs button[aria-pressed='true'] {
+  color: var(--cyan);
+  border-color: currentColor;
+}
+.palette button {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 0.17em;
+  border: 1px solid #caf9ff70;
+}
+.tone {
+  height: 100%;
+  width: 100%;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 2px 2px #ffffff61,
+    inset 0 -2px 4px #0002;
+}
+.natural .tone {
+  background: conic-gradient(#ffb194, #ffe15d, #55ffe1, #5a9aff, #dfaaff, #ffb194);
+}
+.palette [aria-pressed='true']:after {
+  content: '✓';
+  position: absolute;
+  color: white;
+  font-size: 0.93em;
+  text-shadow:
+    0 1px 3px #001531,
+    0 1px 7px #001531;
+}
+.scales {
+  display: grid;
+  padding: 0.2em 1em;
+  background: #041d3d99;
+  border-radius: 1em;
+  border: 1px solid #aaf7ff26;
+}
+.scales label {
+  display: grid;
+  grid-template-columns: 4.4em 1fr 2.8em;
+  gap: 0.8em;
+  align-items: center;
+  line-height: 1.5;
+  min-height: 3.65em;
+  font-size: 0.9em;
+}
+.scales label + label {
+  border-top: 1px solid #b1f2ff1f;
+}
+.scales output {
+  font: 700 1em var(--num);
+  font-variant-numeric: tabular-nums;
+  color: var(--cyan);
+  text-align: right;
+}
+.scales input {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  height: 2.45em;
+  background: linear-gradient(90deg, #74ffeb var(--fill), #597e9e var(--fill)) center / 100% 4px
+    no-repeat;
+  touch-action: none;
+  cursor: ew-resize;
+}
+.scales input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.27em;
+  height: 1.27em;
+  background: #cffff5;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 0 10px #65fff3ae;
+}
+.scales input::-moz-range-thumb {
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  background: #cffff5;
+  border: 2px solid white;
+}
+#wardrobe .outfits .mainbtn {
+  flex-shrink: 0;
+  margin: auto 0 0;
+  font-size: 1.2em;
+  height: 2.7em;
+}
+#wardrobe .dragHint {
+  left: 66.7%;
+  bottom: 4%;
+}
+#wardrobe .views button {
+  padding: 0.54em 0.96em;
+}
+@media (orientation: landscape) and (max-aspect-ratio: 1.34) {
+  #wardrobe .outfits {
+    left: 4%;
+    --w: 39vw;
+    top: 54%;
+    max-height: 82%;
+  }
+  #wardrobe .dragHint > span {
+    display: none;
+  }
+}
+@media (orientation: landscape) and (max-height: 670px) {
+  #wardrobe .outfits {
+    --w: min(38vw, 70vh);
+    left: max(8%, 58px);
+    font-size: clamp(11px, 2.5vh, 15px);
+    gap: 0.75em;
+    max-height: 90%;
+  }
+  .studioTitle .eyebrow {
+    display: none;
+  }
+  #wardrobe .outfits h2 {
+    font-size: 1.46em;
+    margin: 0;
+  }
+  #wardrobe .cards .headshot {
+    width: min(100%, 18.6vh);
+  }
+  #lookPanel:not([hidden]) {
+    gap: 0.31em;
+  }
+  #lookPanel .scales label {
+    min-height: 2.97em;
+  }
+  #lookPanel .palette {
+    gap: 0.78em;
+  }
+  #wardrobe .dragHint > span {
+    display: none;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  #wardrobe {
+    background: linear-gradient(0deg, #041931fa, #06284cdb 41%, transparent 58%);
+  }
+  #wardrobe .outfits {
+    --w: min(92vw, 46vh, 490px);
+    top: auto;
+    bottom: max(2.8%, env(safe-area-inset-bottom));
+    left: 50%;
+    height: min(30.5em, 48%);
+    font-size: clamp(12px, min(3.5vw, 1.67vh), 17px);
+    gap: 0.65em;
+  }
+  .studioTitle {
+    position: absolute;
+    bottom: calc(100% + 0.8em);
+    right: 0;
+  }
+  .studioTools button {
+    background: #052447c9;
+  }
+  #wardrobe .dragHint {
+    left: 50%;
+    top: var(--top);
+    bottom: auto;
+  }
+  #wardrobe .views button {
+    font-size: 0.9em;
+    padding: 0.55em 0.76em;
+  }
+  #wardrobe .cards .headshot {
+    width: min(100%, 11.65vh);
+  }
+  #wardrobe .portraits .headshot {
+    width: min(98%, 9vh);
+  }
+  #lookPanel:not([hidden]) {
+    gap: 0.38em;
+  }
+  .scales label {
+    min-height: 3.11em;
+  }
+  .studioRow.cards {
+    gap: 0.54em;
+  }
+  body[data-view='style'] #full {
+    display: none;
+  }
+  #lookShelf {
+    min-height: 0;
+  }
+}
+@media (max-width: 370px) and (orientation: portrait) {
+  #wardrobe .views button {
+    padding: 0.48em 0.55em;
+  }
+}
+@media (orientation: portrait) and (max-height: 730px) {
+  #wardrobe .cards .headshot {
+    width: min(100%, 10.18vh);
+  }
+  #lookPanel:not([hidden]) {
+    gap: 0.2em;
+  }
+  #wardrobe .outfits {
+    gap: 0.46em;
+  }
+  #lookPanel .featureTabs button {
+    padding: 0.06em 0.2em 0.23em;
+  }
+  #lookPanel .palette {
+    gap: 1.1em;
+  }
+  #lookPanel .scales label {
+    min-height: 2.78em;
+  }
+  #lookPanel .scales input {
+    height: 2.04em;
+  }
+}
+@media (orientation: portrait) and (min-width: 600px) {
+  #wardrobe .outfits {
+    --w: min(92vw, 42vh, 458px);
+  }
+}
+@media (orientation: landscape) and (min-height: 671px) and (max-width: 1100px) {
+  #wardrobe .outfits {
+    left: max(6.4%, 68px);
+  }
+}
+@media (orientation: landscape) and (min-height: 671px) and (max-aspect-ratio: 1.34) {
+  #wardrobe .outfits {
+    left: 4.7%;
+  }
+}
+</style></head>
+<body data-view="home">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<symbol id="soundOn" viewBox="0 0 24 24"><path d="M4 9h4l5-5v16l-5-5H4Z" fill="currentColor" stroke-width="1.5"/><path d="M16.5 9q3 3 0 6M19 5.5q6.3 6.5 0 13"/></symbol>
+<symbol id="soundOff" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z" fill="currentColor" stroke-width="1.5"/><path d="m16 9 6 6m0-6-6 6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></symbol>
+<symbol id="compress" viewBox="0 0 24 24"><path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6"/></symbol>
+<symbol id="pauseicon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="helpicon" viewBox="0 0 24 24"><path d="M8 8a4 4 0 1 1 6 3.5Q12 12.6 12 14m0 3.4v.2"/><circle cx="12" cy="12" r="10"/></symbol>
+<symbol id="hanger" viewBox="0 0 28 28"><path d="M11 7a3 3 0 1 1 4.6 2.6q-1.6.8-1.6 2.6L25.3 19a1.9 1.9 0 0 1-.9 3.5H3.6a1.9 1.9 0 0 1-.9-3.5L14 12.2"/></symbol>
+<symbol id="tail" viewBox="0 0 28 28"><path fill="currentColor" stroke="none" d="M3.2 26c6.3-1.1 9.1-4.9 9.4-8.7C3.1 16.6 5.5 10.4 1.1 4.6c5.2 1.2 9.3 2.1 11.5 7.4C13.3 5.6 20.1 2 26.9 1.7c-4.7 4.5-2 13-11.8 15.6-1.7 6.4-7.7 8.9-11.9 8.7Z"/><path d="M16 13q2-5 6-7M11 14 6 9" stroke="#054669" opacity=".7" stroke-width="1.35"/></symbol>
+<symbol id="go" viewBox="0 0 36 28"><path stroke="none" fill="currentColor" d="M1 3h9l10 11-13 11H0l12-11ZM16 3h9l10 11-13 11h-8l12-11Z"/></symbol>
+<symbol id="boosticon" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M15.9 1 3.7 14H11l-2.8 9L21 9.6h-7.9z"/></symbol>
+<symbol id="return" viewBox="0 0 24 24"><path d="m10 4-8 8 8 8m-7-8h19"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m3 11 6 6L21 5" stroke-width="3"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><path d="M12 9v4l3-2M9 2h6m-3 0v3m7 2 2-2"/><circle cx="12" cy="13" r="8.3"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M4 22V3m0 1c8-5 9 4 17 0v11c-8 4-10-5-17 0"/><path fill="currentColor" stroke="none" d="M5 4h5v5H5zm5 5h5v5h-5zm5-4h5v5h-5z"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12v4c0 11-12 11-12 0Zm1 7C4 10 2 8 2 5h4m11 5c3 0 5-2 5-5h-4m-6 10v5m-5 1h10"/></symbol>
+<symbol id="homeicon" viewBox="0 0 24 24"><path d="M2 11 12 2l10 9m-17-2v12h5v-7h4v7h5V9"/></symbol>
+<symbol id="drag" viewBox="0 0 24 24"><path d="m6 8-4 4 4 4m12-8 4 4-4 4M3 12h18"/></symbol>
+<symbol id="wave" viewBox="0 0 24 24"><path d="M2 8q2 2 5 0t5 0 5 0 5 0M2 13q2 2 5 0t5 0 5 0 5 0m-20 5q2 2 5 0t5 0 5 0 5 0"/></symbol>
+
+<symbol id="shellIcon" viewBox="0 0 24 24"><path fill="#ff8ba9" stroke="#ffe0cf" stroke-width="1.3" d="M11 21 3 15Q-1 9 4 8Q4 4 8 5Q12 0 16 5Q20 4 20 8Q25 10 21 15L13 21Z"/><path stroke="#fff0ce" stroke-width="1.3" d="M12 19 6 9 M12 18V6 M12 19 18 9"/></symbol>
+<symbol id="hammer" viewBox="0 0 24 24"><path d="m5 19 9-9 2 2-9 10H5zm4-14 4-3 9 9-4 4-7-8-5-1-3 2c0-3 2-5 6-3Z"/></symbol>
+<symbol id="boxIcon" viewBox="0 0 24 24"><path d="M3 7 12 2 21 7 21 17 12 22 3 17ZM3 7l9 5 9-5m-9 5v10M8 4l9 5v5"/></symbol>
+<symbol id="shopIcon" viewBox="0 0 24 24"><path d="M3 9 5 3h14l2 6M3 9q3 6 6 0 3 6 6 0 3 6 6 0M5 13v8h14v-8M10 21v-6h4v6M9 9l1-6m5 6-1-6"/></symbol>
+<symbol id="moonIcon" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></symbol>
+<symbol id="seatIcon" viewBox="0 0 24 24"><path d="M5 11V8q0-4 4-4h6q4 0 4 4v3M5 19v2m14-2v2"/><path d="M4 10a2 2 0 0 1 2 2v2h12v-2a2 2 0 0 1 4 0v4q0 3-3 3H5q-3 0-3-3v-4a2 2 0 0 1 2-2Z"/></symbol>
+<symbol id="glassIcon" viewBox="0 0 24 24"><ellipse cx="12" cy="10" rx="7" ry="8"/><path d="M12 18v4m-4 0h8M9 11l4-5m-1 7 3-4"/></symbol>
+<symbol id="doorIcon" viewBox="0 0 24 24"><path d="M5 20V9a7 7 0 0 1 14 0v11M3 21h18M8 20V9q0-4 4-4t4 4v11M13 13h.2"/></symbol>
+<symbol id="sunIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></symbol>
+<symbol id="targetIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M3 10h10q8 0 8 10"/></symbol>
+<symbol id="bin" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m-10 0 2 15h10l2-15M10 10v7m4-7v7"/></symbol>
+</defs></svg>
+<canvas id="ocean"></canvas><div id="cover"></div>
+<canvas id="spray"></canvas><div id="flash"></div>
+<main id="menu" class="layer">
+  <div class="select">
+    <div class="logo" aria-label="逐潮 TIDE RUSH">
+      <svg class="crest" viewBox="0 0 470 216" aria-hidden="true">
+        <defs>
+          <linearGradient id="finfill" x1="0" x2=".6" y1="1" y2="0"><stop stop-color="#1df8f7"/><stop offset=".57" stop-color="#8ffcff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+          <path id="starburst" d="M0-15Q1 -2 11 0Q1 1 0 15Q-1 2-11 0Q-2-1 0-15"/>
+        </defs>
+        <path fill="url(#finfill)" d="M10 184Q89 147 211 151C330 154 383 178 411 89C386 67 416 49 404 25C435 51 425 70 419 78C431 47 453 53 467 39C457 68 436 78 422 84C397 189 319 174 209 166Q90 155 10 184"/>
+        <path fill="#ffe99d" d="M8 192Q124 141 375 179Q166 158 8 192M152 36Q292 18 370 32Q249 13 152 36"/>
+        <path fill="#5ff7ff" d="M27 96h95l-4 9zm-10 24h86l-3 7zm40-46h72l-7 6z"/>
+        <g fill="#fff3a8"><use href="#starburst" transform="translate(127 34) scale(1.6)"/><use href="#starburst" transform="translate(383 154) scale(.95)"/><use href="#starburst" transform="translate(390 29) scale(.8)"/></g>
+        <g fill="white"><use href="#starburst" transform="translate(109 44) scale(.6)"/><use href="#starburst" transform="translate(41 139) scale(.72)"/><use href="#starburst" transform="translate(364 165) scale(.51)"/></g>
+      </svg>
+      <h1 data-text="逐潮">逐潮</h1>
+      <div class="wordmark"><i></i>TIDE RUSH<i></i></div>
+    </div>
+    <div class="modes" role="group" aria-label="比赛模式">
+      <button id="classic" aria-pressed="true"><svg><use href="#clock"/></svg>经典计时</button>
+      <button id="challenge" aria-pressed="false"><svg><use href="#boosticon"/></svg>限时挑战</button>
+    </div>
+    <div class="route" id="route" aria-live="polite">珊瑚回廊 · 1,800 m</div>
+    <button class="mainbtn" id="start" disabled><span id="loadLabel">加载中…</span><svg><use href="#go"/></svg></button>
+    <div class="actions">
+      <button class="soft" id="closet" disabled><svg><use href="#hanger"/></svg>捏脸换装</button>
+      <button class="soft" id="homeEntry" disabled><svg><use href="#homeicon"/></svg>海底家园</button>
+    </div>
+  </div>
+  <div id="record"><svg><use href="#cup"/></svg><span id="bestKind">个人最佳</span><strong id="bestLabel"></strong></div>
+</main>
+<div id="toolbar">
+  <button class="round" id="guide" aria-label="玩法说明" title="玩法说明"><svg><use href="#helpicon"/></svg></button>
+  <button id="volume" class="round" aria-label="关闭声音" title="关闭声音"><svg><use href="#soundOn"/></svg></button>
+  <button id="full" class="round" aria-label="全屏" title="全屏"><svg><use href="#expand"/></svg></button>
+  <button id="pause" class="round" aria-label="暂停" title="暂停 (Esc)"><svg><use href="#pauseicon"/></svg></button>
+</div>
+<section id="wardrobe" class="layer">
+  <button id="backStyle" class="round back" aria-label="放弃修改并返回" title="放弃修改并返回"><svg><use href="#return"/></svg></button>
+  <div class="outfits">
+    <div class="studioTitle"><div><div class="eyebrow">TIDE RUSH　/　ATELIER</div>
+      <h2>我的人鱼</h2></div>
+      <div class="studioTools"><button id="undoLook">撤销</button><button id="resetLook">还原</button></div>
+    </div>
+    <div id="lookTabs" role="group" aria-label="造型分类"></div>
+    <div id="lookShelf">
+    <div id="lookPanel"></div>
+    <div id="clothing" hidden>
+    <div class="group-title"><h3>上衣</h3><small id="pieceInfo"></small></div>
+    <div id="tops" role="group" aria-label="选择上衣"></div>
+    <div class="group-title"><h3>鱼尾</h3><small id="finInfo"></small></div>
+    <div id="skins" role="group" aria-label="选择鱼尾"></div>
+    </div>
+    </div>
+    <button id="choose" class="mainbtn"><span>保存造型</span><svg><use href="#check"/></svg></button>
+  </div>
+  <div class="dragHint"><span><svg><use href="#drag"/></svg>拖动旋转</span>
+    <div class="views" role="group" aria-label="预览角度">
+      <button id="closer" aria-pressed="false">面部</button>
+      <button id="bust" aria-pressed="true">上身</button>
+      <button id="figure" aria-pressed="false">全身</button>
+      <button id="whole" aria-pressed="false">游姿</button>
+    </div>
+  </div>
+</section>
+<section id="hud" class="layer">
+  <div class="lap"><div class="area"><b id="index">01</b><span id="area">珊瑚花园</span></div>
+    <div class="timer"><span class="remaining">剩余</span><span class="time" id="time">00:00.00</span></div>
+    <div id="delta"></div>
+  </div>
+  <div class="road"><div class="line"><div id="doneLine"></div><i></i><i></i><strong id="pointer"></strong></div><svg><use href="#flag"/></svg><b id="percent">0%</b></div>
+  <div class="pearlCounter"><i class="ball"></i><b id="pearls">0</b><span>/ 120</span><div id="shellCount"><svg><use href="#shellIcon"/></svg><b id="shellTotal">0</b></div></div>
+  <div id="countdown"></div><div id="bonus"></div>
+  <div id="lesson"></div>
+  <div id="driftGauge" hidden>
+    <div id="driftPrompt"></div>
+    <div class="timing"><i id="needle"></i></div>
+  </div>
+  <div class="meter">
+    <div><strong id="km">0</strong><span>KM/H</span></div>
+    <div class="speedrail"><div id="speed"></div></div>
+    <div class="skid"><kbd>Shift</kbd> <span id="drift">转向时按住甩尾</span></div>
+  </div>
+  <button id="charge" aria-label="能量冲刺">
+    <div class="powerWrapper"><div class="bolt"><svg><use href="#boosticon"/></svg></div>
+      <div class="readout"><div class="amount"><span id="skill">潮汐冲刺</span><b id="energy">40%</b></div>
+      <div class="battery"><div id="fill"></div></div></div></div>
+    <div class="sub"><kbd>Space</kbd><span id="fireHint">蓄满后冲刺</span></div>
+  </button>
+  <div id="stick"><i></i></div>
+  <button class="round" id="slideBtn">甩尾</button>
+</section>
+<section id="how" class="layer dialog">
+  <div class="panel helpPanel">
+    <div class="eyebrow">HOW TO PLAY</div><h2>玩法说明</h2>
+    <p id="rules"></p>
+    <div class="rows">
+      <div><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>W 上浮，S 下潜，A / D 左右转向。也可用方向键</span></div>
+      <div><span><kbd>Shift</kbd> ＋ 转向</span><span>横向转弯时蓄力，在金色区松开，甩尾加速更久</span></div>
+      <div><span><kbd>Space</kbd></span><span>满能量时冲刺，冲刺中可撞碎海胆</span></div>
+      <div><span><kbd>Esc</kbd> / <kbd>P</kbd></span><span>暂停或继续比赛</span></div>
+    </div>
+    <p class="touchline">拖动屏幕控制方向，点击右下角冲刺。<span>转弯时按住甩尾键，指针进入金色区时松开。</span></p>
+    <div class="targets"><span><i class="ball"></i>珍珠充能</span><span><i class="loop"></i>穿环提速</span><span><i class="spine"></i>避开海胆</span></div>
+    <p class="harvest">捡到的珍珠和彩贝会存进家园，可以在商城换家具。</p><button class="mainbtn" id="ok"><span>知道了</span></button>
+  </div>
+</section>
+<section id="paused" class="layer dialog">
+  <div class="panel">
+    <div class="eyebrow">PAUSED</div><h2>比赛暂停</h2>
+    <p id="pauseInfo"></p><button id="pauseBay" class="soft"><svg><use href="#homeicon"/></svg>结束比赛，带收集物回家</button>
+    <button class="mainbtn" id="resume"><span>继续比赛</span><svg><use href="#go"/></svg></button>
+    <div class="actions">
+      <button id="redo" class="soft"><svg><use href="#again"/></svg>重新开始</button>
+      <button id="quit" class="soft"><svg><use href="#homeicon"/></svg>主菜单</button>
+    </div>
+    <button id="helpPause" class="subtle">查看玩法</button>
+  </div>
+</section>
+<section id="finish" class="layer dialog">
+  <div class="panel result">
+    <div id="raceTitle" class="eyebrow">经典计时 · 1,800 m</div><h2 id="complete">抵达终点</h2>
+    <div id="total"></div><p id="improve"></p>
+    <div class="stats"><div>珍珠<b id="sumPearl"></b></div><div>穿环<b id="sumRings"></b></div><div>完美<b id="sumPerfect"></b></div><div>碰撞<b id="sumHits"></b></div></div>
+    <p id="recap"></p><button id="bringHome" class="soft"><svg><use href="#homeicon"/></svg><span id="loot"></span> · 回家</button>
+    <button class="mainbtn" id="retry"><span>再来一局</span><svg><use href="#again"/></svg></button>
+    <div class="actions">
+      <button id="change" class="soft"><svg><use href="#hanger"/></svg>捏脸换装</button>
+      <button id="returnHome" class="soft"><svg><use href="#homeicon"/></svg>主菜单</button>
+    </div>
+    <button id="echo" class="subtle">最佳幻影　开</button>
+  </div>
+</section>
+<section id="haven" class="layer" aria-label="海底家园">
+  <div id="bayMain">
+    <header class="bayHeader">
+      <button id="exitBay" class="round" aria-label="返回主菜单" title="返回主菜单"><svg><use href="#return"/></svg></button>
+    <div class="bayTitle"><strong id="homeTitle">海底家园</strong><small id="homeSave"></small></div>
+      <div class="purse" id="funds" title="珍珠 · 彩贝"></div>
+      <button data-open="manual" class="round" aria-label="家园帮助" title="家园帮助"><svg><use href="#helpicon"/></svg></button>
+    </header>
+    <div id="lot" aria-label="家园地块"></div>
+    <div id="cameraBar">
+      <button id="toggleRoof" aria-pressed="false" title="显示屋顶">屋顶</button>
+      <button id="daylight" aria-pressed="false" title="切换为夜景光照">夜景</button>
+      <div><button id="lookLeft" aria-label="视角左转" title="视角左转"><svg><use href="#again"/></svg></button><button id="lookRight" aria-label="视角右转" title="视角右转"><svg><use href="#again"/></svg></button></div>
+      <div><button id="zoomOut" aria-label="缩小" title="缩小">−</button><button id="zoomIn" aria-label="放大" title="放大">+</button></div>
+      <button id="centerView" aria-label="重置视角" title="重置视角"><svg><use href="#targetIcon"/></svg></button>
+    </div>
+    <div id="viewNav">
+      <div id="viewHint"></div>
+      <nav class="bayNav">
+       <button id="enterRoom"><svg><use href="#doorIcon"/></svg>进屋</button>
+       <button id="enterBuild"><svg><use href="#hammer"/></svg>建造</button>
+       <button id="enterBag"><svg><use href="#boxIcon"/></svg>仓库</button>
+       <button data-open="shop"><svg><use href="#shopIcon"/></svg>商城</button>
+       <button id="sail" class="coralAction"><svg><use href="#flag"/></svg>去竞速</button>
+      </nav>
+    </div>
+    <div id="roomNav" hidden>
+      <div id="roomHint" aria-live="polite"></div>
+      <nav class="bayNav" aria-label="小屋互动">
+       <button id="leaveRoom"><svg><use href="#homeicon"/></svg>全景</button>
+       <button id="roomSwim"><svg><use href="#tail"/></svg>游动</button>
+       <button id="roomSit"><svg><use href="#seatIcon"/></svg><span>坐下</span></button>
+       <button id="roomMirror"><svg><use href="#glassIcon"/></svg><span>照镜</span></button>
+       <button id="roomDress" class="coralAction"><svg><use href="#hanger"/></svg>换装</button>
+      </nav>
+    </div>
+    <div id="workbench" hidden>
+      <div id="buildPrompt">
+        <span id="helpTool"></span>
+        <div id="selection"><b id="selName"></b><button id="useItem" hidden></button><button id="moveItem">移动</button><button id="takeItem">收回</button></div>
+        <button id="cancelTool">取消</button>
+      </div>
+      <div class="dock">
+        <div class="toolTabs">
+          <button id="chooseBuild">建材</button><button id="chooseStuff">家具</button>
+          <button id="roofs">碧海瓦</button>
+          <button id="rotateItem"><svg><use href="#again"/></svg>旋转</button>
+          <button id="scrap">拆除</button>
+          <button id="undoHome" aria-label="撤销" title="撤销 (Z)"><svg><use href="#undo"/></svg></button>
+          <button id="redoHome" aria-label="恢复" title="恢复"><svg><use href="#undo"/></svg></button>
+          <button data-open="clean" aria-label="清空地块" title="清空地块"><svg><use href="#bin"/></svg></button>
+          <button class="coralAction" id="finishBuild">完成</button>
+        </div>
+        <div id="tray"></div>
+      </div>
+    </div>
+  </div>
+  <div id="homeModal" role="dialog" aria-modal="true" hidden>
+    <div class="baySheet">
+      <button id="closeSheet" class="round" aria-label="关闭">×</button>
+      <div id="shopSheet" hidden>
+        <div class="shopHead"><h2>贝壳商城</h2><span id="ownedCount"></span><div id="storeMoney" class="purse"></div></div>
+        <nav id="shopTabs"></nav>
+        <div id="shopGoods"></div>
+        <div class="shopFoot">
+          <img id="itemPhoto" alt="">
+          <div><b id="itemName"></b><small id="itemDesc"></small></div>
+          <div id="shopBill" class="cost"></div>
+          <button id="purchase">兑换入库</button>
+          <button id="buyPlace" class="coralAction">兑换并摆放</button>
+        </div>
+      </div>
+      <div id="manualSheet" class="words" hidden>
+        <h2>家园指南</h2>
+        <p><b>进屋互动</b>　点空地游过去，点座椅或床沿坐下。穿衣镜和梳妆台能照镜，衣柜可以换装，点灯切换昼夜。拖动看四周，选「全景」回到小岛。</p>
+        <p><b>拾贝与兑换</b>　点小岛周围的发光物，或去赛道收集金色珍珠和粉色彩贝。拾取就能入账。每天和每次完赛后，小岛会补充拾贝点。</p>
+        <p><b>亲手搭建</b>　选建材后点地面或拖动铺地板。门窗和墙装在地板边缘，用旋转切换方向。切换瓦色可预览屋顶，近处的墙会自动降低。拆除不会丢失家具。</p>
+        <p><b>布置与查看</b>　仓库中可摆放的家具会排在前面，点击「已摆」项可直接定位场景中的家具。点击家具就能移动、旋转或收回。拖动空地转动视角，放大后拖动平移。按 R 旋转物件，按 Z 撤销。</p>
+        <p><b>存档</b>　房子、库存和余额保存在当前浏览器。清理浏览器数据或换设备前，可导出备份。</p>
+        <div class="sheetActions"><button id="backup">导出存档</button><button id="importPlan">导入存档</button><input id="saveFile" type="file" accept=".json,application/json" hidden></div>
+      </div>
+      <div id="cleanSheet" class="words" hidden><h2>重新建造？</h2><p>所有家具将收回仓库，墙和地板会被移除。余额不变，本次可以撤销。</p><div class="sheetActions"><button id="neverMind">取消</button><button id="clearAll" class="coralAction">清空地块</button></div></div>
+      <div id="restoreSheet" class="words" hidden><h2>恢复存档？</h2><p>将用所选文件替换本机的家园、库存和余额。当前家园不能通过撤销找回。竞速成绩和衣橱不受影响。</p><div class="sheetActions"><button id="applyPlan" class="coralAction">确认恢复</button></div></div>
+    </div>
+  </div>
+</section>
+
+<div id="warning" role="alert" hidden></div>
+<script src="./tiderush-3b39f9d343.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
