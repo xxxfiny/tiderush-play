@@ -1348,42 +1348,196 @@ kbd {
   }
 }
 
-/* Mode selection and high-contrast race signals. */
-.modes {
-  display: flex;
-  gap: 0.22em;
-  padding: 0.24em;
-  border: 1px solid #a9f7ff6e;
-  border-radius: 1em;
-  background: linear-gradient(130deg, #063652eb, #041f40eb);
-  box-shadow: 0 4px 14px #00182c3d;
-}
-.modes button {
-  flex: 1;
+/* Multi-track selector, live race rank, dual nitro pips, and podium standings. */
+.tracks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.38em;
+  padding: 0.3em;
+  border: 1px solid #a9f7ff6e;
+  border-radius: 1.05em;
+  background: linear-gradient(130deg, #063652eb, #041f40eb);
+  box-shadow: 0 4px 16px #00182c44;
+}
+.tracks button {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.14em;
+  padding: 0.48em 0.72em;
   border-radius: 0.76em;
-  min-height: max(40px, 2.7em);
-  font-size: 1em;
   color: #e6faff;
+  background: #ffffff08;
+  border: 1px solid transparent;
   transition:
-    color 0.2s,
-    background-color 0.2s;
+    color 0.18s,
+    background-color 0.18s,
+    border-color 0.18s;
 }
-.modes button svg {
-  width: 1.12em;
-  height: 1.12em;
+.tracks .tName {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34em;
+  font-size: 0.96em;
+  font-weight: 800;
 }
-#challenge svg {
+.tracks small {
+  font-size: 0.72em;
+  opacity: 0.84;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.tracks button svg {
+  width: 1.08em;
+  height: 1.08em;
+  color: #79fff5;
+}
+.tracks #trench svg {
   color: #ffe581;
 }
-.modes button[aria-pressed='true'] {
+.tracks #temple svg {
+  color: #ffb86c;
+}
+.tracks #daily svg {
+  color: #ff9ed8;
+}
+.tracks button[aria-pressed='true'] {
   background: linear-gradient(150deg, #c2fff6, #5ae5eb);
   color: #033450;
-  font-weight: 850;
+  border-color: #ffffff88;
   box-shadow: inset 0 0 0 1px #ffffff61;
 }
-#challenge[aria-pressed='true'] {
+.tracks button[aria-pressed='true'] svg {
+  color: #06415c;
+}
+.tracks #trench[aria-pressed='true'] {
   background: linear-gradient(155deg, #fff4bc, #ffca54);
+}
+.tracks #temple[aria-pressed='true'] {
+  background: linear-gradient(155deg, #ffe2b3, #ff9966);
+}
+.tracks #trench[aria-pressed='true'] svg,
+.tracks #temple[aria-pressed='true'] svg {
+  color: #3a1f05;
+}
+.tracks #daily[aria-pressed='true'] {
+  background: linear-gradient(150deg, #ffd6f2, #9fe7ff);
+}
+.tracks #daily[aria-pressed='true'] svg {
+  color: #6f2162;
+}
+#rankBadge {
+  padding: 0.14em 0.56em;
+  border-radius: 99px;
+  font-size: 0.86em;
+  font-weight: 900;
+  background: linear-gradient(145deg, #ffe98a, #ffb347);
+  color: #291605;
+  text-shadow: none;
+  box-shadow: 0 2px 10px #ffb84455;
+}
+#rankBadge[data-rank='2'] {
+  background: linear-gradient(145deg, #e4f4ff, #9cc7e8);
+  color: #0a253d;
+}
+#rankBadge[data-rank='3'],
+#rankBadge[data-rank='4'] {
+  background: #083453d8;
+  color: #c7f0ff;
+  border: 1px solid #88e8ff55;
+}
+#nitroPips {
+  display: inline-flex;
+  gap: 0.24em;
+  margin-left: auto;
+  margin-right: 0.35em;
+}
+#nitroPips i {
+  display: block;
+  width: 0.85em;
+  height: 0.44em;
+  border-radius: 3px;
+  background: #062a42;
+  border: 1px solid #7fefff66;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+#nitroPips i.on {
+  background: linear-gradient(90deg, #62fff2, #ffe985);
+  border-color: #fff6c2;
+  box-shadow: 0 0 8px #7efff5;
+}
+#charge.cww {
+  border-color: #ffe885;
+  box-shadow:
+    0 0 24px #ffcf4d88,
+    inset 0 0 18px #66fff555;
+}
+#charge.cww #fill {
+  background: linear-gradient(90deg, #ff79c6, #ffe676 52%, #7afff8);
+}
+#pearlMax {
+  font-style: inherit;
+}
+#podiumBadge {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6em;
+  margin: 0.2em 0 0.4em;
+}
+.pRank {
+  padding: 0.22em 0.78em;
+  border-radius: 99px;
+  background: #0b4161;
+  border: 1px solid #8af5ff66;
+  font-weight: 800;
+  color: #dfffff;
+}
+.pGrade {
+  padding: 0.22em 0.82em;
+  border-radius: 99px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  background: linear-gradient(150deg, #fff3a3, #ffae42);
+  color: #2f1404;
+}
+.pGrade.gA {
+  background: linear-gradient(150deg, #b6fff2, #4ce2d2);
+  color: #053242;
+}
+.pGrade.gB,
+.pGrade.gC {
+  background: #174c6b;
+  color: #d6f5ff;
+}
+#standings {
+  display: grid;
+  gap: 0.28em;
+  margin: 0.45em 0 0.7em;
+  padding: 0.55em 0.75em;
+  border-radius: 0.85em;
+  background: #042541b0;
+  border: 1px solid #96efff33;
+  font-size: 0.88em;
+}
+.stRow {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  color: #cdeff8;
+}
+.stRow.me {
+  color: #ffe88f;
+  font-weight: 800;
+}
+.stRow b {
+  width: 1.8em;
+  font-family: var(--num);
+}
+.stRow em {
+  margin-left: auto;
+  font-style: normal;
+  font-family: var(--num);
 }
 #challenge[aria-pressed='true'] svg {
   color: inherit;
@@ -1411,14 +1565,17 @@ kbd {
   color: var(--gold);
   font-size: 0.91em;
 }
-[data-course='challenge'] .remaining {
+[data-course='challenge'] .remaining,
+[data-course='daily'] .remaining {
   display: inline;
 }
-[data-course='challenge'] .time {
+[data-course='challenge'] .time,
+[data-course='daily'] .time {
   color: #fff2bd;
   min-width: 3.2em;
 }
-[data-course='challenge'] .time.urgent {
+[data-course='challenge'] .time.urgent,
+[data-course='daily'] .time.urgent {
   color: #ffad90;
   text-shadow:
     0 1px 5px #51011a,
@@ -1610,7 +1767,11 @@ kbd {
     font-size: 1.14em;
   }
   .modes button {
-    font-size: 0.9em;
+    font-size: 0.84em;
+    gap: 0.22em;
+  }
+  .route {
+    text-align: center;
   }
 }
 
@@ -1622,9 +1783,31 @@ body[data-view='home'] #guide {
   display: flex;
 }
 #homeEntry {
+  position: relative;
   background: linear-gradient(135deg, #087e91ef, #05446dea);
   color: #bdfff9;
   border-color: #90f7eb;
+}
+#homeEntry[data-badge]:not([data-badge=''])::after,
+#openGoals[data-badge]:not([data-badge=''])::after {
+  content: attr(data-badge);
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 1.45em;
+  height: 1.45em;
+  padding: 0 0.32em;
+  border-radius: 999px;
+  background: linear-gradient(155deg, #fff3b0, #ff9966);
+  color: #2d1221;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.45em;
+  text-align: center;
+  box-shadow: 0 2px 8px #001b3877;
+}
+#openGoals {
+  position: relative;
 }
 #homeEntry svg {
   color: var(--gold);
@@ -1800,10 +1983,28 @@ body[data-view='haven'] #haven {
 #redoHome svg {
   transform: scaleX(-1);
 }
-#cameraBar #centerView {
+#cameraBar #centerView,
+#cameraBar #snapHome {
   width: 2.8em;
   align-self: flex-end;
   border-radius: 50%;
+}
+#haven.shutter::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  background: #ffffff;
+  animation: shutterFlash 0.34s ease-out forwards;
+}
+@keyframes shutterFlash {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 0;
+  }
 }
 #cameraBar [aria-pressed='true'] {
   color: #07344a;
@@ -2111,6 +2312,98 @@ body[data-view='haven'] #haven {
   color: #fff6d0;
   gap: 0.7em;
 }
+.cost .lack {
+  color: #ff9e9e;
+  opacity: 0.92;
+}
+#goalsSheet {
+  width: min(93vw, 680px);
+  height: min(88dvh, 720px);
+  padding: 1.55em 1.56em 1.2em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9em;
+}
+#goalsCount {
+  color: #aff9ed;
+}
+#goalsList {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.62em;
+  overflow: auto;
+  padding-right: 4px;
+  touch-action: pan-y;
+}
+.goalCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9em;
+  padding: 0.85em 1.05em;
+  border-radius: 1em;
+  background: #0d445f;
+  border: 1px solid #aefaff28;
+}
+.goalCard.ready {
+  background: linear-gradient(135deg, #135d78, #0e4663);
+  border-color: #ffe38f99;
+  box-shadow: inset 0 0 0 1px #ffdf7944;
+}
+.goalCard.claimed {
+  opacity: 0.68;
+}
+.goalInfo {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 0.25em;
+}
+.goalInfo strong {
+  font-size: 1.04em;
+  color: #f3ffff;
+}
+.goalInfo small {
+  color: #b7e4ee;
+  font-size: 0.86em;
+}
+.goalTrack {
+  height: 6px;
+  border-radius: 99px;
+  background: #04253e;
+  overflow: hidden;
+  margin-top: 0.22em;
+}
+.goalTrack i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #5ef1df, #ffe17d);
+}
+.goalSide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.42em;
+  flex-shrink: 0;
+}
+.goalSide button {
+  padding: 0.46em 1.08em;
+  border-radius: 0.78em;
+  font-size: 0.92em;
+  border: 1px solid transparent;
+}
+.goalProg,
+.goalTag {
+  font-size: 0.84em;
+  font-weight: 700;
+  color: #9be4ec;
+}
+.goalTag {
+  color: #9ff7c8;
+}
 #shopGoods small {
   font-size: 0.75em;
 }
@@ -2233,7 +2526,8 @@ body[data-view='haven'] #haven {
     width: 34px;
     height: 36px;
   }
-  #cameraBar #centerView {
+  #cameraBar #centerView,
+  #cameraBar #snapHome {
     width: 36px;
   }
   #lot {
@@ -2962,6 +3256,8 @@ body[data-view='haven'] #warning {
 <symbol id="targetIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></symbol>
 <symbol id="undo" viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M3 10h10q8 0 8 10"/></symbol>
 <symbol id="bin" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m-10 0 2 15h10l2-15M10 10v7m4-7v7"/></symbol>
+<symbol id="sparkIcon" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2q1.4 8.6 10 10-8.6 1.4-10 10-1.4-8.6-10-10 8.6-1.4 10-10Z"/></symbol>
+<symbol id="cameraIcon" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="14" r="3.6"/></symbol>
 </defs></svg>
 <canvas id="ocean"></canvas><div id="cover"></div>
 <canvas id="spray"></canvas><div id="flash"></div>
@@ -2982,11 +3278,13 @@ body[data-view='haven'] #warning {
       <h1 data-text="逐潮">逐潮</h1>
       <div class="wordmark"><i></i>TIDE RUSH<i></i></div>
     </div>
-    <div class="modes" role="group" aria-label="比赛模式">
-      <button id="classic" aria-pressed="true"><svg><use href="#clock"/></svg>经典计时</button>
-      <button id="challenge" aria-pressed="false"><svg><use href="#boosticon"/></svg>限时挑战</button>
+    <div class="tracks" role="group" aria-label="选择赛道">
+      <button id="bay" aria-pressed="true"><span class="tName"><svg><use href="#wave"/></svg>珊瑚海湾</span><small>2.4 km · ★★</small></button>
+      <button id="trench" aria-pressed="false"><span class="tName"><svg><use href="#boosticon"/></svg>深渊海沟</span><small>3.2 km · ★★★</small></button>
+      <button id="temple" aria-pressed="false"><span class="tName"><svg><use href="#cup"/></svg>沉星回环</span><small>3.6 km · ★★★★</small></button>
+      <button id="daily" aria-pressed="false"><span class="tName"><svg><use href="#sparkIcon"/></svg>每日海潮</span><small>3.0 km · 限时</small></button>
     </div>
-    <div class="route" id="route" aria-live="polite">珊瑚回廊 · 1,800 m</div>
+    <div class="route" id="route" aria-live="polite">2,400 m · 4人竞速 · 洋流加速带 · 弹跳水母</div>
     <button class="mainbtn" id="start" disabled><span id="loadLabel">加载中…</span><svg><use href="#go"/></svg></button>
     <div class="actions">
       <button class="soft" id="closet" disabled><svg><use href="#hanger"/></svg>捏脸换装</button>
@@ -3030,12 +3328,12 @@ body[data-view='haven'] #warning {
   </div>
 </section>
 <section id="hud" class="layer">
-  <div class="lap"><div class="area"><b id="index">01</b><span id="area">珊瑚花园</span></div>
+  <div class="lap"><div class="area"><b id="index">01</b><span id="area">珊瑚花园</span><strong id="rankBadge" hidden>第 1 名</strong></div>
     <div class="timer"><span class="remaining">剩余</span><span class="time" id="time">00:00.00</span></div>
     <div id="delta"></div>
   </div>
   <div class="road"><div class="line"><div id="doneLine"></div><i></i><i></i><strong id="pointer"></strong></div><svg><use href="#flag"/></svg><b id="percent">0%</b></div>
-  <div class="pearlCounter"><i class="ball"></i><b id="pearls">0</b><span>/ 120</span><div id="shellCount"><svg><use href="#shellIcon"/></svg><b id="shellTotal">0</b></div></div>
+  <div class="pearlCounter"><i class="ball"></i><b id="pearls">0</b><span>/ <em id="pearlMax">120</em></span><div id="shellCount"><svg><use href="#shellIcon"/></svg><b id="shellTotal">0</b></div></div>
   <div id="countdown"></div><div id="bonus"></div>
   <div id="lesson"></div>
   <div id="driftGauge" hidden>
@@ -3047,11 +3345,11 @@ body[data-view='haven'] #warning {
     <div class="speedrail"><div id="speed"></div></div>
     <div class="skid"><kbd>Shift</kbd> <span id="drift">转向时按住甩尾</span></div>
   </div>
-  <button id="charge" aria-label="能量冲刺">
+  <button id="charge" aria-label="潮汐氮气">
     <div class="powerWrapper"><div class="bolt"><svg><use href="#boosticon"/></svg></div>
-      <div class="readout"><div class="amount"><span id="skill">潮汐冲刺</span><b id="energy">40%</b></div>
+      <div class="readout"><div class="amount"><span id="skill">潮汐氮气</span><span id="nitroPips" aria-label="氮气槽"><i></i><i></i></span><b id="energy">55%</b></div>
       <div class="battery"><div id="fill"></div></div></div></div>
-    <div class="sub"><kbd>Space</kbd><span id="fireHint">蓄满后冲刺</span></div>
+    <div class="sub"><kbd>Space</kbd><span id="fireHint">蓄满入槽 · 接小喷触发 CWW</span></div>
   </button>
   <div id="stick"><i></i></div>
   <button class="round" id="slideBtn">甩尾</button>
@@ -3062,8 +3360,8 @@ body[data-view='haven'] #warning {
     <p id="rules"></p>
     <div class="rows">
       <div><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>W 上浮，S 下潜，A / D 左右转向。也可用方向键</span></div>
-      <div><span><kbd>Shift</kbd> ＋ 转向</span><span>横向转弯时蓄力，在金色区松开，甩尾加速更久</span></div>
-      <div><span><kbd>Space</kbd></span><span>满能量时冲刺，冲刺中可撞碎海胆</span></div>
+      <div><span><kbd>Shift</kbd> ＋ 转向</span><span>横向转弯甩尾集气，金色区松开触发完美小喷，松手后按 Space 可接双喷或 CWW 超喷</span></div>
+      <div><span><kbd>Space</kbd></span><span>GO 瞬间按触发完美起步喷；赛中释放双槽氮气，小喷期间放氮气触发 CWW 潮汐超喷，可撞碎海胆与漩涡</span></div>
       <div><span><kbd>Esc</kbd> / <kbd>P</kbd></span><span>暂停或继续比赛</span></div>
     </div>
     <p class="touchline">拖动屏幕控制方向，点击右下角冲刺。<span>转弯时按住甩尾键，指针进入金色区时松开。</span></p>
@@ -3085,9 +3383,11 @@ body[data-view='haven'] #warning {
 </section>
 <section id="finish" class="layer dialog">
   <div class="panel result">
-    <div id="raceTitle" class="eyebrow">经典计时 · 1,800 m</div><h2 id="complete">抵达终点</h2>
+    <div id="raceTitle" class="eyebrow">珊瑚海湾 · 2,400 m</div><h2 id="complete">抵达终点</h2>
+    <div id="podiumBadge" hidden></div>
     <div id="total"></div><p id="improve"></p>
-    <div class="stats"><div>珍珠<b id="sumPearl"></b></div><div>穿环<b id="sumRings"></b></div><div>完美<b id="sumPerfect"></b></div><div>碰撞<b id="sumHits"></b></div></div>
+    <div id="standings" hidden></div>
+    <div class="stats"><div>珍珠<b id="sumPearl"></b></div><div>穿环<b id="sumRings"></b></div><div>超喷<b id="sumCww"></b></div><div>碰撞<b id="sumHits"></b></div></div>
     <p id="recap"></p><button id="bringHome" class="soft"><svg><use href="#homeicon"/></svg><span id="loot"></span> · 回家</button>
     <button class="mainbtn" id="retry"><span>再来一局</span><svg><use href="#again"/></svg></button>
     <div class="actions">
@@ -3103,6 +3403,7 @@ body[data-view='haven'] #warning {
       <button id="exitBay" class="round" aria-label="返回主菜单" title="返回主菜单"><svg><use href="#return"/></svg></button>
     <div class="bayTitle"><strong id="homeTitle">海底家园</strong><small id="homeSave"></small></div>
       <div class="purse" id="funds" title="珍珠 · 彩贝"></div>
+      <button data-open="goals" id="openGoals" class="round" aria-label="海潮目标" title="海潮目标"><svg><use href="#cup"/></svg></button>
       <button data-open="manual" class="round" aria-label="家园帮助" title="家园帮助"><svg><use href="#helpicon"/></svg></button>
     </header>
     <div id="lot" aria-label="家园地块"></div>
@@ -3112,6 +3413,7 @@ body[data-view='haven'] #warning {
       <div><button id="lookLeft" aria-label="视角左转" title="视角左转"><svg><use href="#again"/></svg></button><button id="lookRight" aria-label="视角右转" title="视角右转"><svg><use href="#again"/></svg></button></div>
       <div><button id="zoomOut" aria-label="缩小" title="缩小">−</button><button id="zoomIn" aria-label="放大" title="放大">+</button></div>
       <button id="centerView" aria-label="重置视角" title="重置视角"><svg><use href="#targetIcon"/></svg></button>
+      <button id="snapHome" aria-label="拍照留念" title="拍照留念"><svg><use href="#cameraIcon"/></svg></button>
     </div>
     <div id="viewNav">
       <div id="viewHint"></div>
@@ -3169,9 +3471,13 @@ body[data-view='haven'] #warning {
           <button id="buyPlace" class="coralAction">兑换并摆放</button>
         </div>
       </div>
+      <div id="goalsSheet" hidden>
+        <div class="shopHead"><h2>海潮目标</h2><span id="goalsCount"></span><div id="goalsMoney" class="purse"></div></div>
+        <div id="goalsList"></div>
+      </div>
       <div id="manualSheet" class="words" hidden>
         <h2>家园指南</h2>
-        <p><b>进屋互动</b>　点空地游过去，点座椅或床沿坐下。穿衣镜和梳妆台能照镜，衣柜可以换装，点灯切换昼夜。拖动看四周，选「全景」回到小岛。</p>
+        <p><b>进屋互动</b>　点空地游过去，点座椅、床沿或秋千坐下。穿衣镜和梳妆台能照镜，钢琴与竖琴可弹奏旋律，沉船宝箱每天及完赛后可开箱领宝，喷泉与鱼缸可触发水花互动，衣柜可以换装，点灯切换昼夜。右侧相机键可导出纯净合影。</p>
         <p><b>拾贝与兑换</b>　点小岛周围的发光物，或去赛道收集金色珍珠和粉色彩贝。拾取就能入账。每天和每次完赛后，小岛会补充拾贝点。</p>
         <p><b>亲手搭建</b>　选建材后点地面或拖动铺地板。门窗和墙装在地板边缘，用旋转切换方向。切换瓦色可预览屋顶，近处的墙会自动降低。拆除不会丢失家具。</p>
         <p><b>布置与查看</b>　仓库中可摆放的家具会排在前面，点击「已摆」项可直接定位场景中的家具。点击家具就能移动、旋转或收回。拖动空地转动视角，放大后拖动平移。按 R 旋转物件，按 Z 撤销。</p>
@@ -3185,4 +3491,4 @@ body[data-view='haven'] #warning {
 </section>
 
 <div id="warning" role="alert" hidden></div>
-<script src="./tiderush-03e3092a87.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
+<script src="./tiderush-64287ea40f.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
