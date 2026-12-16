@@ -2,9 +2,9 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#04203d"><title>逐潮 · Tide Rush｜海底竞速与家园</title>
-<meta name="description" content="自由捏脸换装，在五个海域竞速，穿过金门寻找十件宝物，布置海底家园并经营拾贝旅舍。支持键盘和触屏操作。">
+<meta name="description" content="跟随月光鲸开启三章夜航。在五个海域借流竞速，穿过金门寻宝，捏脸换装，布置海底家园并经营拾贝旅舍。支持键盘和触屏操作。">
 <meta property="og:title" content="逐潮 · Tide Rush｜海底竞速与家园">
-<meta property="og:description" content="从六套造型中挑选你的美人鱼，自由捏脸换装，挑战海底赛道，经营拾贝旅舍。">
+<meta property="og:description" content="月光鲸之夜开放了！借流超车，摘星花，把鲸影灯带回拾贝旅舍。">
 <link rel="preload" href="./swimmer-79a9ec1b09.glb" as="fetch" crossorigin>
 <link rel="preload" href="./parts-dafe094838.glb" as="fetch" crossorigin>
 <link rel="prefetch" as="image" href="./portraits-2b3bd295ec.webp">
@@ -2590,6 +2590,420 @@ font-size:14px;font-weight:700;width:max-content;max-width:95vw;padding:0.8em 1.
     text-align: center;
     font-size: 0.86em;
     letter-spacing: 0;
+  }
+}
+
+.tracks #moonButton {
+  color: #fff9dc;
+  border-color: #f1d59880;
+  background:
+    radial-gradient(ellipse at 90% 125%, #86dcff96, transparent 64%),
+    linear-gradient(128deg, #533f97, #28438e);
+}
+.tracks #moonButton svg {
+  color: #ffe294;
+  fill: #ffe29433;
+}
+.tracks #moonButton[aria-pressed='true'] {
+  border-color: #fff4bf;
+  box-shadow: inset 0 0 0 1px #ffda7d;
+}
+#nightChart {
+  color: #eefaff;
+  margin: auto;
+  padding: 0;
+  width: min(94vw, 620px);
+  max-width: 94vw;
+  max-height: 94vh;
+  max-height: 94dvh;
+  border-radius: 26px;
+  border: 1px solid #8acff6a1;
+  background: linear-gradient(162deg, #172356, #101d42 52%, #0c213c);
+  box-shadow:
+    0 24px 80px #020c28b8,
+    inset 0 0 30px #64b3ff19;
+  overflow: auto;
+  overscroll-behavior: contain;
+  font-size: clamp(14px, 2.75vw, 16px);
+  text-align: left;
+}
+#nightChart,
+#nightChart * {
+  touch-action: pan-y;
+}
+#nightChart::backdrop {
+  background: #040d27ab;
+  backdrop-filter: blur(6px);
+}
+#nightChart button:focus-visible {
+  outline-offset: -3px;
+  border-radius: 13px;
+}
+.nightBanner {
+  position: relative;
+  padding: 2em 0 1.75em 1.9em;
+  background: linear-gradient(170deg, #151844, #254986 96%, transparent);
+  isolation: isolate;
+}
+#nightChart .moonArt {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  stroke: none;
+}
+.nightBanner > span {
+  font-size: 0.79em;
+  letter-spacing: 0.13em;
+  color: #9cedfb;
+  font-weight: 650;
+}
+#nightTitle {
+  margin: 0.18em 0;
+  color: #fff3cb;
+  font-size: 2.16em;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+  text-shadow: 0 3px 16px #2457b3;
+}
+#nightProgress {
+  margin: 0;
+  font-size: 0.87em;
+  color: #e6edff;
+  font-weight: 650;
+}
+#nightClose {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font:
+    26px/1 Arial,
+    sans-serif;
+  background: #0b153ba8;
+  border: 1px solid #acecff5c;
+}
+#nightList {
+  padding: 16px 16px 0;
+  display: grid;
+  gap: 10px;
+}
+.nightRow {
+  --light: #91f1fe;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.7em;
+  align-items: stretch;
+  border-radius: 16px;
+  border: 1px solid #b0e6ff36;
+  background: linear-gradient(116deg, #214675, #1a3059);
+}
+.nightRow:nth-child(2) {
+  --light: #ffcee7;
+  background: linear-gradient(116deg, #49386b, #282e5b);
+}
+.nightRow:nth-child(3) {
+  --light: #ffe3a0;
+  background: linear-gradient(116deg, #264679, #242953);
+}
+#nightChart .nightGo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0.9em 1.08em;
+  gap: 0.45em;
+  white-space: normal;
+  text-align: left;
+  border-radius: 16px;
+}
+.nightGo:hover,
+.nightPrize:hover {
+  background: #b0eeff0e;
+}
+.nightName,
+.nightTask {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  line-height: 1.35;
+}
+.nightName {
+  font-size: 1.12em;
+  font-weight: 780;
+  letter-spacing: 0.04em;
+}
+.nightName i {
+  font: italic 800 0.92em var(--num);
+  color: var(--light);
+}
+.nightName small {
+  margin-left: auto;
+  color: #d1e2ff;
+  font-size: 0.69em;
+  letter-spacing: 0.02em;
+}
+.nightStory {
+  color: #cfe3ff;
+  font-size: 0.83em;
+  line-height: 1.56;
+  font-weight: 450;
+}
+.nightTask {
+  font-size: 0.88em;
+  color: var(--light);
+}
+.nightTask b {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 0.92em;
+}
+.nightPrize {
+  border-left: 1px solid #d5e7ff24;
+  background: radial-gradient(circle at 50% 50%, #a6dbff1a, transparent 70%);
+  flex-direction: column;
+  border-radius: 0 16px 16px 0;
+  gap: 0.18em;
+  padding: 0.48em 0;
+}
+.nightPrize img {
+  width: 4.1em;
+  border-radius: 12px;
+}
+.nightPrize span {
+  color: #fff3d6;
+  font-size: 0.78em;
+}
+.nightPrize b {
+  color: var(--light);
+  font-size: 0.72em;
+}
+.nightFoot {
+  text-align: center;
+  color: #b6cfea;
+  font-size: 0.8em;
+  line-height: 1.75;
+  margin: 1em 0 1.2em;
+}
+#finishGates {
+  position: absolute;
+  top: calc(var(--top) + 2.9em);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  border: 1px solid #fdc6ed8a;
+  padding: 0.37em 0.95em;
+  border-radius: 20px;
+  background: #201840d9;
+  font-size: clamp(12px, 1.12vw, 16px);
+  font-weight: 700;
+  white-space: nowrap;
+  color: #fff4df;
+}
+#finishGates i {
+  font-style: normal;
+  color: #f7a7ff;
+  font-size: 1.16em;
+  width: 1.22em;
+  text-align: center;
+}
+#finishHint {
+  margin-left: 0.4em;
+}
+#finishGates i[data-outcome='perfect'] {
+  color: #ffde72;
+}
+#finishGates i[data-outcome='ring'] {
+  color: #56ffe9;
+}
+#finishGates i[data-outcome='miss'] {
+  color: #ff8f8e;
+}
+#duel {
+  display: table;
+  font-size: max(0.78em, 12px);
+  margin-top: 0.4em;
+  padding: 0.29em 0.7em;
+  color: #ffefbd;
+  border-radius: 0.6em;
+  background: #051d44bc;
+  font-weight: 700;
+}
+#wakeGauge {
+  position: absolute;
+  bottom: 5.8%;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 14em;
+  background: #042244df;
+  color: #bcffff;
+  text-align: center;
+  font-size: clamp(12px, 1.35vw, 16px);
+  line-height: 1.4;
+  font-weight: 750;
+  padding: 0.55em 1.12em 0.84em;
+  border-radius: 16px;
+  border: 1px solid #91eeff80;
+  white-space: nowrap;
+}
+#wakeGauge.armed {
+  color: #fff1aa;
+  border-color: #ffed99;
+}
+#wakeGauge div {
+  height: 5px;
+  border-radius: 4px;
+  background: #306493;
+  margin-top: 0.36em;
+}
+#wakeFill {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+@media (max-aspect-ratio: 1/1) {
+  #duel {
+    position: fixed;
+    right: var(--pad);
+    top: calc(var(--top) + 3.7em);
+    font-size: 11px;
+  }
+  #finishGates {
+    top: calc(var(--top) + 9.1em);
+  }
+  #finishGates:not([hidden]) ~ #bonus {
+    top: max(24%, calc(var(--top) + 168px));
+    font-size: 1.08em;
+  }
+}
+@media (max-width: 550px) {
+  .nightBanner {
+    padding: 1.6em 0 1.55em 1em;
+  }
+  #nightChart .moonArt {
+    width: 85%;
+    left: auto;
+    right: 0;
+  }
+  .nightBanner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #192956 30%, transparent 70%);
+    z-index: -1;
+  }
+  #nightTitle {
+    font-size: 1.68em;
+  }
+  .nightBanner > span {
+    font-size: 0.73em;
+  }
+  #nightClose {
+    top: 6px;
+    right: 6px;
+    width: 30px;
+    height: 30px;
+  }
+  #nightList {
+    padding: 10px 9px 0;
+    gap: 8px;
+  }
+  .nightRow {
+    grid-template-columns: minmax(0, 1fr) 5.85em;
+  }
+  #nightChart .nightGo {
+    padding: 0.78em 0.66em;
+  }
+  .nightName {
+    font-size: 1.02em;
+    gap: 0.35em;
+    flex-wrap: wrap;
+  }
+  .nightTask {
+    font-size: 0.84em;
+  }
+  .nightFoot {
+    font-size: 0.75em;
+  }
+  #wakeGauge {
+    bottom: 21%;
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .nightBanner {
+    padding: 1em 0 1em 1.4em;
+  }
+  #nightTitle {
+    font-size: 1.7em;
+  }
+  .nightRow {
+    font-size: 13px;
+  }
+  #nightList {
+    padding: 8px 10px 0;
+    gap: 7px;
+  }
+  #nightChart .nightGo {
+    padding: 0.6em 1em;
+  }
+  #wakeGauge {
+    bottom: 3%;
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  #nightChart[open] {
+    display: grid;
+    grid-template-columns: 31% minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    width: min(94vw, 790px);
+    font-size: 13px;
+  }
+  #nightList {
+    grid-column: 2;
+    grid-row: 1/3;
+    padding: 9px 9px 9px 0;
+  }
+  .nightBanner {
+    padding: 100px 6px 0;
+    text-align: center;
+    background: none;
+  }
+  #nightChart .moonArt {
+    width: 100%;
+    height: 98px;
+  }
+  #nightTitle {
+    font-size: 1.7em;
+  }
+  .nightBanner > span {
+    font-size: 0.79em;
+    letter-spacing: 0;
+  }
+  #nightClose {
+    width: 30px;
+    height: 30px;
+    top: 6px;
+    right: auto;
+    left: 6px;
+  }
+  .nightFoot {
+    padding: 0 9px;
+    font-size: 11px;
+    line-height: 1.6;
+    text-wrap: balance;
+  }
+  .nightRow {
+    grid-template-columns: minmax(0, 1fr) 6em;
+  }
+  .nightName {
+    gap: 0.35em;
+    letter-spacing: 0;
+  }
+  .nightPrize img {
+    width: 3.6em;
   }
 }
 
@@ -5769,7 +6183,8 @@ body[data-view='haven'] #warning {
       <button id="jellybay" aria-pressed="false"><span class="tName"><svg><use href="#sparkIcon"/></svg>水母星湾</span><small data-sub="2.8 km · 水母群">2.8 km · 水母群</small></button>
       <button id="daily" aria-pressed="false"><span class="tName"><svg><use href="#clock"/></svg>每日海潮</span><small data-sub="3.0 km · 限时">3.0 km · 限时</small></button>
       <button id="trench" aria-pressed="false"><span class="tName"><svg><use href="#boosticon"/></svg>深渊海沟</span><small data-sub="3.2 km · ★★★">3.2 km · ★★★</small></button>
-      <button id="temple" class="wideTrack" aria-pressed="false"><span class="tName"><svg><use href="#cup"/></svg>沉星回环 · 终极海域</span><small data-sub="3.6 km · ★★★★ · 全机关">3.6 km · ★★★★ · 全机关</small></button>
+      <button id="temple" aria-pressed="false"><span class="tName"><svg><use href="#cup"/></svg>沉星回环</span><small data-sub="3.6 km · ★★★★">3.6 km · ★★★★</small></button>
+      <button id="moonButton" aria-haspopup="dialog" disabled><span class="tName"><svg><use href="#moonIcon"/></svg>月光鲸之夜</span><small id="moonCount">三章夜航 · 免体力</small></button>
     </div>
     <div class="route" id="route" aria-live="polite">2,400 m · 4人竞速 · 洋流加速带 · 弹跳水母</div>
     <button class="mainbtn" id="start" disabled><span id="loadLabel">加载中…</span><svg><use href="#go"/></svg></button>
@@ -5862,17 +6277,52 @@ body[data-view='haven'] #warning {
     </div>
   </div>
 </section>
+<dialog id="nightChart" aria-labelledby="nightTitle">
+  <div class="nightBanner">
+    <svg class="moonArt" viewBox="0 0 680 210" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="aura"><stop stop-color="#deffff"/><stop offset=".42" stop-color="#3bdafa" stop-opacity=".65"/><stop offset="1" stop-color="#266add" stop-opacity="0"/></radialGradient>
+        <linearGradient id="finBlue" x1="0" y1="1" x2=".3" y2="0"><stop stop-color="#c4ffff"/><stop offset=".3" stop-color="#478be8"/><stop offset="1" stop-color="#273580"/></linearGradient>
+        <linearGradient id="finEdge"><stop stop-color="#7edcfc"/><stop offset=".65" stop-color="#fbf8ff"/><stop offset="1" stop-color="#79edff"/></linearGradient>
+        <g id="littleWhale">
+          <path fill="url(#finBlue)" stroke="#87ebff" stroke-width="1.6" d="M-117 0C-110 -34 -41 -50 21 -20Q36 -17 48 -25L49 -10Q87 0 111 -30Q82 -34 81 -56Q99 -55 119 -40Q129 -56 153 -56Q150 -35 125 -29C105 27 51 41 -32 39Q-104 40 -117 0Z"/>
+          <path fill="url(#finEdge)" d="M-117 0Q-99 27 -33 16Q24 9 72 21Q17 50 -65 38Q-101 33 -117 0Z"/>
+          <path fill="url(#finBlue)" stroke="#b5ffff" stroke-width="1.6" d="M-24 13C1 10 13 33 39 66Q-3 61 -24 13"/>
+          <circle cx="-67" cy="3" r="4" fill="#0c1d52" stroke="#fbebae" stroke-width="2"/><circle cx="-68" cy="2" r="1.5" fill="white"/>
+          <g fill="#adfbff"><circle cx="-42" cy="-19" r="2.8"/><circle cx="4" cy="-7" r="3"/><circle cx="25" cy="2" r="1.7"/><circle cx="31" cy="-4" r="2.4"/><circle cx="58" cy="7" r="2"/><circle cx="-82" cy="-13" r="1.8"/></g>
+        </g>
+      </defs>
+      <circle cx="468" cy="58" r="233" fill="url(#aura)"/>
+      <circle cx="468" cy="56" r="43" fill="#f9f9cf"/>
+      <g fill="none" stroke="#72e5ff" opacity=".4">
+        <path d="M0 164 Q190 40 406 150T720 83M0 180 Q240 60 448 159T740 73M0 187 Q255 66 433 168T718 96"/>
+        <circle cx="468" cy="56" r="56"/><circle cx="468" cy="56" r="68"/>
+      </g>
+      <use href="#littleWhale" transform="translate(504 109) rotate(10) scale(1.05)"/>
+      <use href="#littleWhale" transform="translate(366 163) rotate(-11) scale(.48)"/>
+      <g fill="#fff6b3"><path d="M356 26l3 12 9 3-9 3-3 12-3-12-9-3 9-3ZM615 31l2 8 7 2-7 2-2 9-2-9-7-2 7-2Z"/><circle cx="320" cy="79" r="2"/><circle cx="385" cy="27" r="2"/><circle cx="548" cy="28" r="3"/><circle cx="586" cy="175" r="2"/></g>
+    </svg>
+    <span>拾贝旅舍　✦　霜月的邀请</span>
+    <h2 id="nightTitle">月光鲸之夜</h2>
+    <p id="nightProgress"></p>
+    <button id="nightClose" aria-label="关闭夜航">×</button>
+  </div>
+  <div id="nightList"></div>
+  <p class="nightFoot">任选章节 · 免体力 · 保留餐点 · 珍珠只给冲刺充能<br>首次达标赢家具，摆齐后人气 +40、基础房费 +20%</p>
+</dialog>
 <section id="hud" class="layer">
   <div class="lap"><div class="area"><b id="index">01</b><span id="area">珊瑚花园</span><strong id="rankBadge" hidden>第 1 名</strong></div>
     <div class="timer"><span class="remaining">剩余</span><span class="time" id="time">00:00.00</span></div>
     <div id="gateMeter"><i class="loop"></i><b id="gateCount"></b><span id="gateStatus"></span></div>
-    <div id="delta"></div>
+    <div id="delta"></div><div id="duel" hidden></div>
   </div>
   <div class="road"><div class="line"><div id="doneLine"></div><i></i><i></i><strong id="pointer"></strong></div><svg><use href="#flag"/></svg><b id="percent">0%</b></div>
+  <div id="finishGates" hidden><i></i><i></i><i></i><span id="finishHint"></span></div>
   <div class="pearlCounter"><i class="ball"></i><b id="pearls">0</b><span>/ <em id="pearlMax">120</em></span><div id="shellCount"><svg><use href="#shellIcon"/></svg><b id="shellTotal">0</b></div></div>
   <div id="expedition" hidden><svg><use href="#gemIcon"/></svg><span id="pathInfo"></span>
     <span id="stones" hidden><i></i><i></i><i></i></span><strong id="pathTarget"></strong></div>
   <div id="countdown"></div><div id="bonus"></div>
+  <div id="wakeGauge" hidden><span id="wakeText"></span><div><i id="wakeFill"></i></div></div>
   <div id="lesson"></div>
   <div id="driftGauge" hidden>
     <div id="driftPrompt"></div>
@@ -5911,7 +6361,7 @@ body[data-view='haven'] #warning {
 <section id="paused" class="layer dialog">
   <div class="panel">
     <div class="eyebrow">PAUSED</div><h2>比赛暂停</h2>
-    <p id="pauseInfo"></p><p id="pauseTreasure" hidden></p><button id="pauseBay" class="soft"><svg><use href="#homeicon"/></svg>结束比赛，带收集物回家</button>
+    <p id="pauseInfo"></p><p id="pauseTreasure" hidden></p><button id="pauseBay" class="soft"><svg><use href="#homeicon"/></svg><span id="pauseBack">结束比赛，带收集物回家</span></button>
     <button class="mainbtn" id="resume"><span>继续比赛</span><svg><use href="#go"/></svg></button>
     <div class="actions">
       <button id="redo" class="soft"><svg><use href="#again"/></svg>重新开始</button>
@@ -5929,7 +6379,7 @@ body[data-view='haven'] #warning {
     <div id="standings" hidden></div>
     </div>
     <div class="raceRewards">
-    <div class="stats"><div>珍珠<b id="sumPearl"></b></div><div>穿环<b id="sumRings"></b></div><div>超喷<b id="sumCww"></b></div><div>碰撞<b id="sumHits"></b></div></div>
+    <div class="stats"><div><span id="sumLabel">珍珠</span><b id="sumPearl"></b></div><div>穿环<b id="sumRings"></b></div><div>超喷<b id="sumCww"></b></div><div>碰撞<b id="sumHits"></b></div></div>
     <button id="findResult" hidden><svg><use href="#gemIcon"/></svg><span id="findText"></span><b>›</b></button>
     <p id="recap"></p><button id="bringHome" class="soft"><svg><use href="#homeicon"/></svg><span id="loot"></span> · 回家</button>
     <button class="mainbtn" id="retry"><span>再来一局</span><svg><use href="#again"/></svg></button>
@@ -6085,4 +6535,4 @@ body[data-view='haven'] #warning {
 </section>
 
 <div id="warning" role="alert" hidden></div>
-<script src="./tiderush-b40385ea45.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
+<script src="./tiderush-a176899db0.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
