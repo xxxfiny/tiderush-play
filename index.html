@@ -607,6 +607,40 @@ h2 {
   font: italic 770 2.06em/1.24 var(--num);
   letter-spacing: -0.026em;
 }
+#gateMeter {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 0.52em;
+  font-size: max(0.76em, 11px);
+  font-weight: 800;
+  padding: 0.22em 0.72em;
+  margin: 0.15em 0 0.24em;
+  border-radius: 1.4em;
+  background: #012a4dc9;
+  color: #d2edff;
+  font-variant-numeric: tabular-nums;
+}
+#gateMeter .loop {
+  border-width: 2px;
+  border-color: currentColor;
+}
+#gateMeter b {
+  color: white;
+  font: italic 850 1.1em var(--num);
+}
+#gateMeter[data-result='ring'] {
+  color: #62ffe1;
+  background: #003e46eb;
+}
+#gateMeter[data-result='perfect'] {
+  color: #ffe478;
+  background: #463716e6;
+}
+#gateMeter[data-result='miss'] {
+  color: #ffbeac;
+  background: #621938dc;
+}
 #delta {
   font-size: 0.78em;
   font-weight: 700;
@@ -1233,6 +1267,11 @@ kbd {
   #hud {
     font-size: 13px;
   }
+  #gateMeter,
+  #delta {
+    display: inline-flex;
+    vertical-align: middle;
+  }
   .road {
     width: 57%;
     top: calc(var(--top) + 6.7em);
@@ -1491,10 +1530,12 @@ kbd {
   }
 }
 /* Race exploration and the shared treasure logbook. */
+body:not([data-view='home']) #playerMenu,
 body:not([data-view='home']) #menuBook {
   display: none;
 }
 #menuBook,
+#playerMenu,
 #findResult,
 #expedition {
   display: flex;
@@ -1580,6 +1621,7 @@ body:not([data-view='home']) #menuBook {
   color: #ffdf87;
   margin-top: -0.5em;
 }
+#players,
 #treasureBook {
   width: min(94vw, 42em);
   max-width: none;
@@ -1599,12 +1641,101 @@ body:not([data-view='home']) #menuBook {
   overscroll-behavior: contain;
   text-align: center;
 }
+#players::backdrop,
 #treasureBook::backdrop {
   background: #001128b0;
   backdrop-filter: blur(6px);
 }
+#players button,
 #treasureBook button {
   touch-action: pan-y;
+}
+#playerMenu[hidden] {
+  display: none;
+}
+#playerMenu {
+  gap: 0.42em;
+  color: #c5fff8;
+  border-color: #79ffef9e;
+  font-size: clamp(13px, 1.22vw, 18px);
+}
+#playerMenu b {
+  max-width: 7em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#players {
+  text-align: left;
+  width: min(92vw, 27em);
+  padding: 1.5em;
+  overflow: auto;
+}
+#players p {
+  color: #bcdeeb;
+  font-size: 0.88em;
+  line-height: 1.65;
+}
+#closePlayers {
+  margin-left: auto;
+  font-size: 1.4em;
+  width: 1.6em;
+  height: 1.6em;
+}
+#players [hidden], #cloudAlert[hidden], #cloudDot[hidden] { display:none; }
+#players h2 { overflow-wrap:anywhere; }
+#playerForm, #mySave { display:grid;gap:0.8em; }
+#players button { min-height:2.25em; }
+#players .mainbtn { margin:0; font-size:1.05em; width:100%; min-height:2.75em; }
+#players input {
+  display:block; width:100%; margin-top:0.34em; background:#02192fa8; color:white;
+  font:500 16px/1.4 system-ui,sans-serif; padding:0.72em; border:1px solid #8cedfc64;
+  border-radius:.75em;user-select:text; -webkit-user-select:text;touch-action:manipulation;
+}
+#players input:focus { outline:2px solid #81f2e5; }
+#players input::placeholder { font-size:0.84em; color:#96b9ca; }
+#players label { color:#d2f5fe; font-weight:700;font-size:0.88em; }
+.playerTabs { display:flex;padding:.23em; gap:0.3em; border-radius:3em; margin:1.05em 0; background:#021a3299; }
+.playerTabs button { transition:none; flex:1; border-radius:2em; font-weight:750; color:#b3d3e1; font-size:.96em; }
+.playerTabs button[aria-pressed=true] { background:#5fdacf2b; color:#9afded;box-shadow:inset 0 0 0 1px #82fff84f; }
+#players .playerLink { color:#9aede8;display:block;text-align:center;width:100%;font-size:0.9em; }
+#players .playerLink:hover { text-decoration:underline; }
+#players #logoutPlayer { color:#ffd6a0; }
+#players #saveStatus { color:#8cffe2;font-size:1em;font-weight:800;margin:1em 0 0; }
+#saveNote {margin:0 0 0.5em;}
+#playerError:not(:empty) { color:#ffbf9c;font-size:0.88em;padding-top:0.55em; }
+#cloudDot { width:0.56em;height:0.56em;border-radius:50%;background:#6dffdc;box-shadow:0 0 .5em #6dffdc77;}
+#cloudDot[data-sync=saving] {background:#ffdf83;}
+#cloudDot[data-sync=retry],#cloudDot[data-sync=offline],#cloudDot[data-sync=stale] {background:#ff987c;}
+#cloudAlert {position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:1000;
+font-size:14px;font-weight:700;width:max-content;max-width:95vw;padding:0.8em 1.25em;border-radius:2em;background:#462a2d;color:#ffe7c2;border:1px solid #ffb983; }
+@media (max-width: 700px) {
+  #playerMenu {
+    padding: 0 0.7em;
+  }
+  #playerMenu b {
+    max-width: 4em;
+  }
+}
+@media (max-width: 620px) {
+  #menuBook b {
+    display: none;
+  }
+  #menuBook,
+  #playerMenu {
+    padding: 0 0.68em;
+    font-size: 12px;
+  }
+  #players {
+    padding: 1.22em;
+  }
+}
+@media (max-width: 359px) {
+  #playerMenu b {
+    max-width: 3.5em;
+  }
+  #menuBook svg {
+    display: none;
+  }
 }
 .atlasHead {
   display: flex;
@@ -4293,12 +4424,45 @@ body[data-view='haven'] #warning {
   <div id="record"><svg><use href="#cup"/></svg><span id="bestKind">个人最佳</span><strong id="bestLabel"></strong></div>
 </main>
 <div id="toolbar">
+  <button id="playerMenu" aria-haspopup="dialog" title="逐潮账号与云存档">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21v-2a8 7 0 0 1 16 0v2Z"/></svg>
+    <b id="playerName">登录同步</b><i id="cloudDot" hidden></i>
+  </button>
   <button id="menuBook" aria-haspopup="dialog" disabled><svg><use href="#gemIcon"/></svg>寻宝图鉴 <b id="bookCount">0/10</b></button>
   <button class="round" id="guide" aria-label="玩法说明" title="玩法说明"><svg><use href="#helpicon"/></svg></button>
   <button id="volume" class="round" aria-label="关闭声音" title="关闭声音"><svg><use href="#soundOn"/></svg></button>
   <button id="full" class="round" aria-label="全屏" title="全屏"><svg><use href="#expand"/></svg></button>
   <button id="pause" class="round" aria-label="暂停" title="暂停 (Esc)"><svg><use href="#pauseicon"/></svg></button>
 </div>
+<dialog id="players" aria-labelledby="playersTitle">
+  <div class="atlasHead">
+    <div><div class="eyebrow">TIDE RUSH　/　CLOUD</div><h2 id="playersTitle">登录逐潮</h2></div>
+    <button class="round" id="closePlayers" aria-label="关闭账号面板">×</button>
+  </div>
+  <section id="signIn">
+    <nav class="playerTabs" aria-label="账号操作">
+      <button id="loginTab" aria-pressed="true">账号登录</button>
+      <button id="registerTab" aria-pressed="false">邀请码注册</button>
+    </nav>
+    <form id="playerForm" method="post">
+      <label>游戏账号<input id="accountName" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="2 至 18 个字，可用中文、字母、数字和下划线" maxlength="18" required></label>
+      <label>密码<input id="accountPassword" type="password" name="password" autocomplete="current-password" minlength="8" maxlength="128" placeholder="至少 8 位" required></label>
+      <label id="codeLabel" hidden>邀请码<input id="invite" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="64" placeholder="粘贴专属邀请码，仅注册时需要"></label>
+      <button class="mainbtn" id="savePlayer" type="submit">登录并同步</button>
+    </form>
+    <p id="accountHelp">换设备时登录同一个账号，就能继续上次的比赛进度和家园生活。</p>
+    <button id="guestPlay" class="playerLink">本机试玩 · 进度仅保存在此浏览器</button>
+  </section>
+  <section id="mySave" hidden>
+    <p id="saveStatus" role="status"></p>
+    <p id="saveNote"></p>
+    <button class="mainbtn" id="continuePlayer">继续游戏</button>
+    <button id="importPlayer" class="playerLink" hidden>导入本机旧存档</button>
+    <button id="logoutPlayer" class="playerLink">保存并退出登录</button>
+  </section>
+  <div id="playerError" role="alert"></div>
+</dialog>
+<button id="cloudAlert" hidden aria-live="polite"></button>
 <dialog id="treasureBook" aria-labelledby="bookTitle">
   <div class="atlasHead">
     <div><div class="eyebrow">TIDE RUSH　/　TREASURES</div><h2 id="bookTitle">寻宝图鉴</h2></div>
@@ -4344,6 +4508,7 @@ body[data-view='haven'] #warning {
 <section id="hud" class="layer">
   <div class="lap"><div class="area"><b id="index">01</b><span id="area">珊瑚花园</span><strong id="rankBadge" hidden>第 1 名</strong></div>
     <div class="timer"><span class="remaining">剩余</span><span class="time" id="time">00:00.00</span></div>
+    <div id="gateMeter"><i class="loop"></i><b id="gateCount"></b><span id="gateStatus"></span></div>
     <div id="delta"></div>
   </div>
   <div class="road"><div class="line"><div id="doneLine"></div><i></i><i></i><strong id="pointer"></strong></div><svg><use href="#flag"/></svg><b id="percent">0%</b></div>
@@ -4382,7 +4547,7 @@ body[data-view='haven'] #warning {
       <div><span><kbd>Esc</kbd> / <kbd>P</kbd></span><span>暂停或继续比赛</span></div>
     </div>
     <p class="touchline">拖动转向，点右下角氮气冲刺。<span>左右转向时按住甩尾，蓝区松开加速，金区松开更快。</span></p>
-    <div class="targets"><span><i class="ball"></i>珍珠充能</span><span><i class="loop"></i>穿环提速</span><span><i class="spine"></i>避开海胆</span></div>
+    <div class="targets"><span><i class="ball"></i>珍珠充能</span><span><i class="loop"></i>白点入环提速</span><span><i class="spine"></i>避开海胆</span></div>
     <p class="harvest">蓝环走主路，金门去寻宝。集齐 3 颗紫晶穿过宝箱环，就能把宝物带回家园。可在仓库查看和摆放。</p><button class="mainbtn" id="ok"><span>知道了</span></button>
   </div>
 </section>
@@ -4529,4 +4694,4 @@ body[data-view='haven'] #warning {
 </section>
 
 <div id="warning" role="alert" hidden></div>
-<script src="./tiderush-fca7cc320b.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
+<script src="./tiderush-94a06a7719.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
