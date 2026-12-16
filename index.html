@@ -5,8 +5,10 @@
 <meta name="description" content="自由捏脸换装，在五个海域竞速，穿过金门寻找十件宝物，布置海底家园并经营拾贝旅舍。支持键盘和触屏操作。">
 <meta property="og:title" content="逐潮 · Tide Rush｜海底竞速与家园">
 <meta property="og:description" content="从六套造型中挑选你的美人鱼，自由捏脸换装，挑战海底赛道，经营拾贝旅舍。">
-<link rel="preload" href="./swimmer-e7174e1e67.glb" as="fetch" crossorigin>
+<link rel="preload" href="./swimmer-79a9ec1b09.glb" as="fetch" crossorigin>
 <link rel="preload" href="./parts-dafe094838.glb" as="fetch" crossorigin>
+<link rel="prefetch" as="image" href="./portraits-75a4fe1192.webp">
+<link rel="prefetch" as="image" href="./swatches-7f3264e0e5.png">
 <link rel="icon" type="image/svg+xml" href="./fin.svg">
 <style>* {
   box-sizing: border-box;
@@ -488,7 +490,7 @@ h2 {
   width: 4.48em;
   height: 4.48em;
   position: relative;
-  background: url('./swatches-e1c46d3ce0.png') no-repeat;
+  background: url('./swatches-7f3264e0e5.png') no-repeat;
   background-size: 300% 200%;
   background-position: var(--column, 0%) var(--row, 0%);
   filter: drop-shadow(0 0.13em 0.16em #011e43bf);
@@ -5126,6 +5128,168 @@ body[data-view='haven'] #warning {
   }
 }
 
+#frontDesk b {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.23em;
+  white-space: normal;
+}
+#frontDesk b .roomStars {
+  flex: none;
+  white-space: nowrap;
+}
+#frontDesk .roomStars + em {
+  display: none;
+}
+@media (min-width: 1150px) and (min-height: 551px) {
+  #guestSlip {
+    max-width: 26em;
+  }
+}
+.budget {
+  grid-column: 1;
+  font-weight: 650;
+  margin: 0.64em 0 0.35em;
+  color: #965124;
+  font-size: 0.86em;
+}
+.journal {
+  display: grid;
+  gap: 0.86em;
+}
+.letter {
+  border-radius: 1em;
+  padding: 0.86em 1em;
+  border: 1px solid #e7d5b4;
+  background: linear-gradient(145deg, #fffcf8, #fcf0da);
+  color: #245668;
+  box-shadow: 0 2px #e7d5b466;
+}
+.letter > div {
+  display: flex;
+  align-items: center;
+  gap: 0.68em;
+}
+.letter img {
+  margin-left: auto;
+  width: 3.28em;
+  height: 3.28em;
+  border-radius: 0.87em;
+  background: #104c68;
+}
+.letter small {
+  display: block;
+  margin-top: 0.2em;
+  color: #79634c;
+}
+.letter .past {
+  color: #007771;
+}
+.letter .now {
+  color: #ae480c;
+  font-weight: 850;
+}
+#deskSheet .letter p {
+  font-size: 0.91em;
+  margin: 0.54em 0;
+  line-height: 1.6;
+}
+.letter button,
+.letter strong {
+  color: white;
+  font-size: 0.93em;
+  display: flex;
+  margin-left: auto;
+  padding: 0.58em 1em;
+  border-radius: 2em;
+  background: #087f7a;
+}
+.letter strong {
+  background: none;
+  color: #007872;
+  padding: 0.1em;
+  width: fit-content;
+}
+.giftChoice {
+  margin-top: 0.8em;
+  padding: 0.66em;
+  background: #ffe9bd;
+  border-radius: 1em;
+  grid-column: 1 / -1;
+}
+.giftChoice b {
+  font-size: 0.87em;
+  color: #91532f;
+}
+.giftChoice .wishPair {
+  margin-top: 0.48em;
+}
+.giftChoice .wishPair button {
+  font-size: 0.91em;
+}
+@media (max-width: 440px) {
+  #deskSheet .deskTabs {
+    gap: 0.02em;
+  }
+  #deskSheet .deskTabs button {
+    padding: 0.6em 0.52em;
+  }
+  .letter {
+    padding: 0.74em;
+  }
+  .letter img {
+    width: 2.6em;
+    height: 2.6em;
+  }
+  .letter > div {
+    gap: 0.44em;
+  }
+}
+#findCards .hasClue {
+  outline: 2px solid #ffd881;
+  outline-offset: -1px;
+}
+#findCards .hasClue .routeTip {
+  color: #ffe594;
+}
+.review .roomPhoto {
+  width: 5.9em;
+  height: 5.9em;
+  flex-shrink: 0;
+  transform: rotate(3deg);
+  border: 3px solid #fffcf5;
+  box-shadow: 0 1px 5px #92672670;
+}
+.review button,
+.budget button {
+  font-size: 0.98em;
+  padding: 0.36em 0;
+  color: #007875;
+}
+.budget button {
+  margin-left: auto;
+  min-height: 2.3em;
+}
+.review button {
+  margin-top: 0.2em;
+}
+@media (max-width: 430px) {
+  .review .roomPhoto {
+    width: 4.8em;
+    height: 4.8em;
+  }
+}
+
+.ratingNote {
+  display: inline-block;
+  font-size: 0.78em;
+  white-space: nowrap;
+  font-weight: 750;
+  color: #00756c;
+  margin-left: 0.46em;
+}
+
 /* The panel stays clear of the model and the bottom camera controls. */
 #wardrobe .outfits {
   --w: clamp(320px, min(35vw, 60vh), 542px);
@@ -5229,7 +5393,7 @@ body[data-view='haven'] #warning {
 }
 .innAvatar,
 .studioRow .headshot {
-  background-image: url(./portraits-049a8a81cd.webp);
+  background-image: url(./portraits-75a4fe1192.webp);
   background-size: 300% 200%;
   background-repeat: no-repeat;
   display: block;
@@ -5898,7 +6062,8 @@ body[data-view='haven'] #warning {
       </div>
       <div id="manualSheet" class="words" hidden>
         <h2>家园指南</h2>
-        <p><b>拾贝旅舍</b>　点左侧的海獭阿栗或下方的前台卡片，即可选客人和空房。岸边只等一位客人，每间房住一位。点空地让你的美人鱼店长游过去。按客人的心愿布置，点家具招待。沏茶、插花和借书后，再点客人送到手中。点「结账」收房费。搭配两件心愿家具能得到三星好评和额外彩贝。前台的留言簿会保留最近六条留言，每次完赛或隔天都有客人再来。</p>
+        <p><b>拾贝旅舍</b>　点左侧的海獭阿栗或下方的前台卡片，即可选客人和空房。岸边只等一位客人，每间房住一位。点空地让你的美人鱼店长游过去。按客人的心愿布置，点家具招待。沏茶、插花和借书后，再点客人送到手中。点「结账」收房费。搭配两件心愿家具能得到三星好评和额外彩贝。两件家具紧挨摆放可加收 5 珍珠，前台「留言」会保留最近六条记录。每次完赛或隔天都有客人再来。</p>
+        <p><b>旅舍手记</b>　为霜月点灯、给紫藤送花或在琥珀第二次到访时给她递书。结账后在「前台 → 手记」查看金门，竞速途中进金门、集满三颗紫晶再穿过宝箱环。回家用手记制作摆件，贴着心愿家具放到金圈上，再邀请客人回访。藏品会保留。</p>
         <p><b>进屋互动</b>　点空地游过去，点座椅、床沿或秋千坐下。穿衣镜和梳妆台能照镜，钢琴与竖琴可弹奏旋律，沉船宝箱每天及完赛后可开箱领宝，喷泉与鱼缸可触发水花互动，衣柜可以换装，点灯切换昼夜。点「视角」可切换昼夜、屋顶，或用相机键导出纯净合影。</p>
         <p><b>计时试游</b>　点自己的美人鱼，选「计时试游」，在能游到的地板上依次点三个光点，再点「准备出发」。滑动或按方向键收集三颗星，回到起点冲线。只在本次试游记录最佳时间，不耗体力。</p>
         <p><b>旅舍与全岛</b>　点「全岛」查看海岸、拾贝，点「旅舍」回到前台。招待后点客人或「近看」，就能看她在房间里休息。向外扩建后若占用前厅，会自动显示全岛。建造与拍照仍然可用。</p>
@@ -5920,4 +6085,4 @@ body[data-view='haven'] #warning {
 </section>
 
 <div id="warning" role="alert" hidden></div>
-<script src="./tiderush-890b138aaa.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
+<script src="./tiderush-c332c0cb09.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
