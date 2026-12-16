@@ -4902,6 +4902,230 @@ body[data-view='haven'] #warning {
   }
 }
 
+/* The swimmer's menu occupies the guest ticket's space. */
+#keeperOffer,
+#trialFoot {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.42em;
+  color: #634533;
+  background: linear-gradient(118deg, #fffdf2, #ffedc9);
+  border: 2px solid #ffefbc;
+  border-radius: 1.36em;
+  box-shadow:
+    0 3px #d3a167,
+    0 6px 24px #14384b4f;
+  padding: 0.53em 0.64em;
+  width: min(100%, 29em);
+}
+#keeperOffer span {
+  flex: 1;
+}
+#keeperOffer b,
+#keeperOffer small {
+  display: block;
+}
+#keeperOffer b,
+#trialHint {
+  color: #087b79;
+}
+#keeperOffer small {
+  font-size: 0.86em;
+  font-weight: 600;
+}
+#keeperOffer button,
+#trialFoot button,
+#trialExit {
+  pointer-events: auto;
+  min-height: 3em;
+  padding: 0 0.9em;
+  gap: 0.38em;
+  color: #fff8e7;
+  font-weight: 800;
+  background: linear-gradient(165deg, #19aea1, #077474);
+  box-shadow: 0 2px #13515c;
+  border-radius: 1em;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+#keeperOffer #offerClose,
+#trialFoot #trialClear {
+  background: #d6f3e9;
+  color: #156260;
+  box-shadow: 0 2px #b6d2b8;
+}
+#keeperOffer #offerClose {
+  min-height: 2.4em;
+  padding: 0 0.64em;
+  font-size: 1.13em;
+}
+#bayMain:not(.practicing) :is(#trialTop, #trialFoot, #trialMap),
+#bayMain.practicing :is(.bayHeader, #floorBar, #viewNav, #guestPin, #lobbyChat, #cameraBar) {
+  display: none;
+}
+#trialTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8em;
+  align-items: center;
+  width: min(100%, 37em);
+  margin-inline: auto;
+  z-index: 4;
+}
+#trialTop b,
+#trialTime,
+#trialExit {
+  background: #05374edb;
+  border: 1px solid #b6f0e788;
+  border-radius: 2.4em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.24em;
+  padding: 0.65em 0.96em;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.04em;
+  color: #fffdec;
+  box-shadow: 0 3px 8px #06344646;
+}
+#trialTop b {
+  color: #ffdf7b;
+}
+#trialFoot {
+  z-index: 4;
+  flex-direction: column;
+  align-self: center;
+  padding: 0.85em;
+  gap: 0.6em;
+}
+#trialFoot > div {
+  display: flex;
+  gap: 0.67em;
+}
+#trialFoot #trialDpad button {
+  font-size: 1.72em;
+  min-height: 1.88em;
+  width: 2.13em;
+  padding: 0;
+  border-radius: 0.62em;
+}
+#trialFoot #trialDpad button:active {
+  color: #78412c;
+  background: #ffd564;
+}
+#trialBegin:disabled {
+  opacity: 0.5;
+}
+#trialMap {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  pointer-events: auto;
+  z-index: 3;
+}
+#trialMap button {
+  width: var(--cell);
+  aspect-ratio: 1;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: #74361f;
+  font-weight: 900;
+  font-size: clamp(11px, calc(0.34 * var(--cell)), 21px);
+  touch-action: none;
+}
+#trialMap button::before {
+  content: '';
+  position: absolute;
+  inset: 34%;
+  border-radius: 50%;
+  background: #fffce6;
+  border: 1px solid #3d897c;
+  z-index: -1;
+  box-shadow:
+    0 1px 4px #16596b66,
+    0 0 0 4px #fff5c963;
+}
+#trialMap button.adjacent::before {
+  background: #67fff4;
+}
+#trialMap button.start::before {
+  inset: 10%;
+  background: #1c9692;
+  border: 2px solid #fff8db;
+}
+#trialMap button.start {
+  color: white;
+}
+#trialMap button.star::before {
+  inset: 0;
+  border: none;
+  background: linear-gradient(#fffbac, #ffb932);
+  clip-path: polygon(
+    50% 0,
+    65% 28%,
+    99% 36%,
+    74% 61%,
+    80% 96%,
+    50% 80%,
+    20% 96%,
+    26% 61%,
+    1% 36%,
+    35% 28%
+  );
+}
+#trialMap button.star {
+  filter: drop-shadow(0 2px 0 #af5027);
+}
+#trialMap .target::after {
+  content: '';
+  position: absolute;
+  inset: -10%;
+  border: 2px solid #fffce4;
+  box-shadow:
+    0 0 0.67em #ffbd31,
+    inset 0 0 0.25em #ffe768;
+  border-radius: 50%;
+  animation: starTrail 1.05s ease-in-out infinite;
+}
+@keyframes starTrail {
+  50% {
+    transform: scale(0.85);
+    opacity: 0.58;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  #trialFoot {
+    flex-direction: row;
+    justify-content: space-between;
+    width: min(100%, 43em);
+    padding: 0.46em 0.8em;
+  }
+  #trialFoot #trialDpad button {
+    font-size: 1.4em;
+  }
+  #trialTop {
+    width: 100%;
+  }
+  #keeperOffer {
+    position: absolute;
+    left: 12px;
+    bottom: calc(var(--base) + 5.45em);
+    width: 22em;
+  }
+}
+@media (max-width: 359px) {
+  #trialFoot #trialDpad button {
+    font-size: 1.45em;
+  }
+  #trialTop {
+    font-size: 0.88em;
+  }
+  #keeperOffer button {
+    padding: 0 0.58em;
+  }
+}
+
 /* The panel stays clear of the model and the bottom camera controls. */
 #wardrobe .outfits {
   --w: clamp(320px, min(35vw, 60vh), 542px);
@@ -5569,7 +5793,21 @@ body[data-view='haven'] #warning {
       <button id="islandView" hidden></button>
       <button id="viewTools" aria-controls="cameraBar" aria-expanded="false"><svg><use href="#cameraIcon"/></svg><span>视角</span></button>
     </div>
+    <section id="trialTop" aria-label="逐星试游">
+      <button id="trialExit"><svg><use href="#return"/></svg>回旅舍</button>
+      <b><svg><use href="#sparkIcon"/></svg><span id="trialCount"></span></b>
+      <strong id="trialTime"></strong>
+    </section>
     <div id="lot" aria-label="家园地块"></div>
+    <div id="trialMap" aria-label="选点与试游区域"></div>
+    <section id="trialFoot">
+      <strong id="trialHint" aria-live="polite"></strong>
+      <div id="trialButtons"><button id="trialClear">清空</button><button id="trialBegin">准备出发</button></div>
+      <div id="trialDpad" aria-label="游动方向">
+        <button data-dir="3" aria-label="左">←</button><button data-dir="0" aria-label="上">↑</button>
+        <button data-dir="2" aria-label="下">↓</button><button data-dir="1" aria-label="右">→</button>
+      </div>
+    </section>
     <span id="lobbyChat" aria-hidden="true" hidden></span>
     <button id="guestPin" data-service="serve" hidden></button>
     <div id="cameraBar">
@@ -5581,6 +5819,11 @@ body[data-view='haven'] #warning {
       <button id="snapHome" aria-label="拍照留念" title="拍照留念"><svg><use href="#cameraIcon"/></svg></button>
     </div>
     <div id="viewNav">
+      <div id="keeperOffer" hidden>
+        <span><b>人鱼店长</b><small>点空地游动，也能自己设路线。</small></span>
+        <button id="trialOpen"><svg><use href="#flag"/></svg>计时试游</button>
+        <button id="offerClose" aria-label="收起店长菜单">×</button>
+      </div>
       <div id="guestSlip">
         <button id="frontDesk" data-open="desk" aria-label="旅舍前台"></button>
         <button id="guestLook" aria-pressed="false" hidden>近看</button>
@@ -5655,8 +5898,9 @@ body[data-view='haven'] #warning {
       </div>
       <div id="manualSheet" class="words" hidden>
         <h2>家园指南</h2>
-        <p><b>拾贝旅舍</b>　点左侧的海獭阿栗或下方的前台卡片，即可选客人和空房。岸边只等一位客人，每间房住一位。按客人的心愿布置，点家具招待，再结账收房费。搭配两件心愿家具能得到三星好评和额外彩贝。前台的留言簿会保留最近六条留言，每次完赛或隔天都有客人再来。</p>
+        <p><b>拾贝旅舍</b>　点左侧的海獭阿栗或下方的前台卡片，即可选客人和空房。岸边只等一位客人，每间房住一位。点空地让你的美人鱼店长游过去。按客人的心愿布置，点家具招待。沏茶、插花和借书后，再点客人送到手中。点「结账」收房费。搭配两件心愿家具能得到三星好评和额外彩贝。前台的留言簿会保留最近六条留言，每次完赛或隔天都有客人再来。</p>
         <p><b>进屋互动</b>　点空地游过去，点座椅、床沿或秋千坐下。穿衣镜和梳妆台能照镜，钢琴与竖琴可弹奏旋律，沉船宝箱每天及完赛后可开箱领宝，喷泉与鱼缸可触发水花互动，衣柜可以换装，点灯切换昼夜。点「视角」可切换昼夜、屋顶，或用相机键导出纯净合影。</p>
+        <p><b>计时试游</b>　点自己的美人鱼，选「计时试游」，在能游到的地板上依次点三个光点，再点「准备出发」。滑动或按方向键收集三颗星，回到起点冲线。只在本次试游记录最佳时间，不耗体力。</p>
         <p><b>旅舍与全岛</b>　点「全岛」查看海岸、拾贝，点「旅舍」回到前台。招待后点客人或「近看」，就能看她在房间里休息。向外扩建后若占用前厅，会自动显示全岛。建造与拍照仍然可用。</p>
         <p><b>拾贝与兑换</b>　点小岛周围的发光物，或去赛道收集金色珍珠和粉色彩贝。拾取就能入账。捡齐岸边四处发光物，等客人全部退房后点「摇铃」，即可免费再接待一轮。每天和每次完赛后会补充拾贝点和摇铃机会。</p>
         <p><b>亲手搭建</b>　选建材后点地面或拖动铺地板。门窗和墙装在地板边缘，用旋转切换方向。切换瓦色可预览屋顶，近处的墙会自动降低。拆除不会丢失家具。</p>
@@ -5676,4 +5920,4 @@ body[data-view='haven'] #warning {
 </section>
 
 <div id="warning" role="alert" hidden></div>
-<script src="./tiderush-437e1aef23.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
+<script src="./tiderush-890b138aaa.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
