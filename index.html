@@ -3993,6 +3993,44 @@ body[data-view='haven'] #warning {
   font-style: normal;
   font-size: 1.5em;
 }
+#lobbyChat {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  background: #fff9e8;
+  border: 1.5px solid #f6cf91;
+  color: #654431;
+  font-weight: 700;
+  font-size: 0.9em;
+  padding: 0.46em 0.78em;
+  white-space: nowrap;
+  border-radius: 1.4em;
+  box-shadow: 0 3px 7px #5627192e;
+}
+#lobbyChat::after {
+  content: '';
+  position: absolute;
+  top: 99%;
+  left: calc(50% - 6px);
+  border: 6px solid transparent;
+  border-top-color: #fff8e6;
+}
+#guestLook {
+  align-self: stretch;
+  flex: none;
+  color: #086965;
+  background: #d4f2e9;
+  border-radius: 1em;
+  padding: 0.55em 0.7em;
+  font-size: 0.92em;
+  font-weight: 800;
+  min-height: 3em;
+}
+#guestLook[aria-pressed='true'] {
+  color: #fffbee;
+  background: #157973;
+}
 #stayAction,
 #guestPin {
   font-weight: 850;
@@ -4666,7 +4704,11 @@ body[data-view='haven'] #warning {
 #floorBar #roomTabs {
   margin-top: 0;
 }
+#islandView {
+  margin-left: auto;
+}
 #floorBar #roomTabs button,
+#islandView,
 #viewTools {
   pointer-events: auto;
   font-size: 0.92em;
@@ -4792,6 +4834,7 @@ body[data-view='haven'] #warning {
     margin-top: 0;
   }
   #floorBar #roomTabs button,
+  #islandView,
   #viewTools {
     font-size: 0.88em;
     padding: 0.49em 0.85em;
@@ -4835,6 +4878,7 @@ body[data-view='haven'] #warning {
 }
 @media (max-width: 359px) {
   #floorBar #roomTabs button,
+  #islandView,
   #viewTools {
     font-size: 0.84em;
     padding: 0.49em 0.64em;
@@ -5522,9 +5566,11 @@ body[data-view='haven'] #warning {
     </header>
     <div id="floorBar">
       <div id="roomTabs" aria-label="切换房间"></div>
+      <button id="islandView" hidden></button>
       <button id="viewTools" aria-controls="cameraBar" aria-expanded="false"><svg><use href="#cameraIcon"/></svg><span>视角</span></button>
     </div>
     <div id="lot" aria-label="家园地块"></div>
+    <span id="lobbyChat" aria-hidden="true" hidden></span>
     <button id="guestPin" data-service="serve" hidden></button>
     <div id="cameraBar">
       <button id="toggleRoof" aria-pressed="false" title="显示屋顶">屋顶</button>
@@ -5537,6 +5583,7 @@ body[data-view='haven'] #warning {
     <div id="viewNav">
       <div id="guestSlip">
         <button id="frontDesk" data-open="desk" aria-label="旅舍前台"></button>
+        <button id="guestLook" aria-pressed="false" hidden>近看</button>
         <button id="stayAction"></button>
       </div>
       <nav class="bayNav">
@@ -5610,6 +5657,7 @@ body[data-view='haven'] #warning {
         <h2>家园指南</h2>
         <p><b>拾贝旅舍</b>　点左侧的海獭阿栗或下方的前台卡片，即可选客人和空房。岸边只等一位客人，每间房住一位。按客人的心愿布置，点家具招待，再结账收房费。搭配两件心愿家具能得到三星好评和额外彩贝。前台的留言簿会保留最近六条留言，每次完赛或隔天都有客人再来。</p>
         <p><b>进屋互动</b>　点空地游过去，点座椅、床沿或秋千坐下。穿衣镜和梳妆台能照镜，钢琴与竖琴可弹奏旋律，沉船宝箱每天及完赛后可开箱领宝，喷泉与鱼缸可触发水花互动，衣柜可以换装，点灯切换昼夜。点「视角」可切换昼夜、屋顶，或用相机键导出纯净合影。</p>
+        <p><b>旅舍与全岛</b>　点「全岛」查看海岸、拾贝，点「旅舍」回到前台。招待后点客人或「近看」，就能看她在房间里休息。向外扩建后若占用前厅，会自动显示全岛。建造与拍照仍然可用。</p>
         <p><b>拾贝与兑换</b>　点小岛周围的发光物，或去赛道收集金色珍珠和粉色彩贝。拾取就能入账。捡齐岸边四处发光物，等客人全部退房后点「摇铃」，即可免费再接待一轮。每天和每次完赛后会补充拾贝点和摇铃机会。</p>
         <p><b>亲手搭建</b>　选建材后点地面或拖动铺地板。门窗和墙装在地板边缘，用旋转切换方向。切换瓦色可预览屋顶，近处的墙会自动降低。拆除不会丢失家具。</p>
         <p><b>布置与查看</b>　仓库中可摆放的家具会排在前面，点击「已摆」项可直接定位场景中的家具。点击家具就能移动、旋转或收回。拖动空地转动视角，放大后拖动平移。按 R 旋转物件，按 Z 撤销。</p>
@@ -5628,4 +5676,4 @@ body[data-view='haven'] #warning {
 </section>
 
 <div id="warning" role="alert" hidden></div>
-<script src="./tiderush-edb9a79917.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
+<script src="./tiderush-437e1aef23.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
