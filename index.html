@@ -4654,35 +4654,208 @@ body[data-view='haven'] #warning {
   }
 }
 
-#guestWishes button {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 1;
-  width: clamp(32px, 4.3vw, 51px);
-  aspect-ratio: 1;
-  background: #fffcec;
-  color: #ef627a;
-  box-shadow:
-    0 2px 0 #d19662,
-    0 3px 8px #3f261450;
-  border-radius: 50%;
-  font-size: 1.44em;
+/* Clear the island view until the player asks for the camera tools. */
+#floorBar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.65em;
+  gap: 0.6em;
+  z-index: 2;
+}
+#floorBar #roomTabs {
+  margin-top: 0;
+}
+#floorBar #roomTabs button,
+#viewTools {
   pointer-events: auto;
-  transition: none;
+  font-size: 0.92em;
+  border-radius: 1.4em;
+  padding: 0.53em 0.94em;
+  background: #04354bc9;
+  border: 1px solid #c5fff14f;
+  color: #fff8e5;
+  gap: 0.32em;
+  min-height: 2.58em;
+  font-weight: 730;
 }
-#guestWishes button:after {
-  content: '';
-  position: absolute;
-  top: 99%;
-  border: 4px solid transparent;
-  border-top: 6px solid #fffcec;
+#floorBar #roomTabs button[aria-pressed='true'],
+#viewTools[aria-expanded='true'] {
+  background: #fff6d9;
+  color: #096161;
+  border-color: #ffefb6;
+  box-shadow: 0 2px #bb8d54;
 }
-#guestWishes img {
-  width: 85%;
-  height: 85%;
-  border-radius: 50%;
-  object-fit: cover;
+#floorBar #roomTabs .addRoom {
+  background: #06576499;
+}
+#haven[data-mode='view'] #floorBar {
+  justify-content: space-between;
+  padding-inline: 0.14em;
+}
+#haven[data-mode='view'] #cameraBar {
+  right: max(16px, env(safe-area-inset-right));
+  left: auto;
+  top: calc(var(--head) + 6.9em);
+  gap: 0.37em;
+  padding: 0.44em;
+  background: #033452dd;
+  border: 1px solid #baeada5c;
+  border-radius: 1.28em;
+  transform: none;
+  backdrop-filter: blur(14px);
+}
+#haven[data-mode='view'] #cameraBar > button,
+#haven[data-mode='view'] #cameraBar > div {
+  background: #225571d6;
+  border: none;
+  box-shadow: none;
+  border-radius: 0.86em;
+}
+#haven[data-mode='view'] #cameraBar > button[aria-pressed='true'] {
+  background: #fff5d7;
+  color: #145564;
+}
+#haven[data-mode='view'] #cameraBar :is(#centerView, #snapHome) {
+  align-self: stretch;
+  width: auto;
+}
+#viewNav .bayNav {
+  background: #fff8e8;
+  border: 2px solid #ffe8b2;
+  border-radius: 1.48em;
+  box-shadow:
+    0 3px #c69a5f,
+    0 0.52em 1.5em #09264066;
+  padding: 0.4em;
+}
+#viewNav .bayNav button {
+  background: transparent;
+  color: #356063;
+  border: 0;
+  padding-inline: 1.28em;
+}
+#viewNav .bayNav svg {
+  color: #198f8a;
+}
+#viewNav #enterBuild svg {
+  color: #ca713a;
+}
+#viewNav #enterBag svg {
+  color: #7863a8;
+}
+#viewNav #enterBag .bagCount {
+  background: #ffe1a7;
+  color: #834816;
+}
+#viewNav [data-open='shop'] svg {
+  color: #de6867;
+}
+#viewNav .bayNav button:hover {
+  background: #f6eddb;
+}
+#viewNav .bayNav #sail {
+  background: linear-gradient(#ffdb7d, #ffbb4b);
+  color: #643814;
+  box-shadow: 0 2px #cd8430;
+}
+#viewNav #sail svg {
+  color: #86440c;
+}
+#viewNav .bayNav button svg {
+  width: 1.45em;
+  height: 1.45em;
+}
+#deskSheet .visitorList .innAvatar {
+  width: 2.32em;
+}
+.visitorList button {
+  flex-direction: row;
+  gap: 0.6em;
+}
+.visitorList button span {
+  display: grid;
+  gap: 0.12em;
+}
+#deskSheet .visitorList button:disabled {
+  opacity: 0.64;
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  #floorBar {
+    gap: 0.3em;
+    margin-top: 0.77em;
+  }
+  #haven:not([data-mode='view']) #floorBar {
+    margin-top: 54px;
+  }
+  #haven:not([data-mode='view']) #lot {
+    margin-top: 0;
+  }
+  #floorBar #roomTabs button,
+  #viewTools {
+    font-size: 0.88em;
+    padding: 0.49em 0.85em;
+  }
+  #floorBar #roomTabs.compact button span {
+    display: none;
+  }
+  #haven[data-mode='view'] #cameraBar {
+    top: calc(var(--head) + 6em);
+    right: 8px;
+    flex-wrap: wrap;
+    max-width: calc(100vw - 16px);
+    font-size: 13px;
+  }
+  #haven[data-mode='view'] #cameraBar :is(#centerView, #snapHome) {
+    width: 36px;
+  }
+  #viewNav .bayNav button {
+    padding-inline: 0.35em;
+  }
+  #viewNav .bayNav button svg {
+    width: 1.55em;
+    height: 1.55em;
+  }
+  #viewNav {
+    padding-bottom: 2px;
+  }
+}
+@media (max-width: 700px) and (orientation: portrait) and (min-height: 710px) {
+  #viewNav .bayNav button {
+    height: 4.36em;
+  }
+}
+@media (max-width: 400px) {
+  #deskSheet .visitorList .innAvatar {
+    width: 1.88em;
+  }
+  .visitorList button {
+    gap: 0.36em;
+  }
+}
+@media (max-width: 359px) {
+  #floorBar #roomTabs button,
+  #viewTools {
+    font-size: 0.84em;
+    padding: 0.49em 0.64em;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  #haven[data-mode='view'] #cameraBar {
+    top: calc(var(--head) + 6.24em);
+    display: grid;
+    grid-template-columns: auto auto;
+    right: 10px;
+  }
+  #haven[data-mode='view'] #cameraBar button {
+    min-width: 32px;
+  }
+  #viewNav .bayNav button {
+    padding-inline: 0.87em;
+  }
+  #viewNav {
+    padding-bottom: 2px;
+  }
 }
 
 /* The panel stays clear of the model and the bottom camera controls. */
@@ -5347,9 +5520,11 @@ body[data-view='haven'] #warning {
       <button data-open="goals" id="openGoals" class="round" aria-label="海潮目标" title="海潮目标"><svg><use href="#cup"/></svg></button>
       <button data-open="manual" class="round" aria-label="家园帮助" title="家园帮助"><svg><use href="#helpicon"/></svg></button>
     </header>
-    <div id="roomTabs" aria-label="切换房间"></div>
+    <div id="floorBar">
+      <div id="roomTabs" aria-label="切换房间"></div>
+      <button id="viewTools" aria-controls="cameraBar" aria-expanded="false"><svg><use href="#cameraIcon"/></svg><span>视角</span></button>
+    </div>
     <div id="lot" aria-label="家园地块"></div>
-    <div id="guestWishes"></div>
     <button id="guestPin" data-service="serve" hidden></button>
     <div id="cameraBar">
       <button id="toggleRoof" aria-pressed="false" title="显示屋顶">屋顶</button>
@@ -5433,9 +5608,9 @@ body[data-view='haven'] #warning {
       </div>
       <div id="manualSheet" class="words" hidden>
         <h2>家园指南</h2>
-        <p><b>拾贝旅舍</b>　点前台选客人和空房，每间房住一位。按客人的心愿布置，点家具招待，再结账收房费。搭配两件心愿家具能得到三星好评和额外彩贝。前台的留言簿会保留最近六条留言，每次完赛或隔天都有客人再来。</p>
-        <p><b>进屋互动</b>　点空地游过去，点座椅、床沿或秋千坐下。穿衣镜和梳妆台能照镜，钢琴与竖琴可弹奏旋律，沉船宝箱每天及完赛后可开箱领宝，喷泉与鱼缸可触发水花互动，衣柜可以换装，点灯切换昼夜。右侧相机键可导出纯净合影。</p>
-        <p><b>拾贝与兑换</b>　点小岛周围的发光物，或去赛道收集金色珍珠和粉色彩贝。拾取就能入账。每天和每次完赛后，小岛会补充拾贝点。</p>
+        <p><b>拾贝旅舍</b>　点左侧的海獭阿栗或下方的前台卡片，即可选客人和空房。岸边只等一位客人，每间房住一位。按客人的心愿布置，点家具招待，再结账收房费。搭配两件心愿家具能得到三星好评和额外彩贝。前台的留言簿会保留最近六条留言，每次完赛或隔天都有客人再来。</p>
+        <p><b>进屋互动</b>　点空地游过去，点座椅、床沿或秋千坐下。穿衣镜和梳妆台能照镜，钢琴与竖琴可弹奏旋律，沉船宝箱每天及完赛后可开箱领宝，喷泉与鱼缸可触发水花互动，衣柜可以换装，点灯切换昼夜。点「视角」可切换昼夜、屋顶，或用相机键导出纯净合影。</p>
+        <p><b>拾贝与兑换</b>　点小岛周围的发光物，或去赛道收集金色珍珠和粉色彩贝。拾取就能入账。捡齐岸边四处发光物，等客人全部退房后点「摇铃」，即可免费再接待一轮。每天和每次完赛后会补充拾贝点和摇铃机会。</p>
         <p><b>亲手搭建</b>　选建材后点地面或拖动铺地板。门窗和墙装在地板边缘，用旋转切换方向。切换瓦色可预览屋顶，近处的墙会自动降低。拆除不会丢失家具。</p>
         <p><b>布置与查看</b>　仓库中可摆放的家具会排在前面，点击「已摆」项可直接定位场景中的家具。点击家具就能移动、旋转或收回。拖动空地转动视角，放大后拖动平移。按 R 旋转物件，按 Z 撤销。</p>
         <p><b>赛道寻宝</b>　仓库里的「寻宝图鉴」标出了金门的位置。每条支路有 6 颗紫晶，带着至少 3 颗穿过宝箱环。藏品可摆在室内或庭院，点按鉴赏。摆出 5 款可获得额外人气和房费。</p>
@@ -5453,4 +5628,4 @@ body[data-view='haven'] #warning {
 </section>
 
 <div id="warning" role="alert" hidden></div>
-<script src="./tiderush-e0a583a263.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
+<script src="./tiderush-edb9a79917.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
