@@ -721,6 +721,43 @@ h2 {
   width: 11.6em;
   transform: skew(-9deg);
 }
+#motion {
+  position: absolute;
+  bottom: calc(100% + 0.76em);
+  left: 0;
+  white-space: nowrap;
+  padding: 0.35em 0.77em;
+  background: #033858df;
+  color: #90fff0;
+  font-size: max(0.84em, 12px);
+  border-left: 3px solid currentColor;
+  border-radius: 0 0.5em 0.5em 0;
+}
+#motion[data-state='gold'] {
+  color: #ffe581;
+}
+#motion[data-state='drag'],
+#lesson[data-tone='drag'] {
+  color: #eccbff;
+  background: #310f5ced;
+}
+#motion[data-state='lift'],
+#lesson[data-tone='lift'] {
+  color: #ffd9f4;
+  background: #64174bd9;
+}
+#motion:not([hidden]) ~ .speedrail #speed {
+  background: linear-gradient(90deg, #009bab, #89ffe8);
+}
+#motion[data-state='gold'] ~ .speedrail #speed {
+  background: linear-gradient(90deg, #ec9512, #fff498);
+}
+#motion[data-state='drag'] ~ .speedrail #speed {
+  background: linear-gradient(90deg, #9c4aff, #e6a1ff);
+}
+#motion[data-state='lift'] ~ .speedrail #speed {
+  background: linear-gradient(90deg, #ec5baf, #ffd0f9);
+}
 .meter strong {
   font: italic 900 3em/0.96 var(--num);
   letter-spacing: -0.055em;
@@ -1213,7 +1250,7 @@ kbd {
     top: 24%;
   }
   #lesson {
-    bottom: 14%;
+    bottom: max(14%, calc(var(--bottom) + 114px));
   }
   #toolbar {
     gap: 7px;
@@ -2198,7 +2235,7 @@ body:not([data-view='home']) #menuBook {
   left: 50%;
   bottom: 7.5%;
   transform: translateX(-50%);
-  width: clamp(138px, 16vw, 246px);
+  width: clamp(152px, 16vw, 246px);
   font-weight: 800;
   font-size: max(0.9em, 14px);
   text-shadow:
@@ -4320,6 +4357,7 @@ body[data-view='haven'] #warning {
     <div class="timing"><i id="needle"></i></div>
   </div>
   <div class="meter">
+    <b id="motion" hidden></b>
     <div><strong id="km">0</strong><span>KM/H</span></div>
     <div class="speedrail"><div id="speed"></div></div>
     <div class="skid"><kbd>Shift</kbd> <span id="drift">转向时按住甩尾</span></div>
@@ -4339,13 +4377,13 @@ body[data-view='haven'] #warning {
     <p id="rules"></p>
     <div class="rows">
       <div><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>W 上浮，S 下潜，A / D 左右转向。也可用方向键</span></div>
-      <div><span><kbd>Shift</kbd> ＋ 转向</span><span>横向转弯甩尾集气，金色区松开触发完美小喷，松手后按 Space 可接双喷或 CWW 超喷</span></div>
-      <div><span><kbd>Space</kbd></span><span>GO 瞬间按触发完美起步喷；赛中释放双槽氮气，小喷期间放氮气触发 CWW 潮汐超喷，可撞碎海胆与漩涡</span></div>
+      <div><span><kbd>Shift</kbd> ＋ 转向</span><span>左右转向时蓄力，蓝区松开提速，金区松开更快。还能挣脱漩涡</span></div>
+      <div><span><kbd>Space</kbd></span><span>GO 时按下加速起步。赛中消耗一格氮气冲破障碍，甩尾后按可再加速</span></div>
       <div><span><kbd>Esc</kbd> / <kbd>P</kbd></span><span>暂停或继续比赛</span></div>
     </div>
-    <p class="touchline">拖动屏幕控制方向，点击右下角冲刺。<span>转弯时按住甩尾键，指针进入金色区时松开。</span></p>
+    <p class="touchline">拖动转向，点右下角氮气冲刺。<span>左右转向时按住甩尾，蓝区松开加速，金区松开更快。</span></p>
     <div class="targets"><span><i class="ball"></i>珍珠充能</span><span><i class="loop"></i>穿环提速</span><span><i class="spine"></i>避开海胆</span></div>
-    <p class="harvest">蓝环走主路。金门通往藏宝支路，沿路收集至少 3 颗紫晶后穿过宝箱环。宝物自动带回家园，仓库里可查看图鉴和摆放。</p><button class="mainbtn" id="ok"><span>知道了</span></button>
+    <p class="harvest">蓝环走主路，金门去寻宝。集齐 3 颗紫晶穿过宝箱环，就能把宝物带回家园。可在仓库查看和摆放。</p><button class="mainbtn" id="ok"><span>知道了</span></button>
   </div>
 </section>
 <section id="paused" class="layer dialog">
@@ -4491,4 +4529,4 @@ body[data-view='haven'] #warning {
 </section>
 
 <div id="warning" role="alert" hidden></div>
-<script src="./tiderush-3b49c429db.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
+<script src="./tiderush-fca7cc320b.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
