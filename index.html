@@ -6200,6 +6200,962 @@ body[data-view='haven'] #warning {
   }
 }
 
+/* Open water, travelling companions and the inn ledger. */
+#seaMenu {
+  position: absolute;
+  bottom: var(--bottom);
+  right: var(--pad);
+  display: flex;
+  gap: 0.7em;
+  font-size: clamp(14px, 1.4vw, 21px);
+}
+#seaMenu button {
+  position: relative;
+  inset: auto;
+  font-size: inherit;
+  text-align: left;
+  min-width: 10.4em;
+  padding: 0.7em 0.95em;
+  border-radius: 1.25em;
+}
+#seaMenu small {
+  display: block;
+  font-size: 0.74em;
+  font-weight: 550;
+  color: #fcf2ce;
+  margin-top: 0.15em;
+}
+#seaMenu svg {
+  font-size: 1.55em;
+}
+#diveButton,
+#crewButton {
+  background: linear-gradient(130deg, #117982, #03606c);
+  border: 1px solid #a2ffeb;
+  box-shadow:
+    inset 0 0 16px #7ceeff3b,
+    0 0.22em #03425e,
+    0 0.42em 0.9em #02182f55;
+}
+#diveButton svg {
+  color: #91ffee;
+}
+#crewButton {
+  background: linear-gradient(130deg, #4859a9, #3f397c);
+  border-color: #dddeff;
+  box-shadow:
+    inset 0 0 16px #bebeff4a,
+    0 0.22em #262454,
+    0 0.42em 0.9em #02182f55;
+}
+#crewButton svg {
+  color: #ffcfec;
+}
+#shiftButton {
+  pointer-events: auto;
+  background: #166a69;
+  color: white;
+  border-radius: 2em;
+  font-size: 0.92em;
+  padding: 0.53em 0.94em;
+  min-height: 2.58em;
+  border: 1px solid #afffff99;
+  gap: 0.3em;
+}
+#shiftButton.pending::after {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 0.64em;
+  height: 0.64em;
+  content: '';
+  border-radius: 100%;
+  background: #ff884f;
+  border: 1px solid #fffbdc;
+}
+#haven:not([data-mode='view']) #shiftButton {
+  display: none;
+}
+#talent {
+  position: absolute;
+  right: var(--pad);
+  bottom: calc(var(--bottom) + 6.65em);
+  border-radius: 2em;
+  padding: 0.54em 0.86em;
+  color: #fff;
+  background: #082949df;
+  border: 1.5px solid var(--ink);
+  font-size: 0.91em;
+  min-height: 3em;
+  box-shadow: 0 0.28em 1em #02122e4f;
+}
+#talent b {
+  color: #fce093;
+  font-size: 0.9em;
+}
+#talent:disabled {
+  cursor: default;
+  background: #162c4ecc;
+  opacity: 0.8;
+}
+#talent.casting {
+  background: #154c66;
+  color: white;
+  box-shadow: 0 0 1em var(--ink);
+  opacity: 1;
+}
+#raceBond:not([hidden]) {
+  font-size: 0.86em;
+  color: #fbe787;
+  padding: 0.28em 0.45em;
+  white-space: normal;
+}
+#raceBond[hidden],
+#diveSpot[hidden],
+#crewPanel [hidden] {
+  display: none;
+}
+#crewPanel {
+  margin: auto;
+  width: min(94vw, 51em);
+  max-width: none;
+  max-height: 94dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font: 550 clamp(14px, min(1.52vw, 2.19vh), 19px) / 1.5 var(--ui);
+  padding: 0;
+  border: 1px solid #c7fdf9;
+  border-radius: 1.7em;
+  color: #124261;
+  background: #fffaec;
+  box-shadow: 0 24px 90px #001538aa;
+  color-scheme: light;
+}
+#crewPanel::backdrop {
+  background: #011834a1;
+  backdrop-filter: blur(6px);
+}
+#crewPanel[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#crewPanel > .crewBody {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#crewPanel > nav,
+#crewPanel > header {
+  flex-shrink: 0;
+}
+#crewPanel,
+#crewPanel * {
+  touch-action: pan-y;
+}
+#crewPanel button:focus-visible {
+  outline: 3px solid #ffb465;
+  outline-offset: 1px;
+}
+#crewPanel button:disabled {
+  cursor: default;
+  filter: saturate(0.6);
+  transform: none;
+}
+#crewPanel :is(h2, h3, h4, p, blockquote) {
+  margin: 0;
+  letter-spacing: normal;
+}
+.crewBanner {
+  position: relative;
+  overflow: hidden;
+  padding: 1.08em 1.65em;
+  background: linear-gradient(112deg, #153568, #166b94 55%, #30b9ba);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.crewBanner h2 {
+  font-size: 1.73em;
+  line-height: 1.3;
+}
+.crewBanner small {
+  font-size: 0.77em;
+  letter-spacing: 0.2em;
+  color: #9afbef;
+}
+.crewBanner button {
+  width: 1.6em;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  font-size: 1.54em;
+  background: #0d405f9c;
+  color: white;
+  border: 1px solid #ffffff70;
+}
+#crewPanel .bayArt {
+  position: absolute;
+  height: 100%;
+  width: auto;
+  right: 0;
+  bottom: 0;
+  fill: none;
+  stroke: none;
+}
+.crewBanner > div {
+  position: relative;
+}
+#crewPanel nav {
+  display: flex;
+  background: #f6eacb;
+  padding: 0 1em;
+}
+#crewPanel nav button {
+  flex: 1;
+  height: 3.15em;
+  color: #806444;
+  border-bottom: 0.22em solid transparent;
+}
+#crewPanel nav [aria-pressed='true'] {
+  border-color: #0a918f;
+  color: #086d75;
+}
+.crewBody {
+  padding: 1em 1.25em 1.2em;
+}
+.crewBody p,
+.crewBody small {
+  font-size: 0.86em;
+  color: #466680;
+  font-weight: 550;
+}
+.crewBody h3 {
+  font-size: 1.27em;
+  line-height: 1.4;
+}
+.crewBody h3 small {
+  font-size: 0.68em;
+}
+.crewBody h4 {
+  font-size: 1em;
+}
+.crewBody h4 small,
+.crewBody h3 small {
+  margin-left: 0.6em;
+}
+.crewFaces,
+.crewGifts {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.45em;
+}
+.crewFaces button {
+  flex-direction: column;
+  border-radius: 1em;
+  gap: 0.02em;
+  padding: 0.38em 0.15em;
+  background: #fffefa;
+  border: 1.5px solid #f1e5ca;
+}
+.crewFaces button[aria-pressed='true'] {
+  background: #d4f6eb;
+  border-color: #19aea4;
+  box-shadow: inset 0 0 0 1px #44c3bc;
+}
+.crewFaces .innAvatar {
+  width: min(4.7em, 11vw);
+  border-radius: 100%;
+  margin-bottom: 0.14em;
+  background-color: #c0eded;
+}
+.crewFaces small {
+  color: #b44857;
+  font-size: 0.8em;
+}
+.friendPage,
+.ledger {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 0.85em;
+  margin-top: 1em;
+}
+.crewBody :is(section, article) {
+  padding: 1em;
+  border-radius: 1.2em;
+  border: 1px solid #efdfc2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+  background: #fffef9;
+}
+.crewBody .crewStory,
+.ledger section:first-child {
+  background: linear-gradient(140deg, #144573, #097886);
+  color: white;
+  border-color: #196879;
+}
+.bondHead,
+.chartIntro,
+.shiftStock,
+.crewChart header {
+  display: flex;
+  gap: 0.85em;
+  align-items: center;
+}
+.bondHead .innAvatar {
+  width: 5em;
+  border-radius: 100%;
+  border: 2px solid #fef4c5;
+}
+.bondHead > div {
+  flex: 1;
+}
+.bondHead em {
+  font-size: 0.69em;
+  background: #fff2c4;
+  color: #845126;
+  font-style: normal;
+  padding: 0.13em 0.6em;
+  border-radius: 1em;
+}
+.bondHead strong {
+  font-size: 0.87em;
+  color: #ffced9;
+}
+.bondBar {
+  border-radius: 1em;
+  height: 0.47em;
+  background: #07284591;
+  margin: 0.2em 0;
+  overflow: hidden;
+}
+.bondBar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #fc8294, #ffd780);
+  border-radius: inherit;
+}
+.bondHead i {
+  min-width: 0.46em;
+}
+#crewPanel blockquote {
+  font-size: 0.98em;
+  line-height: 1.65;
+  padding: 0.58em 0;
+  color: #fff7dd;
+}
+.seaBtns {
+  display: flex;
+  align-items: center;
+  gap: 0.66em;
+  margin-top: auto;
+}
+.seaBtns button,
+.crewChart button,
+.chartIntro button {
+  color: #116870;
+  background: #d7f5ef;
+  border: 1px solid #a0dbcf;
+  border-radius: 0.9em;
+  padding: 0.66em 0.8em;
+  flex: 1;
+  font-size: 0.91em;
+}
+.crewBody button.goSea {
+  color: #633715;
+  background: linear-gradient(#fff2a3, #ffc957);
+  border-color: #ffd679;
+  box-shadow: 0 0.19em #c28032;
+}
+.crewBody .seaBtns button:disabled {
+  background: #e9ece1;
+  color: #5e726e;
+  box-shadow: none;
+  border-color: #e0e1d2;
+}
+#crewPanel .seaFoot {
+  margin-top: 1em;
+}
+#crewPanel .crewDetails h4 {
+  margin-top: 0.5em;
+}
+.crewGifts {
+  gap: 0.3em;
+  margin: 0.3em 0 0.7em;
+}
+.crewGifts button {
+  border-radius: 0.8em;
+  padding: 0.26em 0.11em;
+  border: 1.5px solid transparent;
+}
+.crewGifts button.favorite {
+  background: #fff2cc;
+  border-color: #fbc752;
+}
+.crewGifts button:disabled {
+  opacity: 0.68;
+}
+.crewGifts sup {
+  position: absolute;
+  bottom: -0.2em;
+  right: -0.1em;
+  background: #24476a;
+  color: white;
+  font-size: 0.74em;
+  min-width: 1.55em;
+  border-radius: 1em;
+}
+#crewPanel .seaGem {
+  width: 100%;
+  height: auto;
+  max-width: 3em;
+  stroke: none;
+}
+.ledger {
+  margin-top: 0;
+}
+.ledger p {
+  line-height: 1.58;
+}
+.ledger section:first-child :is(p, small) {
+  color: #ccfff7;
+}
+#crewPanel .shiftChoose {
+  margin: 0.88em 0 0.42em;
+}
+.shiftStock {
+  justify-content: space-between;
+  margin: 0.66em 0;
+}
+.shiftStock .crewGifts {
+  width: 48%;
+}
+.chartIntro {
+  justify-content: space-between;
+}
+.chartIntro button {
+  flex: none;
+}
+.crewChart {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8em;
+  margin-top: 1em;
+}
+.crewChart header {
+  gap: 0.6em;
+}
+.crewChart article {
+  background: linear-gradient(125deg, color-mix(in srgb, var(--ink) 14%, white), #fffef7 70%);
+}
+.crewChart article small {
+  font-size: 0.81em;
+}
+.crewChart article button {
+  margin-top: 0.4em;
+}
+#crewPanel output {
+  position: absolute;
+  bottom: 1.2em;
+  left: 50%;
+  translate: -50% 0;
+  display: block;
+  width: max-content;
+  max-width: 90%;
+  padding: 0.68em 1.6em;
+  border-radius: 1em;
+  color: #fff8c9;
+  text-align: center;
+  background: #073456f7;
+  box-shadow: 0 4px 14px #01142d77;
+  pointer-events: none;
+}
+.whaleQuest {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.74em;
+  margin-top: 0.9em;
+  border-radius: 1.2em;
+  padding: 0.78em 1em;
+  background: linear-gradient(120deg, #294984, #087e84);
+  color: white;
+}
+.whaleQuest p {
+  color: #d6fffa;
+}
+.whaleQuest button {
+  padding: 0.51em 0.9em;
+  border-radius: 1em;
+}
+.whaleQuest button:disabled {
+  opacity: 0.75;
+}
+#lagoon #whaleGuide[hidden] {
+  display: none;
+}
+#lagoon #whaleGuide {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  top: calc(var(--top) + 5.4em);
+  color: #ffe794;
+  font-size: 0.94em;
+}
+#sonar .whaleMark {
+  background: #fff3af;
+  width: 1.2em;
+  border-radius: 100%;
+  height: 1.2em;
+  clip-path: none;
+  outline: 2px solid #207da3;
+  box-shadow: 0 0 0.6em #f1ffb1;
+  translate: -50% -50%;
+  color: #1284a6;
+  text-align: center;
+  font-style: normal;
+  line-height: 1.2;
+}
+#sonar .whaleMark[hidden] {
+  display: none;
+}
+body[data-view='explore'] #toolbar {
+  display: none;
+}
+body[data-view='explore'] #lagoon {
+  display: block;
+  pointer-events: auto;
+  background: linear-gradient(#0019363b, transparent 22%, transparent 77%, #00153861);
+  touch-action: none;
+  font-size: clamp(14px, 1.32vw, 21px);
+}
+#lagoon button {
+  border: 1px solid #b0efe8ab;
+  background: #092e4ccc;
+  border-radius: 2em;
+  padding: 0.72em 1.08em;
+  box-shadow: 0 3px 9px #05234244;
+  min-height: 3em;
+}
+#lagoon
+  :is(.seaTop, #seaHeading, #sonar, #diveControls, #swimHelp, #diveNote, #diveSpot, #depthPads) {
+  position: absolute;
+}
+.seaTop,
+#diveControls,
+#depthPads {
+  display: flex;
+  align-items: center;
+  gap: 0.62em;
+}
+.seaTop {
+  top: var(--top);
+  left: var(--pad);
+}
+#diveControls {
+  bottom: var(--bottom);
+  left: var(--pad);
+}
+#lagoon #songQuest {
+  position: absolute;
+  bottom: calc(100% + 0.62em);
+  color: #ffefa7;
+  border-color: #ffecac;
+}
+#lagoon #songQuest[hidden] {
+  display: none;
+}
+#diveControls .innAvatar {
+  width: 2.8em;
+  border-radius: 50%;
+  background-color: #97e6e6;
+}
+#lagoon #diveFriend {
+  padding: 0.3em 1.04em 0.3em 0.32em;
+  text-align: left;
+}
+#diveFriend small,
+#seaHeading small {
+  display: block;
+  color: #fff2c5;
+}
+#diveFriend small {
+  color: #ffcece;
+}
+#seaHeading,
+#swimHelp,
+#diveNote {
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: white;
+  text-shadow:
+    0 1px 4px #00284c,
+    0 2px 9px #00284c;
+}
+#seaHeading {
+  top: var(--top);
+  padding: 0.6em 1.36em;
+  background: #0536589e;
+  border: 1px solid #b6fbff52;
+  border-radius: 1.5em;
+}
+#seaHeading b {
+  font-size: 1.15em;
+}
+#seaHeading small {
+  margin-top: 0.22em;
+}
+#swimHelp {
+  bottom: calc(var(--bottom) + 0.9em);
+  font-size: 0.9em;
+}
+#diveNote:not(:empty) {
+  bottom: 20%;
+  background: #042e4eda;
+  box-shadow: 0 3px 9px #05234244;
+  padding: 0.72em 1.38em;
+  border-radius: 1.3em;
+  color: #fff3b4;
+  max-width: 90vw;
+  width: max-content;
+  pointer-events: none;
+}
+#sonar {
+  top: var(--top);
+  right: var(--pad);
+  border-radius: 100%;
+  width: clamp(134px, 15vw, 205px);
+  aspect-ratio: 1;
+  border: 2px solid #ecffffba;
+  background:
+    radial-gradient(
+      circle,
+      #74f5e51f 28%,
+      #d1ffee62 29%,
+      transparent 30%,
+      transparent 58%,
+      #d1ffee62 59%,
+      transparent 60%
+    ),
+    linear-gradient(140deg, #054471dd, #117f83db);
+  box-shadow:
+    inset 0 0 0 5px #8af9f824,
+    0 6px 15px #00224450;
+}
+#sonar:before {
+  content: 'N';
+  position: absolute;
+  left: 50%;
+  top: 0.1em;
+  translate: -50% 0;
+  font-size: 0.81em;
+  color: #fefff2;
+}
+#lagoon #sonar button {
+  position: absolute;
+  translate: -50% -50%;
+  background: var(--ink);
+  border: 1.5px solid #fff9dc;
+  color: #0b2648;
+  padding: 0;
+  min-height: 0;
+  border-radius: 100%;
+  width: 20%;
+  aspect-ratio: 1;
+  font-size: 0.9em;
+}
+#sonar button[data-empty='true'] {
+  opacity: 0.58;
+}
+#sonar button[data-here='true'] {
+  box-shadow: 0 0 0 0.27em #ffffff96;
+}
+#sonar i {
+  position: absolute;
+  clip-path: polygon(50% 0, 100% 100%, 50% 76%, 0 100%);
+  width: 0.88em;
+  height: 1.18em;
+  background: white;
+  pointer-events: none;
+}
+#lagoon #diveSpot {
+  font-size: 0.94em;
+  translate: -50% -100%;
+  padding: 0.45em 1em;
+  min-height: 0;
+  border-color: #ffe890;
+  background: #082d4bc4;
+  color: #fff7c2;
+}
+#diveSpot:after {
+  position: absolute;
+  top: 100%;
+  content: '';
+  border: 0.42em solid transparent;
+  border-top-color: #ffe790;
+}
+#depthPads {
+  bottom: var(--bottom);
+  right: var(--pad);
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0.52em;
+}
+#depthPads [data-swim='fast'] {
+  grid-area: 1/2/3/3;
+  width: 4.2em;
+  aspect-ratio: 1;
+  background: #087a87;
+  border: 2px solid #95fff5;
+}
+#diveStick {
+  display: none;
+  position: absolute;
+  translate: -50% -50%;
+  width: 94px;
+  height: 94px;
+  pointer-events: none;
+  border: 1px solid #fff8;
+  border-radius: 50%;
+  background: #00204560;
+}
+#diveStick i {
+  position: absolute;
+  inset: 33%;
+  border: 1.5px solid white;
+  border-radius: 50%;
+  background: #e8fcff99;
+}
+@media (pointer: coarse), (max-width: 950px) {
+  #swimHelp {
+    display: none;
+  }
+}
+@media (pointer: coarse) {
+  #talent {
+    right: calc(var(--pad) + 4.78em);
+    font-size: 0.87em;
+    bottom: calc(var(--bottom) + 6.72em);
+  }
+  #talent kbd {
+    display: none;
+  }
+}
+@media (orientation: landscape) and (max-width: 990px) {
+  #seaMenu {
+    font-size: 1.44vw;
+    gap: 0.58em;
+  }
+}
+@media (orientation: landscape) and (max-height: 570px) {
+  #crewPanel .crewBanner {
+    padding: 0.43em 1em;
+  }
+  #crewPanel .crewBanner h2 {
+    font-size: 1.3em;
+  }
+  #crewPanel .crewBanner small {
+    display: none;
+  }
+  #crewPanel nav button {
+    height: 2.6em;
+  }
+  #seaMenu {
+    bottom: 7%;
+    font-size: clamp(11px, 1.32vw, 14px);
+  }
+  #sonar {
+    width: 122px;
+  }
+  #lagoon {
+    --bottom: 15px;
+  }
+  #seaHeading {
+    font-size: 0.84em;
+  }
+  #crewPanel {
+    font-size: 13px;
+    max-height: 96dvh;
+  }
+}
+@media (orientation: portrait) {
+  #lagoon #whaleGuide {
+    top: calc(var(--top) + 10em);
+    font-size: 0.87em;
+  }
+  #seaMenu {
+    left: var(--pad);
+    right: var(--pad);
+    top: calc(var(--top) + 3.7em);
+    bottom: auto;
+    font-size: clamp(12px, 3.35vw, 16px);
+    gap: 0.42em;
+  }
+  #seaMenu button {
+    flex: 1;
+    min-width: 0;
+    border-radius: 1em;
+    padding: 0.86em 0.42em;
+    gap: 0.34em;
+    text-align: center;
+  }
+  #seaMenu svg {
+    font-size: 1.06em;
+  }
+  #seaMenu small {
+    display: none;
+  }
+  #seaHeading {
+    left: var(--pad);
+    top: calc(var(--top) + 3.6em);
+    transform: none;
+    font-size: 0.9em;
+  }
+  .seaTop {
+    gap: 0.38em;
+  }
+  #lagoon .seaTop button {
+    padding: 0.62em 0.8em;
+  }
+  #diveControls {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+@media (max-width: 700px) {
+  #crewPanel {
+    width: 96vw;
+    font-size: 14px;
+    border-radius: 1.25em;
+  }
+  .crewBanner {
+    padding: 0.86em 1em;
+  }
+  #crewPanel .bayArt {
+    height: 88%;
+    right: 0;
+  }
+  .crewBanner h2 {
+    font-size: 1.5em;
+  }
+  #crewPanel nav {
+    padding: 0;
+  }
+  .crewBody {
+    padding: 0.72em;
+  }
+  .crewFaces {
+    gap: 0.16em;
+  }
+  .crewFaces button {
+    font-size: 0.92em;
+    gap: 0.16em;
+    border-radius: 0.8em;
+  }
+  .crewFaces .innAvatar {
+    width: min(4em, 10.7vw);
+  }
+  .friendPage,
+  .ledger {
+    grid-template-columns: 1fr;
+    gap: 0.66em;
+  }
+  .crewBody :is(section, article) {
+    padding: 0.78em;
+  }
+  .friendPage {
+    margin-top: 0.77em;
+  }
+  .bondHead .innAvatar {
+    width: 3.65em;
+  }
+  .crewStory .seaBtns {
+    margin-top: 0.16em;
+  }
+  #crewPanel blockquote {
+    padding: 0.16em 0;
+  }
+  .shiftStock {
+    display: block;
+  }
+  .shiftStock .crewGifts {
+    width: 100%;
+  }
+  .crewChart {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.46em;
+  }
+  .crewChart header {
+    gap: 0.39em;
+  }
+  #crewPanel .crewChart .seaGem {
+    max-width: 2.54em;
+  }
+  .crewChart article {
+    padding: 0.65em;
+  }
+  .crewChart article button {
+    font-size: 0.87em;
+    padding: 0.63em 0.2em;
+  }
+  #lagoon #sonar {
+    width: 31vw;
+  }
+  #shiftButton {
+    font-size: 12px;
+    min-height: 2.3em;
+    padding: 0.36em 0.68em;
+  }
+  #shiftButton svg {
+    display: none;
+  }
+  #lagoon #diveNote {
+    font-size: 0.92em;
+  }
+}
+@media (max-width: 370px) {
+  #seaMenu svg {
+    display: none;
+  }
+  #seaHeading {
+    font-size: 0.78em;
+  }
+  #lagoon .seaTop {
+    font-size: 0.89em;
+  }
+  #crewPanel {
+    font-size: 12.5px;
+  }
+}
+@media (min-width: 701px) and (min-height: 570px) and (max-height: 840px) {
+  #crewPanel .crewChart article {
+    padding: 0.78em 0.9em;
+    gap: 0.36em;
+  }
+  #crewPanel .crewChart,
+  #crewPanel .seaFoot {
+    margin-top: 0.7em;
+  }
+}
+@media (orientation: landscape) and (max-width: 700px) {
+  #seaMenu button {
+    min-width: auto;
+    padding: 0.72em 0.64em;
+  }
+  #seaMenu small,
+  #seaMenu svg {
+    display: none;
+  }
+  #lagoon .seaTop {
+    font-size: 0.8em;
+  }
+  #lagoon #seaHeading {
+    font-size: 0.78em;
+  }
+}
+
 /* The panel stays clear of the model and the bottom camera controls. */
 #wardrobe .outfits {
   --w: clamp(320px, min(35vw, 60vh), 542px);
@@ -6690,7 +7646,11 @@ body[data-view='haven'] #warning {
     </div>
   </div>
   <div id="record"><svg><use href="#cup"/></svg><span id="bestKind">个人最佳</span><strong id="bestLabel"></strong></div>
-  <button id="cupButton" aria-haspopup="dialog" disabled><svg><use href="#cup"/></svg><span>赛季锦标赛<small id="cupCount">本周三站 · 免体力</small></span></button>
+  <nav id="seaMenu">
+    <button id="diveButton" disabled><svg><use href="#wave"/></svg><span>自由探索<small id="diveCount">六处海域 · 免体力</small></span></button>
+    <button id="crewButton" aria-haspopup="dialog" disabled><svg><use href="#shellIcon"/></svg><span>伙伴与经营<small id="partnerLabel">同行技能 · 旅舍</small></span></button>
+    <button id="cupButton" aria-haspopup="dialog" disabled><svg><use href="#cup"/></svg><span>赛季锦标赛<small id="cupCount">本周三站 · 免体力</small></span></button>
+  </nav>
 </main>
 <div id="toolbar">
   <button id="playerMenu" aria-haspopup="dialog" title="逐潮账号与云存档">
@@ -6775,6 +7735,27 @@ body[data-view='haven'] #warning {
   </div>
 </section>
 <dialog id="cupChart" aria-labelledby="cupTitle"></dialog>
+<dialog id="crewPanel" aria-labelledby="crewTitle"></dialog>
+<section id="lagoon" class="layer" aria-label="海底自由探索">
+  <div class="seaTop">
+    <button id="diveExit"><svg><use href="#return"/></svg>主界面</button>
+    <button id="diveHouse"><svg><use href="#homeicon"/></svg>回旅舍</button>
+  </div>
+  <div id="seaHeading"><b id="seaPlace"></b><small id="seaHint"></small></div>
+  <div id="sonar" aria-label="点选海域自动游近"></div>
+  <button id="diveSpot" hidden></button>
+  <button id="whaleGuide" hidden></button>
+  <output id="diveNote" aria-live="polite"></output>
+  <div id="diveControls">
+    <button id="diveFriend"></button>
+    <button id="diveBag"><svg><use href="#boxIcon"/></svg><span></span></button>
+  </div>
+  <div id="diveStick"><i></i></div>
+  <div id="depthPads">
+    <button data-swim="up">↑ 上浮</button><button data-swim="fast">冲刺</button><button data-swim="down">↓ 下潜</button>
+  </div>
+  <small id="swimHelp">W / S 前后游 · A / D 转向 · 空格上浮 · C 下潜 · Shift 冲刺</small>
+</section>
 <dialog id="nightChart" aria-labelledby="nightTitle">
   <div class="nightBanner">
     <svg class="moonArt" viewBox="0 0 680 210" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
@@ -6839,6 +7820,7 @@ body[data-view='haven'] #warning {
     <div class="sub"><kbd>Space</kbd><span id="fireHint">蓄满入槽 · 接小喷触发 CWW</span></div>
   </button>
   <div id="stick"><i></i></div>
+  <button id="talent"><kbd>E</kbd><span></span><b></b></button>
   <button class="round" id="slideBtn">甩尾</button>
 </section>
 <section id="how" class="layer dialog">
@@ -6850,6 +7832,7 @@ body[data-view='haven'] #warning {
       <div><span><kbd>Shift</kbd> ＋ 转向</span><span>左右转向时蓄力，蓝区松开提速，金区松开更快。还能挣脱漩涡</span></div>
       <div><span><kbd>Space</kbd></span><span>GO 时按下加速起步。赛中消耗一格氮气冲破障碍，甩尾后按可再加速</span></div>
       <div><span><kbd>Esc</kbd> / <kbd>P</kbd></span><span>暂停或继续比赛</span></div>
+      <div><span><kbd>E</kbd></span><span>释放同行技能。主界面「伙伴与经营」可邀请伙伴、赠礼与安排值班。</span></div>
     </div>
     <p class="touchline">拖动转向，点右下角氮气冲刺。<span>左右转向时按住甩尾，蓝区松开加速，金区松开更快。</span></p>
     <div class="targets"><span><i class="ball"></i>珍珠充能</span><span><i class="loop"></i>白点入环提速</span><span><i class="spine"></i>避开海胆</span></div>
@@ -6871,7 +7854,7 @@ body[data-view='haven'] #warning {
 <section id="finish" class="layer dialog">
   <div class="panel result">
     <div class="raceSummary">
-    <div id="raceTitle" class="eyebrow">珊瑚海湾 · 2,400 m</div><h2 id="complete">抵达终点</h2>
+    <div id="raceTitle" class="eyebrow">珊瑚海湾 · 2,400 m</div><button id="raceBond" hidden></button><h2 id="complete">抵达终点</h2>
     <div id="podiumBadge" hidden></div>
     <div id="total"></div><p id="improve"></p>
     <div id="standings" hidden></div>
@@ -6903,6 +7886,7 @@ body[data-view='haven'] #warning {
     <div id="floorBar">
       <div id="roomTabs" aria-label="切换房间"></div>
       <button id="islandView" hidden></button>
+      <button id="shiftButton" aria-haspopup="dialog"><svg><use href="#shellIcon"/></svg>经营</button>
       <button id="viewTools" aria-controls="cameraBar" aria-expanded="false"><svg><use href="#cameraIcon"/></svg><span>视角</span></button>
     </div>
     <section id="trialTop" aria-label="逐星试游">
@@ -7033,4 +8017,4 @@ body[data-view='haven'] #warning {
 </section>
 
 <div id="warning" role="alert" hidden></div>
-<script src="./tiderush-94d3020f77.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
+<script src="./tiderush-1798aa4248.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
