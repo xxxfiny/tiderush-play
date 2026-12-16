@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#04203d"><title>逐潮 · Tide Rush｜海底竞速与家园</title>
-<meta name="description" content="自由捏脸换装，游过 1,800 米海底赛道，收集珍珠和彩贝，亲手搭建自己的海底家园。支持键盘和触屏操作。">
+<meta name="description" content="自由捏脸换装，在五个海域竞速，穿过金门寻找十件宝物，亲手布置海底家园。支持键盘和触屏操作。">
 <meta property="og:title" content="逐潮 · Tide Rush｜海底竞速与家园">
 <meta property="og:description" content="从六套造型中挑选你的美人鱼，自由捏脸换装，挑战海底赛道，布置贝壳小屋。">
 <link rel="preload" href="./swimmer-e7174e1e67.glb" as="fetch" crossorigin>
@@ -1348,6 +1348,545 @@ kbd {
   }
 }
 
+
+
+#finish .result {
+  padding: 1.4em;
+  font-size: clamp(13px, min(1.65vw, 2.25vh), 21px);
+}
+#finish .result h2 {
+  margin-bottom: 0.26em;
+}
+#finish .result #improve {
+  margin: 0.42em 0 0.82em;
+}
+#finish .result #recap {
+  margin: 0.66em 0 0.9em;
+  line-height: 1.49;
+}
+#finish .result .stats {
+  padding: 0.72em 0;
+}
+#finish #bringHome {
+  font-size: 0.9em;
+  letter-spacing: 0;
+  gap: 0.35em;
+  white-space: normal;
+  padding: 0 0.3em;
+}
+#finish .actions {
+  margin-top: 0.9em;
+}
+#finish #echo {
+  margin-top: 0.9em;
+}
+@media (min-width: 560px) and (orientation: landscape) {
+  #finish .result {
+    display: grid;
+    grid-template-columns: 0.94fr 1.06fr;
+    align-items: center;
+    gap: 1.8em;
+    padding: 1.79em 2em;
+    width: min(47em, 92vw);
+    font-size: clamp(12px, min(1.67vw, 3.36vh), 20px);
+  }
+  #finish .raceRewards {
+    padding-left: 1.82em;
+    border-left: 1px solid #94dfff33;
+  }
+  #finish .stats {
+    border-top: 0;
+  }
+  #finish #total {
+    font-size: 3.25em;
+  }
+  #finish #standings {
+    margin: 0.94em 0 0;
+    padding: 0.88em;
+    gap: 0.56em;
+  }
+  #finish #bringHome {
+    font-size: 0.85em;
+  }
+  #finish .raceSummary {
+    min-width: 0;
+  }
+}
+@media (max-width: 559px), (orientation: portrait) {
+  #finish .result {
+    padding: 1.34em 1.15em 1.12em;
+    font-size: clamp(13px, min(3.78vw, 1.88vh), 17px);
+  }
+  #finish #total {
+    font-size: 3.08em;
+  }
+  #finish #complete {
+    font-size: 1.94em;
+  }
+  #finish #bringHome {
+    font-size: 0.86em;
+  }
+  body[data-view='over'] #toolbar {
+    display: none;
+  }
+}
+@media (max-height: 440px) and (orientation: landscape) {
+  #finish .result {
+    padding: 0.82em 1.2em;
+  }
+  #finish #recap {
+    font-size: 0.8em;
+  }
+  #finish #echo {
+    margin: 0.52em 0 0;
+  }
+  #finish .raceRewards {
+    padding-left: 1.18em;
+  }
+  #finish .result .stats {
+    padding-top: 0.15em;
+  }
+  #finish #findResult {
+    margin-top: 0.45em;
+  }
+  body[data-view='over'] #toolbar {
+    display: none;
+  }
+}
+/* Race exploration and the shared treasure logbook. */
+body:not([data-view='home']) #menuBook {
+  display: none;
+}
+#menuBook,
+#findResult,
+#expedition {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.58em;
+  color: #ffe08a;
+  background: linear-gradient(125deg, #12385af5, #081e40ee);
+  border: 1px solid #ffdf8ca8;
+  box-shadow:
+    inset 0 0 1.3em #5397b526,
+    0 4px 13px #0015344a;
+  font-weight: 800;
+  border-radius: 2em;
+  padding: 0.48em 1em;
+}
+#menuBook {
+  font-size: clamp(13px, 1.22vw, 18px);
+}
+#menuBook b {
+  font: 800 0.86em var(--num);
+  color: #fff;
+}
+#menuBook:disabled {
+  opacity: 0.65;
+}
+#expedition {
+  position: absolute;
+  top: calc(var(--top) + 2.5em);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(14px, 1.26vw, 24px);
+  white-space: nowrap;
+  pointer-events: none;
+  line-height: 1.3;
+}
+#pathTarget {
+  color: #fff;
+  min-width: 3.1em;
+  text-align: center;
+}
+#stones {
+  display: inline-flex;
+  gap: 0.41em;
+  padding: 0 0.2em;
+}
+#stones i {
+  width: 0.65em;
+  height: 0.65em;
+  transform: rotate(45deg);
+  background: #120f38;
+  border: 1px solid #dbbcff;
+}
+#stones i.lit {
+  background: linear-gradient(130deg, #fff1ff, #ca6aff 62%, #8b4bff);
+  box-shadow: 0 0 0.7em #de93ff;
+}
+#expedition[data-stage='crystals'] {
+  border-color: #d4aeff;
+  color: #eed1ff;
+  background: linear-gradient(120deg, #331657f2, #1a214bf5);
+}
+#expedition[data-stage='ready'] #pathTarget {
+  color: #ffe080;
+}
+#expedition[data-stage='result'] {
+  background: linear-gradient(130deg, #175362, #072a47f7);
+}
+#findResult {
+  width: 100%;
+  border-radius: 0.81em;
+  font-size: 0.9em;
+  margin: 0.8em 0 0;
+}
+#findResult b {
+  margin-left: auto;
+  font-size: 1.35em;
+}
+#findResult svg {
+  width: 1.1em;
+}
+#pauseTreasure {
+  color: #ffdf87;
+  margin-top: -0.5em;
+}
+#treasureBook {
+  width: min(94vw, 42em);
+  max-width: none;
+  max-height: 92dvh;
+  color: #f2fdff;
+  background:
+    radial-gradient(ellipse at 4% -17%, #1d798a, transparent 58%),
+    linear-gradient(150deg, #073458, #061a38);
+  box-shadow:
+    0 24px 80px #001027aa,
+    inset 0 0 2em #67ffee18;
+  border: 1px solid #92e4ef9e;
+  border-radius: 1.5em;
+  padding: 1.52em 1.7em 1.2em;
+  font-size: clamp(14px, min(1.42vw, 2.3vh), 20px);
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  text-align: center;
+}
+#treasureBook::backdrop {
+  background: #001128b0;
+  backdrop-filter: blur(6px);
+}
+#treasureBook button {
+  touch-action: pan-y;
+}
+.atlasHead {
+  display: flex;
+  gap: 0.8em;
+  align-items: center;
+  text-align: left;
+}
+.atlasHead h2 {
+  font-size: 1.78em;
+  margin: 0.09em 0 0;
+  line-height: 1.12;
+}
+.atlasHead .eyebrow {
+  font-size: 0.62em;
+  color: #8bfff0;
+  margin: 0;
+}
+.atlasHead strong {
+  font-size: 0.87em;
+  color: var(--gold);
+  margin-left: auto;
+}
+#closeBook {
+  width: 1.72em;
+  height: 1.72em;
+  font-size: 1.27em;
+}
+#seas {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 1.19em 0 0.8em;
+  padding: 0.28em;
+  border-radius: 0.83em;
+  background: #031e3dcc;
+}
+#seas button {
+  display: grid;
+  font-size: 0.89em;
+  gap: 0.16em;
+  padding: 0.61em 0.08em 0.5em;
+  border-radius: 0.67em;
+  color: #d7f5fa;
+}
+#seas small {
+  font: 700 0.82em var(--num);
+  opacity: 0.77;
+}
+#seas button[aria-pressed='true'] {
+  background: linear-gradient(145deg, #b3fff4, #4ee2e2);
+  color: #052947;
+}
+#findCards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7em;
+}
+#findCards article {
+  display: flex;
+  min-height: 10.8em;
+  border-radius: 1em;
+  align-items: center;
+  padding: 0.92em 0.78em;
+  background: linear-gradient(140deg, #134e6b9e, #0a294dee);
+  border: 1px solid #7ad0e263;
+  overflow: hidden;
+  gap: 0.63em;
+}
+#findCards article.found {
+  border-color: #ffdc798f;
+  background:
+    radial-gradient(ellipse at 12% 130%, #23858e88, transparent 62%),
+    linear-gradient(135deg, #134665, #0b2c54);
+}
+.specimen {
+  position: relative;
+  flex: 1;
+  display: grid;
+  gap: 0.45em;
+  min-width: 0;
+  justify-items: center;
+}
+.specimen span {
+  font-size: 0.73em;
+  color: #acd4e6;
+}
+.found .specimen span {
+  color: var(--gold);
+}
+.specimen img {
+  width: 100%;
+  mask-image: radial-gradient(closest-side, #000 76%, transparent);
+  mix-blend-mode: lighten;
+}
+.unfound .specimen img {
+  opacity: 0.62;
+  filter: brightness(0.79) grayscale(0.78) hue-rotate(40deg);
+}
+.specInfo {
+  text-align: left;
+  min-width: 7.7em;
+}
+.specInfo small {
+  font-size: 0.72em;
+  letter-spacing: 0.13em;
+  color: #9cebe9;
+}
+.specInfo h3 {
+  font-size: 1.19em;
+  letter-spacing: 0.025em;
+  margin: 0.23em 0 0.39em;
+}
+.specInfo button {
+  background: linear-gradient(145deg, #aafff4, #52e2d2);
+  border-radius: 0.68em;
+  margin-top: 1.1em;
+  padding: 0.53em 0.83em;
+  font-size: 0.82em;
+  color: #10354c;
+}
+.routeTip {
+  font-size: 0.82em;
+  color: #ffdd8e;
+  font-weight: 700;
+}
+.atlasSteps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1em;
+  margin: 1.48em auto;
+  font-size: 0.92em;
+}
+.atlasSteps b {
+  color: #5e9eae;
+}
+.atlasSteps i {
+  display: inline-grid;
+  place-items: center;
+  height: 1.55em;
+  width: 1.55em;
+  margin-right: 0.45em;
+  border-radius: 50%;
+  color: var(--cyan);
+  font: 800 0.86em var(--num);
+  background: #2785996b;
+}
+.atlasSteps span:nth-child(3) i {
+  background: #6155a7;
+  color: #ffe5ff;
+}
+#hunt {
+  width: min(100%, 19em);
+  font-size: 1.06em;
+  letter-spacing: 0.047em;
+}
+#hunt:disabled {
+  filter: saturate(0.2);
+  cursor: default;
+  opacity: 0.7;
+  box-shadow: none;
+}
+#hunt:disabled::before {
+  display: none;
+}
+#bookNote {
+  font-size: 0.76em;
+  line-height: 1.42;
+  margin: 1.36em 0 0;
+  color: #aed5e6;
+}
+@media (max-width: 720px) {
+  #treasureBook {
+    padding: 1.12em 0.8em;
+    border-radius: 1.12em;
+  }
+  #seas button {
+    font-size: clamp(11px, 3.2vw, 13px);
+  }
+  #findCards article {
+    flex-direction: column;
+    padding: 0.82em 0.38em 1.07em;
+    gap: 0.4em;
+  }
+  .specInfo {
+    text-align: center;
+  }
+  .specimen img {
+    width: min(30vw, 17vh);
+  }
+  .specimen {
+    flex: 0 1 auto;
+  }
+  .atlasSteps {
+    gap: 0.37em;
+    font-size: clamp(11px, 3.24vw, 13px);
+  }
+  .atlasSteps i {
+    margin-right: 0.2em;
+  }
+  .specInfo button {
+    margin-top: 0.72em;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  #expedition {
+    top: calc(var(--top) + 7.83em);
+    font-size: 13px;
+    gap: 0.49em;
+  }
+  #hud:has(#expedition:not([hidden])) #bonus {
+    top: max(27%, calc(var(--top) + 159px));
+    font-size: 1em;
+  }
+}
+@media (max-height: 570px) and (orientation: landscape) {
+  #expedition {
+    top: calc(var(--top) + 1.8em);
+    font-size: 12px;
+  }
+  #hud:has(#expedition:not([hidden])) #bonus {
+    top: 31%;
+    font-size: 1em;
+  }
+  #menuBook {
+    font-size: 12px;
+  }
+  #treasureBook {
+    width: min(94vw, 46em);
+    padding: 1em;
+    font-size: 13px;
+  }
+  #findCards article {
+    flex-direction: row;
+    min-height: 8em;
+  }
+  .specimen {
+    flex: 1;
+  }
+  .specimen img {
+    width: 100%;
+    max-width: 7em;
+  }
+  #seas {
+    margin: 0.56em 0;
+  }
+  .atlasSteps {
+    margin: 0.7em auto;
+  }
+}
+@media (max-width: 359px) {
+  #menuBook {
+    padding: 0 0.7em;
+    gap: 0.34em;
+  }
+}
+
+@media (max-width: 719px) and (orientation: landscape) {
+  #treasureBook {
+    padding: 0.78em 1em;
+  }
+  .atlasHead .eyebrow {
+    display: none;
+  }
+  #findCards article {
+    padding: 0.48em 0.63em;
+    gap: 0.3em;
+  }
+  #bookNote {
+    margin-top: 0.82em;
+  }
+  #seas {
+    margin: 0.42em 0;
+  }
+  #finish .result {
+    font-size: clamp(11px, 3.1vh, 13px);
+  }
+}
+@media (max-height: 700px) and (orientation: portrait) {
+  #finish .result {
+    padding: 1em;
+  }
+  #finish #echo {
+    margin-top: 0.54em;
+  }
+}
+@media (max-height: 650px) and (orientation: portrait) {
+  #finish .result {
+    padding: 0.84em;
+    font-size: 12px;
+  }
+  #finish #standings {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1em;
+  }
+  .stRow {
+    gap: 0.21em;
+  }
+  .stRow b {
+    width: 1.35em;
+  }
+  #finish .result .stats {
+    padding: 0.48em 0;
+  }
+  #finish .result #improve {
+    margin: 0.26em 0 0.48em;
+  }
+  #finish #total {
+    font-size: 2.55em;
+  }
+  #finish #complete {
+    font-size: 1.68em;
+  }
+  #finish .result #recap {
+    margin: 0.4em 0 0.58em;
+  }
+  #finish #bringHome {
+    margin-bottom: 0.74em;
+  }
+}
 /* Menu stamina/score strip + 5-zone unlockable tracks. */
 #menuStatus {
   display: flex;
@@ -1844,6 +2383,43 @@ kbd {
   }
   .route {
     text-align: center;
+  }
+}
+@media (max-height: 700px) and (orientation: portrait) {
+  .select {
+    --w: min(81vw, 43vh);
+    font-size: 13px;
+  }
+  .select .logo {
+    width: 66%;
+    margin: 0 auto 0.46em;
+  }
+  .select .route {
+    font-size: 0.87em;
+    letter-spacing: 0;
+    text-align: center;
+  }
+  #menuStatus {
+    white-space: nowrap;
+    font-size: 0.81em;
+  }
+}
+@media (max-height: 640px) and (orientation: portrait) {
+  .select .logo {
+    width: 49%;
+    margin-right: 0;
+    left: 1.5%;
+  }
+}
+@media (max-height: 570px) and (orientation: landscape) {
+  #record {
+    right: var(--pad);
+    left: auto;
+  }
+  .select .route {
+    text-align: center;
+    font-size: 0.86em;
+    letter-spacing: 0;
   }
 }
 
@@ -3624,6 +4200,7 @@ body[data-view='haven'] #warning {
 
 <symbol id="shellIcon" viewBox="0 0 24 24"><path fill="#ff8ba9" stroke="#ffe0cf" stroke-width="1.3" d="M11 21 3 15Q-1 9 4 8Q4 4 8 5Q12 0 16 5Q20 4 20 8Q25 10 21 15L13 21Z"/><path stroke="#fff0ce" stroke-width="1.3" d="M12 19 6 9 M12 18V6 M12 19 18 9"/></symbol>
 <symbol id="hammer" viewBox="0 0 24 24"><path d="m5 19 9-9 2 2-9 10H5zm4-14 4-3 9 9-4 4-7-8-5-1-3 2c0-3 2-5 6-3Z"/></symbol>
+<symbol id="gemIcon" viewBox="0 0 24 24"><path d="M2 9l5-6h10l5 6-10 12zM2 9h20M12 3l-4 6 4 12 4-12z" stroke-width="1.7"/></symbol>
 <symbol id="boxIcon" viewBox="0 0 24 24"><path d="M3 7 12 2 21 7 21 17 12 22 3 17ZM3 7l9 5 9-5m-9 5v10M8 4l9 5v5"/></symbol>
 <symbol id="shopIcon" viewBox="0 0 24 24"><path d="M3 9 5 3h14l2 6M3 9q3 6 6 0 3 6 6 0 3 6 6 0M5 13v8h14v-8M10 21v-6h4v6M9 9l1-6m5 6-1-6"/></symbol>
 <symbol id="moonIcon" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></symbol>
@@ -3679,11 +4256,26 @@ body[data-view='haven'] #warning {
   <div id="record"><svg><use href="#cup"/></svg><span id="bestKind">个人最佳</span><strong id="bestLabel"></strong></div>
 </main>
 <div id="toolbar">
+  <button id="menuBook" aria-haspopup="dialog" disabled><svg><use href="#gemIcon"/></svg>寻宝图鉴 <b id="bookCount">0/10</b></button>
   <button class="round" id="guide" aria-label="玩法说明" title="玩法说明"><svg><use href="#helpicon"/></svg></button>
   <button id="volume" class="round" aria-label="关闭声音" title="关闭声音"><svg><use href="#soundOn"/></svg></button>
   <button id="full" class="round" aria-label="全屏" title="全屏"><svg><use href="#expand"/></svg></button>
   <button id="pause" class="round" aria-label="暂停" title="暂停 (Esc)"><svg><use href="#pauseicon"/></svg></button>
 </div>
+<dialog id="treasureBook" aria-labelledby="bookTitle">
+  <div class="atlasHead">
+    <div><div class="eyebrow">TIDE RUSH　/　TREASURES</div><h2 id="bookTitle">寻宝图鉴</h2></div>
+    <strong id="collectionCount"></strong>
+    <button id="closeBook" class="round" aria-label="关闭图鉴" autofocus>×</button>
+  </div>
+  <nav id="seas" aria-label="藏宝海域"></nav>
+  <div id="findCards"></div>
+  <div class="atlasSteps">
+    <span><i>1</i>穿过金门</span><b>›</b><span><i>2</i>收集 3 颗紫晶</span><b>›</b><span><i>3</i>穿过宝箱环</span>
+  </div>
+  <button class="mainbtn" id="hunt"></button>
+  <p id="bookNote">宝物拾取后即入库，重复获得可换成 12 珍珠和 1 彩贝。</p>
+</dialog>
 <section id="wardrobe" class="layer">
   <button id="backStyle" class="round back" aria-label="放弃修改并返回" title="放弃修改并返回"><svg><use href="#return"/></svg></button>
   <div class="outfits">
@@ -3719,6 +4311,8 @@ body[data-view='haven'] #warning {
   </div>
   <div class="road"><div class="line"><div id="doneLine"></div><i></i><i></i><strong id="pointer"></strong></div><svg><use href="#flag"/></svg><b id="percent">0%</b></div>
   <div class="pearlCounter"><i class="ball"></i><b id="pearls">0</b><span>/ <em id="pearlMax">120</em></span><div id="shellCount"><svg><use href="#shellIcon"/></svg><b id="shellTotal">0</b></div></div>
+  <div id="expedition" hidden><svg><use href="#gemIcon"/></svg><span id="pathInfo"></span>
+    <span id="stones" hidden><i></i><i></i><i></i></span><strong id="pathTarget"></strong></div>
   <div id="countdown"></div><div id="bonus"></div>
   <div id="lesson"></div>
   <div id="driftGauge" hidden>
@@ -3751,13 +4345,13 @@ body[data-view='haven'] #warning {
     </div>
     <p class="touchline">拖动屏幕控制方向，点击右下角冲刺。<span>转弯时按住甩尾键，指针进入金色区时松开。</span></p>
     <div class="targets"><span><i class="ball"></i>珍珠充能</span><span><i class="loop"></i>穿环提速</span><span><i class="spine"></i>避开海胆</span></div>
-    <p class="harvest">捡到的珍珠和彩贝会存进家园，可以在商城换家具。</p><button class="mainbtn" id="ok"><span>知道了</span></button>
+    <p class="harvest">蓝环走主路。金门通往藏宝支路，沿路收集至少 3 颗紫晶后穿过宝箱环。宝物自动带回家园，仓库里可查看图鉴和摆放。</p><button class="mainbtn" id="ok"><span>知道了</span></button>
   </div>
 </section>
 <section id="paused" class="layer dialog">
   <div class="panel">
     <div class="eyebrow">PAUSED</div><h2>比赛暂停</h2>
-    <p id="pauseInfo"></p><button id="pauseBay" class="soft"><svg><use href="#homeicon"/></svg>结束比赛，带收集物回家</button>
+    <p id="pauseInfo"></p><p id="pauseTreasure" hidden></p><button id="pauseBay" class="soft"><svg><use href="#homeicon"/></svg>结束比赛，带收集物回家</button>
     <button class="mainbtn" id="resume"><span>继续比赛</span><svg><use href="#go"/></svg></button>
     <div class="actions">
       <button id="redo" class="soft"><svg><use href="#again"/></svg>重新开始</button>
@@ -3768,11 +4362,15 @@ body[data-view='haven'] #warning {
 </section>
 <section id="finish" class="layer dialog">
   <div class="panel result">
+    <div class="raceSummary">
     <div id="raceTitle" class="eyebrow">珊瑚海湾 · 2,400 m</div><h2 id="complete">抵达终点</h2>
     <div id="podiumBadge" hidden></div>
     <div id="total"></div><p id="improve"></p>
     <div id="standings" hidden></div>
+    </div>
+    <div class="raceRewards">
     <div class="stats"><div>珍珠<b id="sumPearl"></b></div><div>穿环<b id="sumRings"></b></div><div>超喷<b id="sumCww"></b></div><div>碰撞<b id="sumHits"></b></div></div>
+    <button id="findResult" hidden><svg><use href="#gemIcon"/></svg><span id="findText"></span><b>›</b></button>
     <p id="recap"></p><button id="bringHome" class="soft"><svg><use href="#homeicon"/></svg><span id="loot"></span> · 回家</button>
     <button class="mainbtn" id="retry"><span>再来一局</span><svg><use href="#again"/></svg></button>
     <div class="actions">
@@ -3780,6 +4378,7 @@ body[data-view='haven'] #warning {
       <button id="returnHome" class="soft"><svg><use href="#homeicon"/></svg>主菜单</button>
     </div>
     <button id="echo" class="subtle">最佳幻影　开</button>
+    </div>
   </div>
 </section>
 <section id="haven" class="layer" aria-label="海底家园">
@@ -3877,6 +4476,7 @@ body[data-view='haven'] #warning {
         <p><b>拾贝与兑换</b>　点小岛周围的发光物，或去赛道收集金色珍珠和粉色彩贝。拾取就能入账。每天和每次完赛后，小岛会补充拾贝点。</p>
         <p><b>亲手搭建</b>　选建材后点地面或拖动铺地板。门窗和墙装在地板边缘，用旋转切换方向。切换瓦色可预览屋顶，近处的墙会自动降低。拆除不会丢失家具。</p>
         <p><b>布置与查看</b>　仓库中可摆放的家具会排在前面，点击「已摆」项可直接定位场景中的家具。点击家具就能移动、旋转或收回。拖动空地转动视角，放大后拖动平移。按 R 旋转物件，按 Z 撤销。</p>
+        <p><b>赛道寻宝</b>　仓库里的「寻宝图鉴」标出了金门的位置。每条支路有 6 颗紫晶，带着至少 3 颗穿过宝箱环。藏品可摆在室内或庭院，点按鉴赏。摆出 5 款可获得额外人气和小费。</p>
         <p><b>存档</b>　导出存档会保存海岛尺寸、全部已解锁楼层的布置、库存和余额。清理浏览器数据或换设备前，请先备份。</p>
         <div class="sheetActions"><button id="backup">导出存档</button><button id="importPlan">导入存档</button><input id="saveFile" type="file" accept=".json,application/json" hidden></div>
       </div>
@@ -3891,4 +4491,4 @@ body[data-view='haven'] #warning {
 </section>
 
 <div id="warning" role="alert" hidden></div>
-<script src="./tiderush-25ba48a947.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
+<script src="./tiderush-3b49c429db.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
