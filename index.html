@@ -5704,6 +5704,502 @@ body[data-view='haven'] #warning {
   margin-left: 0.46em;
 }
 
+#cupButton {
+  position: absolute;
+  bottom: var(--bottom);
+  right: var(--pad);
+  padding: 0.7em 1.2em 0.7em 0.94em;
+  font-size: clamp(15px, 1.42vw, 22px);
+  text-align: left;
+  border: 1px solid #ffe49d;
+  border-radius: 1.25em;
+  color: #fff6ca;
+  background: linear-gradient(120deg, #944623, #aa4729 28%, #b85a2e);
+  box-shadow:
+    inset 0 0 18px #ffd75d4d,
+    0 0.23em 0 #713720,
+    0 0.45em 1em #00173366;
+}
+#cupButton svg {
+  font-size: 1.6em;
+  color: #ffe282;
+}
+#cupButton small {
+  display: block;
+  color: #ffeab9;
+  font-size: 0.75em;
+  font-weight: 550;
+}
+#cupChart {
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  width: min(94vw, 53em);
+  max-width: none;
+  max-height: 92dvh;
+  border: 1px solid #b1f2ff;
+  border-radius: 1.65em;
+  font: 550 clamp(14px, min(1.56vw, 2.16vh), 19px) / 1.5 var(--ui);
+  background: #fff9e9;
+  color: #154464;
+  color-scheme: light;
+  box-shadow: 0 24px 90px #001538aa;
+}
+#cupChart::backdrop {
+  background: #011834a6;
+  backdrop-filter: blur(6px);
+}
+#cupChart,
+#cupChart * {
+  touch-action: pan-y;
+}
+#cupChart button:focus-visible {
+  outline: 3px solid #ffab30;
+  outline-offset: -3px;
+}
+#cupChart h2,
+#cupChart h3,
+#cupChart p {
+  margin: 0;
+}
+.cuTop {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 1.1em 1.8em 1.2em;
+  background: linear-gradient(115deg, #06426c, #008cb0 55%, #7ee3dd);
+  color: #fff;
+}
+#cupChart .cupArt {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: auto;
+  z-index: -1;
+  stroke: none;
+}
+.cuTop small {
+  letter-spacing: 0.12em;
+  color: #fdf0b3;
+  font-weight: 750;
+}
+#cupChart .cuTop h2 {
+  font-size: 2.16em;
+  line-height: 1.36;
+  letter-spacing: 0.045em;
+  text-shadow: 0 3px #06436875;
+}
+.cuTop p {
+  font-size: 0.84em;
+  color: #cffcfa;
+}
+.cuTop button {
+  background: #004569aa;
+  position: absolute;
+  top: 0.52em;
+  right: 0.52em;
+  color: white;
+  width: 1.65em;
+  height: 1.65em;
+  font-size: 1.35em;
+  border-radius: 50%;
+}
+.cuTabs {
+  display: flex;
+  border-bottom: 1px solid #d7e6dc;
+  background: #fffdf6;
+}
+.cuTabs button {
+  flex: 1;
+  height: 3.42em;
+  gap: 0.6em;
+  color: #536e78;
+}
+.cuTabs [aria-pressed='true'] {
+  color: #006966;
+  background: #e2f9f5;
+  box-shadow: inset 0 -3px #0ca399;
+}
+.cuTabs small {
+  font-size: 0.73em;
+  padding: 0.06em 0.56em;
+  background: #ceeae8;
+  color: #096164;
+  border-radius: 1em;
+}
+.cuBody {
+  padding: 1.1em 1.35em;
+}
+.cupSplit {
+  display: grid;
+  grid-template-columns: 1fr 13.8em;
+  gap: 1.25em;
+}
+.cuBody section {
+  display: grid;
+  gap: 0.66em;
+}
+.cuBody article {
+  display: flex;
+  align-items: center;
+  gap: 0.93em;
+  background: white;
+  padding: 0.72em;
+  border-radius: 1em;
+  border: 1px solid #e9dfc4;
+  min-height: 6.48em;
+}
+.cuBody aside {
+  display: grid;
+  gap: 0.33em;
+  margin-left: auto;
+}
+.cuBody article div,
+.cuFoot div {
+  flex: 1;
+}
+.cuBody small {
+  font-size: 0.77em;
+  font-weight: 650;
+  color: #906335;
+}
+#cupChart h3 {
+  font-size: 1.25em;
+  color: #113f60;
+  line-height: 1.56;
+}
+.cuBody article p,
+.cuFoot p {
+  font-size: 0.82em;
+  color: #426371;
+}
+.cuBody .cuHint {
+  padding-top: 0.4em;
+}
+#cupChart .cupTile {
+  border-radius: 0.72em;
+  width: 6.65em;
+  height: auto;
+  stroke: none;
+}
+.art0 {
+  background: linear-gradient(#248bd0, #55ebdc);
+}
+.art1 {
+  background: linear-gradient(#815eca, #91cfff);
+}
+.art2 {
+  background: linear-gradient(#db5263, #ffc764);
+}
+.art3 {
+  background: linear-gradient(#11637e, #10b9a6);
+}
+.art4 {
+  background: linear-gradient(#372e72, #ee7753);
+}
+.art5 {
+  background: linear-gradient(#a861ad, #ffc4d6);
+}
+.cuBody button:not(.cuFaces button) {
+  color: #056e75;
+  font-size: 0.91em;
+  border-radius: 2em;
+  padding: 0.7em 0.9em;
+}
+#cupChart button.cuGo,
+.cuReply button {
+  background: linear-gradient(155deg, #087e85, #036374);
+  color: white;
+  box-shadow: 0 2px #00465a;
+}
+.cupScore {
+  background: #0a4664;
+  color: #ddfffa;
+  border-radius: 1em;
+  padding: 1em;
+  line-height: 1.45;
+}
+.cupScore header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.95em;
+  margin-bottom: 0.7em;
+  font-weight: 750;
+}
+.cupScore small {
+  font-size: 0.75em;
+  color: #b7e7e7;
+  font-weight: 500;
+}
+.cupScore div {
+  display: flex;
+  gap: 0.8em;
+  margin: 0.13em -0.3em;
+  align-items: center;
+  border-radius: 0.45em;
+  padding: 0.35em 0.6em;
+  font-size: 0.92em;
+}
+.cupScore strong {
+  margin-left: auto;
+}
+.cupScore .myRank {
+  background: #ffdd8a;
+  color: #77411b;
+}
+#cupChart .cupScore p {
+  border-top: 1px solid #ffffff40;
+  padding-top: 0.78em;
+  margin-top: 0.88em;
+  color: #c0e6fa;
+  font-size: 0.81em;
+}
+.cuFoot {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  padding: 0.92em 0.3em 0;
+}
+.cuFoot b {
+  font-size: 0.93em;
+}
+#cupChart .cuFoot svg {
+  font-size: 1.55em;
+  color: #b16929;
+}
+.cuFaces {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.5em;
+}
+.cuFaces button {
+  flex-direction: column;
+  gap: 0.13em;
+  border: 1px solid transparent;
+  border-radius: 1em;
+  padding: 0.55em;
+}
+.cuFaces button[aria-pressed='true'] {
+  background: #e2f8f0;
+  border-color: #58c4b0;
+}
+#cupChart .innAvatar {
+  width: 3.6em;
+  border-radius: 50%;
+  background-color: #d4ecfa;
+}
+.cuBody .cuPage {
+  position: relative;
+  background: #fffdf7;
+  border: 1px solid #ecdfbf;
+  border-radius: 1.1em;
+  padding: 1.25em 1.6em;
+  line-height: 1.75;
+  gap: 0.53em;
+  margin-top: 0.9em;
+}
+.cuPage p {
+  color: #2e5360;
+}
+.cuReply {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  color: #955827;
+  font-weight: 650;
+  justify-content: space-between;
+  border-top: 1px dashed #ceba91;
+  padding-top: 0.8em;
+}
+#cupChart .cuReply button:not(.cuGo) {
+  color: #fff;
+  padding: 0.53em 1em;
+}
+.cuReply small {
+  margin-left: auto;
+}
+@media (max-height: 570px) and (orientation: landscape) {
+  #cupButton {
+    bottom: 12%;
+    font-size: 13px;
+  }
+  #cupChart {
+    font-size: 13px;
+    max-height: 96dvh;
+  }
+  .cuTop {
+    padding: 0.6em 1.3em;
+  }
+  #cupChart .cuTop h2 {
+    font-size: 1.5em;
+  }
+  .cuBody {
+    padding: 0.72em;
+  }
+  .cuBody article {
+    min-height: 5em;
+    padding: 0.4em;
+  }
+  .cuTabs button {
+    height: 2.9em;
+  }
+  .cupSplit {
+    gap: 0.6em;
+  }
+}
+@media (orientation: portrait) {
+  #cupButton {
+    top: calc(var(--top) + 3.7em);
+    bottom: auto;
+    font-size: 13px;
+    border-radius: 1em;
+  }
+}
+@media (max-width: 710px) {
+  #cupChart {
+    width: 96vw;
+    max-height: 95dvh;
+    border-radius: 1.2em;
+  }
+  #cupChart .cupArt {
+    right: -3.7em;
+    height: 94%;
+    top: auto;
+    bottom: 0;
+  }
+  .cuTop {
+    padding: 1em;
+  }
+  #cupChart .cuTop h2 {
+    font-size: 1.7em;
+  }
+  .cuTop small {
+    font-size: 0.76em;
+  }
+  .cuTop p {
+    font-size: 0.77em;
+  }
+  .cuTabs button {
+    flex-direction: column;
+    gap: 0.05em;
+    height: 4em;
+  }
+  .cuBody {
+    padding: 0.8em;
+  }
+  .cupSplit {
+    grid-template-columns: 1fr;
+    gap: 0.8em;
+  }
+  .cuBody article {
+    gap: 0.6em;
+    padding: 0.55em;
+    min-height: 6.1em;
+  }
+  #cupChart .cupTile {
+    width: 5.15em;
+  }
+  #cupChart h3 {
+    font-size: 1.12em;
+  }
+  .cuBody button:not(.cuFaces button) {
+    padding: 0.72em 0.78em;
+  }
+  .cupScore {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0.8em 1em;
+    column-gap: 1em;
+  }
+  .cupScore header,
+  .cupScore p,
+  .cupScore > small {
+    grid-column: 1/-1;
+  }
+  .cupScore header {
+    margin-bottom: 0.3em;
+  }
+  #cupChart .cuFoot svg {
+    display: none;
+  }
+  .cuFaces {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.33em;
+  }
+  .cuFaces button {
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 0.4em;
+    padding: 0.45em 0.12em;
+    line-height: 1.25;
+  }
+  #cupChart .innAvatar {
+    width: 2.65em;
+    grid-row: span 2;
+  }
+  .cuBody .cuPage {
+    padding: 0.9em 1em;
+  }
+  .cuReply {
+    flex-wrap: wrap;
+    gap: 0.5em;
+  }
+}
+@media (max-width: 375px) {
+  #cupChart .cupArt {
+    right: -5em;
+  }
+  #cupChart .cupTile {
+    width: 3.7em;
+  }
+  .cuTop p {
+    font-size: 0.71em;
+  }
+  .cuBody article {
+    gap: 0.33em;
+  }
+}
+@media (orientation: portrait) and (max-height: 710px) {
+  #cupButton {
+    padding: 0.5em 0.8em;
+  }
+  #cupButton small {
+    display: none;
+  }
+  #cupButton svg {
+    font-size: 1.15em;
+  }
+}
+@media (orientation: landscape) and (max-height: 420px) and (min-width: 711px) {
+  .cuBody article {
+    min-height: 4em;
+  }
+  #cupChart h3 {
+    line-height: 1.23;
+    font-size: 1.13em;
+  }
+  #cupChart .cupTile {
+    width: 5.8em;
+  }
+  .cupScore {
+    padding: 0.72em;
+  }
+  .cupScore header {
+    margin-bottom: 0.4em;
+  }
+  .cupScore div {
+    padding: 0.24em 0.6em;
+  }
+  #cupChart .cupScore p {
+    margin-top: 0.55em;
+    padding-top: 0.52em;
+  }
+}
+
 /* The panel stays clear of the model and the bottom camera controls. */
 #wardrobe .outfits {
   --w: clamp(320px, min(35vw, 60vh), 542px);
@@ -6194,6 +6690,7 @@ body[data-view='haven'] #warning {
     </div>
   </div>
   <div id="record"><svg><use href="#cup"/></svg><span id="bestKind">个人最佳</span><strong id="bestLabel"></strong></div>
+  <button id="cupButton" aria-haspopup="dialog" disabled><svg><use href="#cup"/></svg><span>赛季锦标赛<small id="cupCount">本周三站 · 免体力</small></span></button>
 </main>
 <div id="toolbar">
   <button id="playerMenu" aria-haspopup="dialog" title="逐潮账号与云存档">
@@ -6277,6 +6774,7 @@ body[data-view='haven'] #warning {
     </div>
   </div>
 </section>
+<dialog id="cupChart" aria-labelledby="cupTitle"></dialog>
 <dialog id="nightChart" aria-labelledby="nightTitle">
   <div class="nightBanner">
     <svg class="moonArt" viewBox="0 0 680 210" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
@@ -6379,7 +6877,7 @@ body[data-view='haven'] #warning {
     <div id="standings" hidden></div>
     </div>
     <div class="raceRewards">
-    <div class="stats"><div><span id="sumLabel">珍珠</span><b id="sumPearl"></b></div><div>穿环<b id="sumRings"></b></div><div>超喷<b id="sumCww"></b></div><div>碰撞<b id="sumHits"></b></div></div>
+    <div class="stats"><div><span id="sumLabel">珍珠</span><b id="sumPearl"></b></div><div>穿环<b id="sumRings"></b></div><div><span id="techLabel">超喷</span><b id="sumCww"></b></div><div>碰撞<b id="sumHits"></b></div></div>
     <button id="findResult" hidden><svg><use href="#gemIcon"/></svg><span id="findText"></span><b>›</b></button>
     <p id="recap"></p><button id="bringHome" class="soft"><svg><use href="#homeicon"/></svg><span id="loot"></span> · 回家</button>
     <button class="mainbtn" id="retry"><span>再来一局</span><svg><use href="#again"/></svg></button>
@@ -6535,4 +7033,4 @@ body[data-view='haven'] #warning {
 </section>
 
 <div id="warning" role="alert" hidden></div>
-<script src="./tiderush-a176899db0.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
+<script src="./tiderush-35b391db4e.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
