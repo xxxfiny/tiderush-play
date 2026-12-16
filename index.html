@@ -2787,6 +2787,18 @@ body[data-view='haven'] #haven {
 .words p {
   color: #d8f3fa;
 }
+#restoreGrid {
+  color: var(--cyan);
+}
+#restoreSize {
+  font: inherit;
+  font-weight: 700;
+  color: #e9ffff;
+  background: #154d64;
+  padding: 0.35em 0.7em;
+  border: 1px solid #8efce477;
+  border-radius: 0.6em;
+}
 .words b {
   color: var(--cyan);
 }
@@ -3865,14 +3877,18 @@ body[data-view='haven'] #warning {
         <p><b>拾贝与兑换</b>　点小岛周围的发光物，或去赛道收集金色珍珠和粉色彩贝。拾取就能入账。每天和每次完赛后，小岛会补充拾贝点。</p>
         <p><b>亲手搭建</b>　选建材后点地面或拖动铺地板。门窗和墙装在地板边缘，用旋转切换方向。切换瓦色可预览屋顶，近处的墙会自动降低。拆除不会丢失家具。</p>
         <p><b>布置与查看</b>　仓库中可摆放的家具会排在前面，点击「已摆」项可直接定位场景中的家具。点击家具就能移动、旋转或收回。拖动空地转动视角，放大后拖动平移。按 R 旋转物件，按 Z 撤销。</p>
-        <p><b>存档</b>　房子、库存和余额保存在当前浏览器。清理浏览器数据或换设备前，可导出备份。</p>
+        <p><b>存档</b>　导出存档会保存海岛尺寸、全部已解锁楼层的布置、库存和余额。清理浏览器数据或换设备前，请先备份。</p>
         <div class="sheetActions"><button id="backup">导出存档</button><button id="importPlan">导入存档</button><input id="saveFile" type="file" accept=".json,application/json" hidden></div>
       </div>
       <div id="cleanSheet" class="words" hidden><h2>重新建造？</h2><p>所有家具将收回仓库，墙和地板会被移除。余额不变，本次可以撤销。</p><div class="sheetActions"><button id="neverMind">取消</button><button id="clearAll" class="coralAction">清空地块</button></div></div>
-      <div id="restoreSheet" class="words" hidden><h2>恢复存档？</h2><p>将用所选文件替换本机的家园、库存和余额。当前家园不能通过撤销找回。竞速成绩和衣橱不受影响。</p><div class="sheetActions"><button id="applyPlan" class="coralAction">确认恢复</button></div></div>
+      <div id="restoreSheet" class="words" hidden><h2>恢复存档？</h2><p id="restoreSummary"></p>
+        <label id="restoreGrid" hidden>旧存档没有记录尺寸，请确认导出时的地块大小
+          <select id="restoreSize" aria-label="导出时的地块大小"></select>
+        </label>
+        <p>恢复后无法撤销。竞速成绩和衣橱不受影响。</p><div class="sheetActions"><button id="applyPlan" class="coralAction">确认恢复</button></div></div>
     </div>
   </div>
 </section>
 
 <div id="warning" role="alert" hidden></div>
-<script src="./tiderush-0add881be7.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
+<script src="./tiderush-25ba48a947.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
