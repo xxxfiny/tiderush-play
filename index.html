@@ -7676,8 +7676,10 @@ body[data-view='wake'] #wake:is([data-mode='menu'], [data-mode='done'], [data-mo
   background: linear-gradient(160deg, #c7fff0, #55dccc);
   color: #064a50;
 }
+/* Keep both grid tracks after the last star. A finger releasing Guide
+   must never find Restart under it when the guide button disappears. */
 #wake[data-mode='visit'] #wakeRaceBar {
-  grid-template-rows: auto;
+  grid-template-rows: repeat(2, 1fr);
 }
 #wake[data-mode='visit'] #wakeHud {
   display: block;
