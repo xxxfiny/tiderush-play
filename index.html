@@ -7784,7 +7784,7 @@ body[data-view='wake'] #wake[data-mode='build'] {
 #wakePalette,
 #wakeArrange {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 0.38em;
 }
 #wake #wakePalette button {
@@ -7879,6 +7879,301 @@ body[data-view='wake'] #wake[data-mode='build'] {
   }
   #wake #wakeTitle {
     font-size: 2em;
+  }
+}
+
+/* The touch lanes stay clear while swimming. Encounters use the water as
+   their input surface and hide the course controls until the camera returns. */
+#wakeNature,
+#wakeCloseUp {
+  display: none;
+}
+#wake[data-mode='visit']:not([data-focus]) #wakeNature,
+#wake[data-focus] #wakeCloseUp {
+  display: block;
+}
+#wake[data-mode='visit'][data-focus] :is(#wakeMap, #wakeRaceBar, #wakePads, #wakeHud, #wakeKeys) {
+  display: none;
+}
+#wakeWatch,
+#wakePlay,
+#wakeCare,
+#wakeCaption {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+}
+#wakeWatch {
+  right: max(var(--wpad), env(safe-area-inset-right));
+  top: calc(var(--wtop) + var(--map) + 0.52em);
+  font-size: 0.9em;
+}
+#wake #wakeWatch button {
+  min-height: 3.05em;
+  padding: 0.46em 0.79em;
+}
+#wake #wakeDusk {
+  aspect-ratio: 1;
+}
+#wakePlay,
+#wakeCaption,
+#wakeCare {
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+#wakePlay {
+  bottom: calc(var(--wbot) + 0.8em);
+}
+#wake #wakePet {
+  border-color: #ffd4df;
+  background: linear-gradient(150deg, #9e506e, #5b3363);
+}
+#wakeWater {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+#wake[data-focus] #wakeBack {
+  z-index: 2;
+}
+#wakeCaption {
+  text-align: center;
+  flex-direction: column;
+  bottom: calc(var(--wbot) + 4.35em);
+  text-shadow: 0 0.12em 0.35em #002139;
+  pointer-events: none;
+  gap: 0.25em;
+}
+#wakeAnimal {
+  color: #fff3b5;
+  font-size: 1.39em;
+  letter-spacing: 0.07em;
+}
+#wakeResponse {
+  font-size: 0.95em;
+  padding: 0.28em 0.76em;
+  border-radius: 1.5em;
+  background: #052e49b3;
+  font-weight: 600;
+}
+#wakeCare {
+  bottom: var(--wbot);
+}
+#wake #wakeCare button {
+  min-width: 7.6em;
+  min-height: 3.1em;
+}
+body[data-view='wake'] #wake[data-focus] {
+  background: linear-gradient(#01182a44, transparent 21%, transparent 64%, #001f42c4 100%);
+}
+#wakeBook {
+  margin: auto;
+  inset: 0;
+  width: min(94vw, 26em);
+  max-height: 89vh;
+  font-size: min(1em, max(13px, 2.04vh));
+  padding: 1.08em 1em;
+  border-radius: 1.52em;
+  border: 1px solid #a0fee2b0;
+  background: linear-gradient(145deg, #105972, #03213f 93%);
+  color: #fffdf4;
+  touch-action: pan-y;
+  overflow-y: auto;
+  box-shadow: 0 1em 4em #01122c82;
+  overscroll-behavior: contain;
+}
+#wakeBook::backdrop {
+  background: #00142d85;
+  backdrop-filter: blur(5px);
+}
+#wakeBook header,
+.wakeEntry {
+  display: flex;
+  align-items: center;
+  gap: 0.63em;
+}
+#wakeBook header h3 {
+  font-size: 1.42em;
+  margin: 0;
+}
+#wakePages {
+  color: #ffdf9c;
+  font-family: var(--num);
+}
+#wake #wakeBookClose {
+  margin-left: auto;
+  min-width: 2.2em;
+  min-height: 2.2em;
+  font-size: 1.14em;
+  padding: 0;
+}
+#wakeBookTip {
+  font-size: 0.85em;
+  color: #c6eceb;
+  line-height: 1.5;
+}
+#wakeEntries {
+  display: grid;
+  gap: 0.4em;
+}
+.wakeEntry {
+  border-radius: 1.03em;
+  min-height: 4.1em;
+  padding: 0.5em 0.6em;
+  background: #031d3f63;
+}
+.wakeEntry.present {
+  background: linear-gradient(110deg, #32b2994d, #052947);
+  box-shadow: inset 0 0 0 1px #99ffee66;
+}
+#wakeEntries svg {
+  width: 2.8em;
+  height: 2.5em;
+  stroke: none;
+  filter: drop-shadow(0 2px 4px #072543);
+}
+#wakeEntries .wakeEntry:not(.present) svg {
+  filter: saturate(0.45);
+  opacity: 0.77;
+}
+#wakeEntries b {
+  font-size: 0.95em;
+}
+#wakeEntries i {
+  margin-left: 0.5em;
+  font-size: 0.75em;
+  color: #9dffd9;
+  font-style: normal;
+}
+#wakeEntries small {
+  display: block;
+  margin-top: 0.15em;
+  font-size: 0.77em;
+  color: #c4deed;
+}
+#wake #wakeEntries button {
+  font-size: 0.86em;
+  margin-left: auto;
+  min-width: 4.95em;
+  min-height: 3.15em;
+  padding: 0.42em;
+  background: #a6f7df;
+  color: #04455a;
+}
+#wake #wakeBookLight {
+  margin: 1em auto 0;
+  display: flex;
+  min-width: 8em;
+}
+@media (max-width: 650px) {
+  #wakePlay {
+    bottom: calc(var(--wbot) + 7.3em);
+  }
+  #wake #wakePlay button {
+    padding-inline: 1.04em;
+  }
+  #wake #wakePalette button {
+    font-size: 0.82em;
+  }
+}
+@media (max-width: 374px) {
+  #wakeWatch {
+    font-size: 0.85em;
+  }
+  #wakeBook {
+    font-size: 13px;
+  }
+  #wake #wakePalette button {
+    font-size: 0.77em;
+  }
+}
+@media (max-height: 640px) and (orientation: portrait) {
+  #wakeBook {
+    padding-block: 0.8em;
+  }
+  #wake #wakeBookLight {
+    position: absolute;
+    right: 4.7em;
+    top: 0.8em;
+    margin: 0;
+    min-width: 0;
+    font-size: 0.9em;
+  }
+  #wakeBookTip {
+    margin: 0.5em 0;
+  }
+  .wakeEntry {
+    min-height: 3.8em;
+    padding-block: 0.37em;
+  }
+}
+@media (max-height: 570px) and (orientation: landscape) {
+  #wakeWatch {
+    top: var(--wtop);
+    right: calc(var(--wpad) + var(--map) + 0.7em);
+  }
+  #wakePlay {
+    bottom: var(--wbot);
+  }
+  #wakeCaption {
+    bottom: var(--wbot);
+    left: var(--wpad);
+    translate: none;
+    align-items: start;
+    font-size: 0.94em;
+  }
+  #wakeCare {
+    left: auto;
+    right: max(var(--wpad), env(safe-area-inset-right));
+    translate: none;
+  }
+  #wake #wakeCare button {
+    min-width: 6.4em;
+  }
+  #wake #wakePalette button {
+    font-size: 0.79em;
+  }
+  #wakeBook {
+    width: min(91vw, 48em);
+    max-height: 95vh;
+    font-size: 13px;
+    padding: 0.65em 1em;
+  }
+  .wakeEntry {
+    min-height: 3.8em;
+    padding-block: 0.37em;
+  }
+  #wakeEntries {
+    grid-template-columns: 1fr 1fr;
+  }
+  #wakeBookTip {
+    margin: 0.36em 0;
+  }
+  #wake #wakeBookLight {
+    position: absolute;
+    right: 5.4em;
+    top: 0.6em;
+    margin: 0;
+  }
+}
+
+@media (max-width: 620px) and (orientation: landscape) {
+  #wakePlay {
+    font-size: 0.93em;
+  }
+}
+@media (max-width: 420px), (max-height: 570px) {
+  #wake #wakePlay button {
+    padding-inline: 0.82em;
+    gap: 0.35em;
+  }
+}
+@media (min-width: 950px) and (pointer: fine) {
+  #wakePlay {
+    bottom: calc(var(--wbot) + 2em);
   }
 }
 
@@ -8503,6 +8798,7 @@ body[data-view='wake'] #wake[data-mode='build'] {
         <button data-decor="1"><svg viewBox="0 0 36 36"><g stroke="#ff8293" style="stroke-width:4"><path d="M18 30V12l-5-5M18 24Q6 24 6 13M18 18Q29 18 29 8M13 23v-8m10 2V6m-5 22Q31 28 31 20"/></g><path d="M7 32q7-6 11-3 8-4 12 3" fill="#38e4c4" stroke="#85fbd4"/><path d="M13 6v1m10-1v1M6 13v1m23-6v1" stroke="#ffd8a8"/></svg>绯红珊瑚</button>
         <button data-decor="2"><svg viewBox="0 0 36 36"><path d="M14 15h8l3 16H11Z" fill="#ffe9b9" stroke="#ffdaa2"/><path d="M13 19h10l1 5H12Z" stroke="#ff6651" fill="#ff6651"/><path d="M13 9h10v6H13Z" stroke="#ffc060" fill="#fffebb"/><path d="M10 9l8-6 8 6ZM11 16h14" stroke="#ff7456" fill="#ff8757"/><path d="M4 12h4m20 0h4M8 31h20" stroke="#fff0a1"/></svg>引航灯塔</button>
         <button data-decor="3"><svg viewBox="0 0 36 36"><use href="#shellIcon" x="0" y="0" width="36" height="36"/><circle cx="18" cy="21" r="7" stroke="#dbf9ff" fill="#fff5de"/></svg>珍珠贝亭</button>
+        <button data-decor="4"><svg viewBox="0 0 36 36"><path d="M18 31Q3 20 3 10Q6 5 10 7Q14 1 18 5Q25 1 26 7Q34 4 33 11Q32 21 18 31" fill="#5383ed" stroke="#77efff"/><path d="M18 31 9 10m9 21V7m0 24 9-21M12 31h12" stroke="#baf6ff"/></svg>蓝扇珊瑚</button>
       </div>
       <div id="wakeArrange">
         <button id="wakeAuto"><svg><use href="#wave"/></svg>沿路造景</button>
@@ -8511,6 +8807,28 @@ body[data-view='wake'] #wake[data-mode='build'] {
       </div>
     </div>
   </div>
+  <div id="wakeNature">
+    <div id="wakeWatch">
+      <button id="wakeDusk" aria-label="切换日夜"></button>
+      <button id="wakeLog" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>图鉴</button>
+    </div>
+    <div id="wakePlay">
+      <button id="wakeFeed" class="honey"><svg viewBox="0 0 24 24"><path d="M2 12Q9 2 17 10l5-4v12l-5-4Q9 22 2 12Z"/><circle cx="7" cy="11" r="1" fill="currentColor"/></svg>喂鱼</button>
+      <button id="wakeRest"><svg><use href="#shellIcon"/></svg><span>小憩</span></button>
+      <button id="wakePet"><svg viewBox="0 0 24 24"><path d="M12 21 3 12C-2 4 8 0 12 7c4-7 14-3 9 5Z" fill="#ff91ae" stroke="#ffe3ea"/></svg>摸摸星鳐</button>
+    </div>
+  </div>
+  <div id="wakeCloseUp">
+    <div id="wakeWater" aria-label="在水中轻点互动"></div>
+    <div id="wakeCaption"><strong id="wakeAnimal"></strong><span id="wakeResponse" aria-live="polite"></span></div>
+    <div id="wakeCare"><button class="honey" id="wakeAgain"></button><button id="wakeFree">继续游</button></div>
+  </div>
+  <dialog id="wakeBook" aria-labelledby="wakeBookTitle">
+    <header><h3 id="wakeBookTitle">海湾图鉴</h3><strong id="wakePages"></strong><button id="wakeBookClose" aria-label="关闭图鉴">×</button></header>
+    <p id="wakeBookTip"></p>
+    <div id="wakeEntries"></div>
+    <button id="wakeBookLight"></button>
+  </dialog>
   <div id="wakeStick"><i></i></div>
   <div id="wakePads">
     <button data-swim="up">↑ 上浮</button><button data-swim="fast"><svg><use href="#go"/></svg>冲刺</button><button data-swim="down">↓ 下潜</button>
@@ -8825,4 +9143,4 @@ body[data-view='wake'] #wake[data-mode='build'] {
 </section>
 
 <div id="warning" role="alert" hidden></div>
-<script src="./tiderush-ecfd212d3f.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
+<script src="./tiderush-8c497957b7.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
