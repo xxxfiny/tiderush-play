@@ -7661,6 +7661,225 @@ body[data-view='wake'] #wake:is([data-mode='menu'], [data-mode='done'], [data-mo
   box-shadow: 0 0 1.3em #ff97eb;
 }
 
+/* The same dock opens the course tools and the island workshop. */
+#wake #wakeGarden {
+  margin-top: 0.5em;
+}
+#wake #wakeGarden button {
+  font-size: 0.96em;
+  min-height: 2.87em;
+  background: linear-gradient(145deg, #156a7be8, #103754ed);
+  border-color: #8bebdf8f;
+  color: #e9fffb;
+}
+#wake #wakeGarden #wakeBuild {
+  background: linear-gradient(160deg, #c7fff0, #55dccc);
+  color: #064a50;
+}
+#wake[data-mode='visit'] #wakeRaceBar {
+  grid-template-rows: auto;
+}
+#wake[data-mode='visit'] #wakeHud {
+  display: block;
+}
+#wake[data-mode='visit'] :is(#wakePads, #wakeRaceBar) {
+  display: grid;
+}
+@media (min-width: 950px) and (pointer: fine) {
+  #wake[data-mode='visit'] #wakeKeys {
+    display: block;
+    bottom: var(--wbot);
+    font-weight: 600;
+  }
+}
+#wakeWorkshop,
+#wake[data-mode='build'] #wakeMap {
+  display: none;
+}
+body[data-view='wake'] #wake[data-mode='build'] {
+  background: linear-gradient(#01193155, transparent 26%, transparent 72%, #0219379c);
+  --tools: 12.8em;
+}
+#wake[data-mode='build'] #wakeWorkshop {
+  display: block;
+}
+#wakeField {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--wtop) + 3.55em);
+  bottom: calc(var(--wbot) + var(--tools));
+  touch-action: none;
+  cursor: crosshair;
+}
+#wakeField:active {
+  cursor: grabbing;
+}
+#wakeKeep,
+#wakeHeading,
+#wakeTools,
+#wakeZoom {
+  position: absolute;
+}
+#wakeKeep {
+  right: max(var(--wpad), env(safe-area-inset-right));
+  top: var(--wtop);
+}
+#wakeHeading {
+  text-align: center;
+  top: var(--wtop);
+  left: 50%;
+  translate: -50% 0;
+  letter-spacing: 0.07em;
+  text-shadow: 0 2px 5px #002436;
+  background: #06263e;
+  padding: 0.18em 0.85em;
+  border-radius: 0.94em;
+}
+#wakeHeading b {
+  font-size: 1.2em;
+  display: block;
+  line-height: 1.42;
+}
+#wakeCount {
+  font-weight: 700;
+  color: #8cffec;
+  font-size: 0.87em;
+}
+#wakeZoom {
+  right: max(12px, env(safe-area-inset-right));
+  top: calc(var(--wtop) + 4.2em);
+  display: grid;
+  gap: 0.36em;
+}
+#wake #wakeZoom button {
+  width: 2.32em;
+  min-height: 2.32em;
+  font-size: 1.19em;
+  padding: 0;
+}
+#wakeTools {
+  width: min(95vw, 31em);
+  left: 50%;
+  bottom: var(--wbot);
+  translate: -50% 0;
+  background: linear-gradient(150deg, #095673f5, #041f3ff5);
+  border: 1px solid #7bced7;
+  padding: 0.62em;
+  box-shadow:
+    0 0.27em 2em #001d38aa,
+    inset 0 2px #ffffff17;
+  border-radius: 1.5em;
+}
+#wakeHint {
+  color: #e3fff9;
+  text-align: center;
+  line-height: 1.4;
+  margin: 0.02em auto 0.69em;
+  font-size: 0.93em;
+  letter-spacing: 0.035em;
+}
+#wakePalette,
+#wakeArrange {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.38em;
+}
+#wake #wakePalette button {
+  flex-direction: column;
+  padding: 0.57em 0.18em;
+  font-size: 0.88em;
+  gap: 0.42em;
+  border-radius: 1.02em;
+}
+#wake #wakePalette button[aria-pressed='true'] {
+  border-color: #ffefa9;
+  background: linear-gradient(180deg, #277c89, #115370);
+  color: #ffefa9;
+  box-shadow:
+    inset 0 0 0 1.2px #ffdd72,
+    0 0 1em #ffe78222;
+}
+#wakePalette svg {
+  width: 2.76em;
+  height: 2.76em;
+  filter: drop-shadow(0 0.22em 0.2em #00193599);
+}
+#wakeArrange {
+  grid-template-columns: 1.5fr 1fr 1fr 1.15fr;
+  margin-top: 0.6em;
+}
+#wake #wakeArrange button {
+  padding: 0.36em 0.1em;
+  font-size: 0.9em;
+  min-height: 3.12em;
+  gap: 0.26em;
+  border-color: #8aebe369;
+}
+#wake #wakeAuto {
+  background: #b1ffed;
+  color: #124855;
+}
+#wake[data-mode='build'] #wakeNote:not(:empty) {
+  top: calc(var(--wtop) + 3.6em);
+  width: max-content;
+  max-width: 70vw;
+  font-size: 0.93em;
+  z-index: 3;
+}
+@media (max-height: 570px) and (orientation: landscape) {
+  #wake #wakeTools {
+    width: min(44vw, 28em);
+    right: max(var(--wpad), env(safe-area-inset-right));
+    left: auto;
+    translate: none;
+    bottom: calc(50% - 1.9em);
+    transform: translateY(50%);
+  }
+  #wakeField {
+    right: calc(min(44vw, 28em) + var(--wpad) + 0.6em);
+    top: var(--wtop);
+    bottom: var(--wbot);
+  }
+  #wakeZoom {
+    left: var(--wpad);
+    right: auto;
+    top: auto;
+    bottom: var(--wbot);
+  }
+  #wakeBack {
+    z-index: 2;
+  }
+  #wake #wakeHeading {
+    left: 72%;
+  }
+  #wake[data-mode='build'] #wakeNote:not(:empty) {
+    top: auto;
+    bottom: var(--wbot);
+    left: 31%;
+    max-width: 39vw;
+  }
+}
+@media (max-height: 375px) and (orientation: landscape) {
+  #wake #wakeIntro {
+    font-size: 12px;
+  }
+  #wake #wakeGarden {
+    margin-top: 0.28em;
+  }
+  #wake #wakeTools {
+    font-size: 12px;
+  }
+}
+@media (orientation: portrait) and (max-height: 728px) {
+  #wake #wakeIntro {
+    font-size: 13px;
+  }
+  #wake #wakeTitle {
+    font-size: 2em;
+  }
+}
+
 /* The panel stays clear of the model and the bottom camera controls. */
 #wardrobe .outfits {
   --w: clamp(320px, min(35vw, 60vh), 542px);
@@ -8241,7 +8460,7 @@ body[data-view='wake'] #wake:is([data-mode='menu'], [data-mode='done'], [data-mo
 </section>
 <dialog id="cupChart" aria-labelledby="cupTitle"></dialog>
 <dialog id="crewPanel" aria-labelledby="crewTitle"></dialog>
-<section id="wake" class="layer" aria-label="月牙湾自制赛道">
+<section id="wake" class="layer" aria-label="月牙湾建造与竞速">
   <button id="wakeBack"><svg><use href="#return"/></svg><span>回旅舍</span></button>
   <canvas id="wakeMap" width="308" height="308" aria-label="路线、洋流和当前位置"></canvas>
   <div id="wakeHud">
@@ -8258,9 +8477,36 @@ body[data-view='wake'] #wake:is([data-mode='menu'], [data-mode='done'], [data-mo
       <button id="wakeDraw"><svg><use href="#tail"/></svg><span>用鱼尾画赛道</span></button>
       <button id="wakeRace"><svg><use href="#flag"/></svg><span>挑战幻影</span></button>
     </div>
+    <div class="wakeActions" id="wakeGarden">
+      <button id="wakeBuild"><svg><use href="#homeicon"/></svg>布置海湾</button>
+      <button id="wakeVisit"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.7 7 .8-5.2 5 1.5 7-6.3-3.6-6.3 3.6 1.5-7L2 9.5l7-.8Z" fill="#ffcf5c" stroke="#fff1a6"/></svg><span>寻星漫游</span></button>
+    </div>
     <div class="wakeLinks">
       <button id="wakeEdit"><svg><use href="#wave"/></svg>布置洋流</button>
       <button id="wakeShare"><svg viewBox="0 0 24 24"><path d="m8 12 9-6m-9 6 9 6"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/></svg>复制挑战链接</button>
+    </div>
+  </div>
+  <div id="wakeWorkshop">
+    <div id="wakeHeading"><b>布置海湾</b><span id="wakeCount"></span></div>
+    <button id="wakeKeep" class="honey"><svg><use href="#check"/></svg>保存</button>
+    <div id="wakeField" aria-label="轻点海面放置，拖动景物移动"></div>
+    <div id="wakeZoom">
+      <button id="wakeIn" aria-label="放大海湾">＋</button>
+      <button id="wakeOut" aria-label="缩小海湾">−</button>
+    </div>
+    <div id="wakeTools">
+      <div id="wakeHint" aria-live="polite"></div>
+      <div id="wakePalette">
+        <button data-decor="0"><svg viewBox="0 0 36 36"><path d="M4 30V19a14 14 0 0 1 28 0v11h-6V19a8 8 0 0 0-16 0v11Z" fill="#2796a9" stroke="#ffe2a3"/><path d="M3 25h8m14 0h8M4 18h6m16 0h6" stroke="#8bffed"/><path d="M18 1l5 7-5 6-5-6Z" fill="#ebffef" stroke="#f7b64f"/></svg>月牙拱门</button>
+        <button data-decor="1"><svg viewBox="0 0 36 36"><g stroke="#ff8293" style="stroke-width:4"><path d="M18 30V12l-5-5M18 24Q6 24 6 13M18 18Q29 18 29 8M13 23v-8m10 2V6m-5 22Q31 28 31 20"/></g><path d="M7 32q7-6 11-3 8-4 12 3" fill="#38e4c4" stroke="#85fbd4"/><path d="M13 6v1m10-1v1M6 13v1m23-6v1" stroke="#ffd8a8"/></svg>绯红珊瑚</button>
+        <button data-decor="2"><svg viewBox="0 0 36 36"><path d="M14 15h8l3 16H11Z" fill="#ffe9b9" stroke="#ffdaa2"/><path d="M13 19h10l1 5H12Z" stroke="#ff6651" fill="#ff6651"/><path d="M13 9h10v6H13Z" stroke="#ffc060" fill="#fffebb"/><path d="M10 9l8-6 8 6ZM11 16h14" stroke="#ff7456" fill="#ff8757"/><path d="M4 12h4m20 0h4M8 31h20" stroke="#fff0a1"/></svg>引航灯塔</button>
+        <button data-decor="3"><svg viewBox="0 0 36 36"><use href="#shellIcon" x="0" y="0" width="36" height="36"/><circle cx="18" cy="21" r="7" stroke="#dbf9ff" fill="#fff5de"/></svg>珍珠贝亭</button>
+      </div>
+      <div id="wakeArrange">
+        <button id="wakeAuto"><svg><use href="#wave"/></svg>沿路造景</button>
+        <button id="wakeRotate">旋转</button><button id="wakeRemove">移除</button>
+        <button id="wakeRevert"><svg><use href="#undo"/></svg>撤销</button>
+      </div>
     </div>
   </div>
   <div id="wakeStick"><i></i></div>
@@ -8489,7 +8735,7 @@ body[data-view='wake'] #wake:is([data-mode='menu'], [data-mode='done'], [data-mo
        <button id="enterBuild"><svg><use href="#hammer"/></svg>建造</button>
        <button id="enterBag"><svg><use href="#boxIcon"/></svg>仓库</button>
        <button data-open="shop"><svg><use href="#shopIcon"/></svg>商城</button>
-       <button id="wakeOpen"><svg><use href="#wave"/></svg>画赛道</button>
+       <button id="wakeOpen"><svg><use href="#wave"/></svg>月牙湾</button>
        <button id="sail" class="coralAction"><svg><use href="#flag"/></svg>去竞速</button>
       </nav>
     </div>
@@ -8577,4 +8823,4 @@ body[data-view='wake'] #wake:is([data-mode='menu'], [data-mode='done'], [data-mo
 </section>
 
 <div id="warning" role="alert" hidden></div>
-<script src="./tiderush-bc8ae4148f.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
+<script src="./tiderush-ecfd212d3f.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
