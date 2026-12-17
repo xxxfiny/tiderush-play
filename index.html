@@ -7156,6 +7156,511 @@ body[data-view='explore'] #lagoon {
   }
 }
 
+/* The home lagoon keeps the swimmer in the clear between the chart and dock. */
+#viewNav .bayNav #wakeOpen {
+  color: #0a686d;
+  background: #c8f4eb;
+}
+@media (max-width: 1050px) {
+  #viewNav .bayNav button {
+    padding-inline: 0.45em;
+  }
+}
+@media (max-width: 720px) {
+  #viewNav .bayNav {
+    gap: 0.1em;
+  }
+  #viewNav .bayNav button {
+    padding-inline: 0.18em;
+    min-width: 0;
+  }
+  #viewNav .bayNav :is(#wakeOpen, #sail) {
+    flex-grow: 1.2;
+  }
+}
+body[data-view='wake'] #toolbar {
+  display: none;
+}
+body[data-view='wake'] #wake {
+  display: block;
+  pointer-events: auto;
+  touch-action: none;
+  --wpad: max(18px, env(safe-area-inset-left), 3vw);
+  --wtop: max(18px, env(safe-area-inset-top), 3vh);
+  --wbot: max(18px, env(safe-area-inset-bottom), 3.8vh);
+  --map: clamp(110px, min(16vw, 23vh), 182px);
+  font-size: clamp(15px, 1.33vw, 21px);
+  background: linear-gradient(#00122d77, transparent 25%, transparent 68%, #00102d95);
+}
+body[data-view='wake'] #wake:is([data-mode='menu'], [data-mode='done'], [data-mode='edit']) {
+  background: linear-gradient(
+    #00173666,
+    transparent 26%,
+    transparent 53%,
+    #00112a63 66%,
+    #021730ee 99%
+  );
+}
+#wake button {
+  min-height: 2.87em;
+  padding: 0.48em 1em;
+  border: 1px solid #c2fff980;
+  border-radius: 2em;
+  background: linear-gradient(140deg, #09546ced, #0a2547ed);
+  box-shadow:
+    inset 0 1px #f6ffff30,
+    0 0.19em 0.7em #01163247;
+  font-weight: 720;
+}
+#wake button:disabled {
+  opacity: 0.52;
+  cursor: default;
+  transform: none;
+}
+#wake button.honey {
+  background: linear-gradient(170deg, #fff5ad 5%, #ffcf61 85%);
+  color: #653915;
+  border-color: #fff3bb;
+  box-shadow:
+    0 3px #c57632,
+    inset 0 2px #ffffec85,
+    0 4px 20px #ffb63821;
+}
+#wake :is(button[aria-pressed='true'], button[data-swim]:active) {
+  color: #06384a;
+  background: linear-gradient(#cbfff1, #68ede2);
+}
+#wakeBack,
+#wakeMap,
+#wakeHud,
+#wakeNote,
+#wakeIntro,
+#wakeEditor,
+#wakeDrawBar,
+#wakeRaceBar,
+#wakePads,
+#wakeKeys {
+  position: absolute;
+}
+#wakeBack {
+  left: var(--wpad);
+  top: var(--wtop);
+}
+#wakeMap {
+  top: var(--wtop);
+  right: max(var(--wpad), env(safe-area-inset-right));
+  width: var(--map);
+  height: var(--map);
+  border-radius: 50%;
+  border: 2px solid #fff4c2ad;
+  background: radial-gradient(#197386c7, #042849ce);
+  box-shadow:
+    inset 0 0 1em #53dbce8c,
+    0 3px 1rem #00234470;
+}
+#wakeHud,
+#wakeIntro,
+#wakeEditor,
+#wakeDrawBar,
+#wakeRaceBar,
+#wakePads,
+#wakeKeys {
+  display: none;
+}
+#wake[data-mode='menu'] #wakeIntro,
+#wake[data-mode='done'] #wakeIntro,
+#wake[data-mode='edit'] #wakeEditor,
+#wake:is([data-mode='race'], [data-mode='draw'], [data-mode='edit']) #wakeHud {
+  display: block;
+}
+#wake:is([data-mode='race'], [data-mode='draw']) #wakePads,
+#wake[data-mode='draw'] #wakeDrawBar,
+#wake[data-mode='race'] #wakeRaceBar {
+  display: grid;
+}
+#wakeHud {
+  top: calc(var(--wtop) + 3.5em);
+  left: var(--wpad);
+  line-height: 1.55;
+  max-width: calc(100vw - 2 * var(--wpad) - var(--map) - 6px);
+  background: #042342b8;
+  border: 1px solid #c9fcf944;
+  border-radius: 1.24em;
+  padding: 0.62em 1em;
+}
+#wakeStat,
+#wakeMetric,
+#wakeGuide {
+  display: block;
+}
+#wakeStat {
+  font:
+    850 1.21em var(--num),
+    var(--ui);
+  font-variant-numeric: tabular-nums;
+}
+#wakeMetric {
+  font-size: 0.87em;
+  color: #e2fffa;
+}
+#wakeGuide {
+  margin-top: 0.21em;
+  font-size: 0.9em;
+  font-weight: 700;
+  color: #ffdf92;
+}
+#wakeNote,
+#wakeIntro,
+#wakeEditor,
+#wakeKeys {
+  text-align: center;
+  left: 50%;
+  translate: -50% 0;
+  text-shadow: 0 2px 6px #021835d4;
+}
+#wakeNote:not(:empty) {
+  top: 24%;
+  max-width: 84vw;
+  width: max-content;
+  font-size: 1.12em;
+  font-weight: 800;
+  background: #062748d9;
+  color: #fff1ae;
+  border: 1px solid #ffecaca1;
+  border-radius: 1.1em;
+  padding: 0.46em 1.1em;
+  pointer-events: none;
+}
+#wakeIntro,
+#wakeEditor {
+  bottom: var(--wbot);
+  width: min(96vw, 29em);
+}
+.wakeKicker,
+.wakeActions,
+.wakeLinks,
+.wakeTrack {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7em;
+}
+.wakeKicker {
+  color: #cfedeb;
+  text-shadow: 0 1px 4px #001635;
+  font-size: 0.9em;
+  font-weight: 730;
+  letter-spacing: 0.15em;
+}
+.wakeKicker i {
+  width: 2.9em;
+  height: 1px;
+  background: linear-gradient(90deg, #fff0, #ffeeab);
+}
+.wakeKicker i:last-child {
+  transform: scaleX(-1);
+}
+#wakeTitle {
+  font:
+    900 2.65em/1.19 var(--num),
+    var(--ui);
+  color: #fff6dc;
+  letter-spacing: 0.08em;
+  margin: 0.1em auto;
+  text-shadow:
+    0 3px 0 #1e5776,
+    0 4px 16px #011439a8;
+}
+#wakeInfo {
+  font-weight: 630;
+  font-size: 0.96em;
+  line-height: 1.6;
+  white-space: pre-line;
+  margin: 0.4em 0 1em;
+}
+#wake .wakeActions button {
+  flex: 1;
+  border-radius: 1em;
+  min-height: 3.26em;
+}
+#wakeIntro .wakeActions {
+  margin: auto 0.38em;
+}
+#wakeIntro .wakeActions button {
+  font-size: 1.09em;
+  padding-inline: 0.4em;
+}
+#wake .wakeLinks {
+  margin-top: 0.45em;
+  gap: 0.2em;
+}
+#wake .wakeLinks button {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+  font-size: 0.89em;
+  color: #cef9f6;
+}
+.wakeLinks svg {
+  width: 1.17em;
+}
+#wakeDrawBar,
+#wakeRaceBar,
+#wakePads {
+  bottom: var(--wbot);
+  gap: 0.62em;
+  grid-template-rows: 1fr 1fr;
+}
+#wakeDrawBar,
+#wakeRaceBar {
+  left: var(--wpad);
+}
+#wakePads {
+  right: max(var(--wpad), env(safe-area-inset-right));
+}
+#wake [data-swim='fast'] {
+  grid-area: 1/2/3/3;
+  align-self: center;
+  border: 2px solid #9ef9eb;
+  background: linear-gradient(160deg, #0d9f9d, #04637b);
+  width: 4.66em;
+  aspect-ratio: 1;
+  flex-direction: column;
+  gap: 0;
+}
+#wake [data-swim='guide'] {
+  color: #bfffee;
+}
+#wake[data-mode='race'][data-flow='shell'] {
+  box-shadow: inset 0 0 3em #ffcd648c;
+}
+#wake[data-mode='race'][data-flow='jelly'] {
+  box-shadow: inset 0 0 3em #ff82ff9e;
+}
+#wakeStick {
+  position: absolute;
+  display: none;
+  width: 104px;
+  height: 104px;
+  border: 1.5px solid #acfff8ba;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #01274866;
+  pointer-events: none;
+}
+#wakeStick i {
+  position: absolute;
+  inset: 32%;
+  border-radius: 50%;
+  background: #e1fff7a8;
+  border: 2px solid #fff;
+}
+#wakeEditor {
+  padding: 1em;
+  background: linear-gradient(155deg, #06526be8, #061c3af2);
+  border: 1px solid #aaffef8c;
+  border-radius: 1.55em;
+  box-shadow: 0 6px 2em #00193073;
+}
+#wakeEditor .wakeActions {
+  margin: 0.75em 0 0.8em;
+  gap: 0.4em;
+}
+#wake #wakeEditor .wakeActions button {
+  font-size: 0.93em;
+  gap: 0.32em;
+  padding-inline: 0.73em;
+}
+#wake #wakeEditor #wakeErase {
+  flex: 0;
+}
+#wakeSave {
+  width: 100%;
+}
+#wake .wakeTrack button {
+  width: 40px;
+  height: 40px;
+  min-height: 0;
+  font-size: 24px;
+  padding: 0;
+}
+.wakeTrack div {
+  position: relative;
+  flex: 1;
+}
+#wakeIndex {
+  display: block;
+  width: 100%;
+  height: 40px;
+  accent-color: #fff4b2;
+  cursor: ew-resize;
+  margin: 0;
+  touch-action: none;
+}
+#wakeTicks {
+  position: absolute;
+  inset: auto 8px 5px;
+  pointer-events: none;
+}
+#wakeTicks i {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  translate: -50%;
+  border-radius: 50%;
+  background: #ff976e;
+}
+#wakeTicks [data-kind='2'] {
+  background: #ff97e3;
+}
+#wakeDialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(92vw, 24em);
+  background: linear-gradient(145deg, #0e6577, #032141);
+  color: #efffff;
+  padding: 1.4em;
+  border: 1px solid #90e6e4;
+  border-radius: 1.5em;
+}
+#wakeDialog::backdrop {
+  background: #00172d9c;
+  backdrop-filter: blur(4px);
+}
+#wakeDialog h3 {
+  margin: 0;
+}
+#wakeDialog p {
+  line-height: 1.57;
+  font-size: 0.94em;
+}
+#wakeLink {
+  width: 100%;
+  padding: 0.85em;
+  margin-bottom: 0.9em;
+  user-select: text;
+  -webkit-user-select: text;
+}
+@media (min-width: 950px) and (pointer: fine) {
+  #wake:is([data-mode='race'], [data-mode='draw']) #wakeKeys {
+    display: block;
+    bottom: var(--wbot);
+    font-weight: 600;
+  }
+}
+@media (max-width: 530px) {
+  body[data-view='wake'] #wake {
+    --wpad: 14px;
+    --map: clamp(92px, 29vw, 128px);
+  }
+  #wakeHud {
+    padding: 0.55em 0.82em;
+  }
+  #wakeStat {
+    font-size: 1.1em;
+  }
+  #wakeNote:not(:empty) {
+    top: 28%;
+    font-size: 1em;
+  }
+  #wakeEditor {
+    padding: 0.72em;
+  }
+}
+@media (max-width: 359px), (max-height: 710px) {
+  body[data-view='wake'] #wake {
+    font-size: 13px;
+    --wbot: max(10px, env(safe-area-inset-bottom));
+  }
+  #wakeTitle {
+    font-size: 2.25em;
+  }
+  #wakeInfo {
+    margin: 0.25em 0 0.68em;
+  }
+  #wakeEditor .wakeActions {
+    margin: 0.48em 0;
+  }
+}
+@media (max-height: 570px) and (orientation: landscape) {
+  body[data-view='wake'] #wake {
+    --map: clamp(78px, 25vh, 126px);
+    --wtop: max(10px, env(safe-area-inset-top));
+    --wpad: max(14px, env(safe-area-inset-left));
+  }
+  #wake #wakeIntro,
+  #wake #wakeEditor {
+    width: min(47vw, 27em);
+    left: auto;
+    right: max(16px, env(safe-area-inset-right));
+    translate: none;
+    background: #022542bd;
+    border-radius: 1.4em;
+    padding: 0.75em;
+  }
+  #wake[data-mode='edit'] #wakeMap,
+  #wake:is([data-mode='menu'], [data-mode='done']) #wakeMap {
+    right: auto;
+    left: var(--wpad);
+    top: auto;
+    bottom: var(--wbot);
+  }
+  #wakeIntro .wakeActions button,
+  #wake #wakeEditor .wakeActions button {
+    font-size: 1em;
+    padding-inline: 0.29em;
+  }
+  #wakeTitle {
+    font-size: 2em;
+  }
+  #wake .wakeLinks {
+    margin: 0;
+  }
+  #wake .wakeLinks button {
+    padding-inline: 0.52em;
+  }
+  #wakeNote:not(:empty) {
+    top: 12px;
+    font-size: 0.95em;
+    max-width: 47vw;
+  }
+  #wake #wakeHud {
+    font-size: 12px;
+    max-width: 39vw;
+  }
+}
+
+@media (min-height: 571px) and (orientation: landscape) {
+  body[data-view='wake'] #wake:is([data-mode='menu'], [data-mode='done']) {
+    background: linear-gradient(90deg, #001839de 0, #00253d94 31%, transparent 61%);
+  }
+  #wake #wakeIntro {
+    left: 4vw;
+    bottom: 50%;
+    translate: 0 50%;
+    width: min(43vw, 27em);
+  }
+  #wakeIntro .wakeActions button {
+    font-size: 1em;
+  }
+  #wake #wakeTitle {
+    font-size: 3.8em;
+    margin: 0.15em 0;
+  }
+  #wake #wakeInfo {
+    font-size: 1.03em;
+    margin-bottom: 1.5em;
+  }
+}
+
+#wake[data-mode='race'][data-flow='jelly'] [data-swim='down'] {
+  background: linear-gradient(140deg, #fb98d6, #ffdba1);
+  border-color: #fff7e7;
+  color: #572449;
+  box-shadow: 0 0 1.3em #ff97eb;
+}
+
 /* The panel stays clear of the model and the bottom camera controls. */
 #wardrobe .outfits {
   --w: clamp(320px, min(35vw, 60vh), 542px);
@@ -7736,6 +8241,60 @@ body[data-view='explore'] #lagoon {
 </section>
 <dialog id="cupChart" aria-labelledby="cupTitle"></dialog>
 <dialog id="crewPanel" aria-labelledby="crewTitle"></dialog>
+<section id="wake" class="layer" aria-label="月牙湾自制赛道">
+  <button id="wakeBack"><svg><use href="#return"/></svg><span>回旅舍</span></button>
+  <canvas id="wakeMap" width="308" height="308" aria-label="路线、洋流和当前位置"></canvas>
+  <div id="wakeHud">
+    <strong id="wakeStat"></strong>
+    <span id="wakeMetric"></span>
+    <span id="wakeGuide"></span>
+  </div>
+  <output id="wakeNote" aria-live="polite"></output>
+  <div id="wakeIntro">
+    <div class="wakeKicker"><i></i><span id="wakeKind"></span><i></i></div>
+    <h2 id="wakeTitle"></h2>
+    <p id="wakeInfo"></p>
+    <div class="wakeActions">
+      <button id="wakeDraw"><svg><use href="#tail"/></svg><span>用鱼尾画赛道</span></button>
+      <button id="wakeRace"><svg><use href="#flag"/></svg><span>挑战幻影</span></button>
+    </div>
+    <div class="wakeLinks">
+      <button id="wakeEdit"><svg><use href="#wave"/></svg>布置洋流</button>
+      <button id="wakeShare"><svg viewBox="0 0 24 24"><path d="m8 12 9-6m-9 6 9 6"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/></svg>复制挑战链接</button>
+    </div>
+  </div>
+  <div id="wakeStick"><i></i></div>
+  <div id="wakePads">
+    <button data-swim="up">↑ 上浮</button><button data-swim="fast"><svg><use href="#go"/></svg>冲刺</button><button data-swim="down">↓ 下潜</button>
+  </div>
+  <div id="wakeDrawBar">
+    <button id="wakeUndo"><svg><use href="#undo"/></svg>退一段</button>
+    <button id="wakeNext" class="honey">布置洋流 ›</button>
+  </div>
+  <div id="wakeRaceBar">
+    <button id="wakeReset"><svg><use href="#again"/></svg>重来</button>
+    <button data-swim="guide">按住领航</button>
+  </div>
+  <small id="wakeKeys"></small>
+  <div id="wakeEditor">
+    <div class="wakeTrack">
+      <button id="wakePrev" aria-label="前一个位置">‹</button>
+      <div><input type="range" min="1" aria-label="沿赛道选择洋流位置" id="wakeIndex"><span id="wakeTicks"></span></div>
+      <button id="wakeForward" aria-label="后一个位置">›</button>
+    </div>
+    <div class="wakeActions">
+      <button id="wakeShell"><svg><use href="#shellIcon"/></svg>贝壳加速</button>
+      <button id="wakeJelly"><svg viewBox="0 0 24 24" stroke="#ffcaef"><path d="M2 13a10 10 0 0 1 20 0Q12 17 2 13" fill="#ce86e2"/><path d="M6 16q-2 3 0 5m6-5q-2 4 0 6m6-6q-2 3 0 5"/></svg>水母上浮</button>
+      <button id="wakeErase">移除</button>
+    </div>
+    <button id="wakeSave" class="honey"><svg><use href="#check"/></svg>保存赛道</button>
+  </div>
+  <dialog id="wakeDialog">
+    <h3></h3><p></p>
+    <input id="wakeLink" readonly hidden aria-label="复制赛道链接">
+    <div class="wakeActions"><button id="wakeNo">取消</button><button id="wakeYes" class="honey">确定</button></div>
+  </dialog>
+</section>
 <section id="lagoon" class="layer" aria-label="海底自由探索">
   <div class="seaTop">
     <button id="diveExit"><svg><use href="#return"/></svg>主界面</button>
@@ -7930,6 +8489,7 @@ body[data-view='explore'] #lagoon {
        <button id="enterBuild"><svg><use href="#hammer"/></svg>建造</button>
        <button id="enterBag"><svg><use href="#boxIcon"/></svg>仓库</button>
        <button data-open="shop"><svg><use href="#shopIcon"/></svg>商城</button>
+       <button id="wakeOpen"><svg><use href="#wave"/></svg>画赛道</button>
        <button id="sail" class="coralAction"><svg><use href="#flag"/></svg>去竞速</button>
       </nav>
     </div>
@@ -8017,4 +8577,4 @@ body[data-view='explore'] #lagoon {
 </section>
 
 <div id="warning" role="alert" hidden></div>
-<script src="./tiderush-1798aa4248.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
+<script src="./tiderush-c85fbf03a0.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
