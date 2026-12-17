@@ -6703,23 +6703,6 @@ body[data-view='haven'] #warning {
   color: #ffe794;
   font-size: 0.94em;
 }
-#sonar .whaleMark {
-  background: #fff3af;
-  width: 1.2em;
-  border-radius: 100%;
-  height: 1.2em;
-  clip-path: none;
-  outline: 2px solid #207da3;
-  box-shadow: 0 0 0.6em #f1ffb1;
-  translate: -50% -50%;
-  color: #1284a6;
-  text-align: center;
-  font-style: normal;
-  line-height: 1.2;
-}
-#sonar .whaleMark[hidden] {
-  display: none;
-}
 body[data-view='explore'] #toolbar {
   display: none;
 }
@@ -6828,25 +6811,91 @@ body[data-view='explore'] #lagoon {
 #sonar {
   top: var(--top);
   right: var(--pad);
-  border-radius: 100%;
+  border-radius: 50%;
   width: var(--sonar-size);
-  overflow: hidden;
   aspect-ratio: 1;
-  border: 2px solid #ecffffba;
-  background:
-    radial-gradient(
-      circle,
-      #74f5e51f 28%,
-      #d1ffee62 29%,
-      transparent 30%,
-      transparent 58%,
-      #d1ffee62 59%,
-      transparent 60%
-    ),
-    linear-gradient(140deg, #054471dd, #117f83db);
-  box-shadow:
-    inset 0 0 0 5px #8af9f824,
-    0 6px 15px #00224450;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 0.3em 1em #00182d66;
+}
+#sonar svg {
+  width: 100%;
+  height: 100%;
+  stroke: none;
+  fill: none;
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+#sonar .chartWater {
+  z-index: -1;
+}
+#sonar .chartRoute path {
+  stroke: #ffe59a;
+  stroke-width: 1.6;
+  stroke-dasharray: 1 3.8;
+  filter: drop-shadow(0 0 1.5px #ffb149);
+}
+#lagoon #sonar button {
+  z-index: 1;
+  position: absolute;
+  width: 24%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  padding: 0;
+  min-height: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+#sonar button svg {
+  inset: 10%;
+  width: 80%;
+  height: 80%;
+  filter: drop-shadow(0 1px 1.45px #02223a);
+  transition:
+    opacity 0.23s,
+    scale 0.2s;
+}
+#sonar button[data-empty='true'] svg {
+  opacity: 0.48;
+  filter: saturate(0.25);
+}
+#sonar button[data-here='true'] svg {
+  scale: 1.07;
+  opacity: 1;
+  filter: drop-shadow(0 1px 1.4px #183453) drop-shadow(0 0 2px #ffce5c);
+}
+#sonar button[data-here='true']::before {
+  content: '';
+  position: absolute;
+  inset: -15%;
+  background: radial-gradient(#ffb754eb, #ffb34399 35%, transparent 67%);
+}
+#sonar .chartSwimmer {
+  position: absolute;
+  width: 14%;
+  aspect-ratio: 28 / 32;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 1px 2px #002744);
+}
+#sonar .whaleMark {
+  background: #fff3bd;
+  width: 13%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 0 0.52em #f1ffb1;
+  translate: -50% -50%;
+  color: #096188;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  font-weight: 820;
+  z-index: 2;
+  position: absolute;
+  pointer-events: none;
 }
 #lagoon #diveRecenter {
   position: absolute;
@@ -6859,47 +6908,11 @@ body[data-view='explore'] #lagoon {
 }
 #diveSight {
   position: absolute;
-  width: 42%;
-  height: 42%;
+  width: 52%;
+  height: 52%;
   pointer-events: none;
   clip-path: polygon(50% 50%, 26% 0, 74% 0);
-  background: linear-gradient(#84fff545, #9cfff9cc 50%);
-}
-#sonar:before {
-  content: 'N';
-  position: absolute;
-  left: 50%;
-  top: 0.1em;
-  translate: -50% 0;
-  font-size: 0.81em;
-  color: #fefff2;
-}
-#lagoon #sonar button {
-  position: absolute;
-  translate: -50% -50%;
-  background: var(--ink);
-  border: 1.5px solid #fff9dc;
-  color: #0b2648;
-  padding: 0;
-  min-height: 0;
-  border-radius: 100%;
-  width: 20%;
-  aspect-ratio: 1;
-  font-size: 0.9em;
-}
-#sonar button[data-empty='true'] {
-  opacity: 0.58;
-}
-#sonar button[data-here='true'] {
-  box-shadow: 0 0 0 0.27em #ffffff96;
-}
-#sonar i {
-  position: absolute;
-  clip-path: polygon(50% 0, 100% 100%, 50% 76%, 0 100%);
-  width: 0.88em;
-  height: 1.18em;
-  background: white;
-  pointer-events: none;
+  background: linear-gradient(#89ffff16, #7ffffabf 50%);
 }
 #lagoon #diveSpot {
   font-size: 0.94em;
@@ -8920,7 +8933,7 @@ body[data-view='wake'] #wake[data-focus] {
     <button id="diveHouse"><svg><use href="#homeicon"/></svg>回旅舍</button>
   </div>
   <div id="seaHeading"><b id="seaPlace"></b><small id="seaHint"></small></div>
-  <div id="sonar" aria-label="点选海域自动游近"></div>
+  <div id="sonar" role="group" aria-label="拾贝群礁海图，点地标领航"></div>
   <button id="diveRecenter" hidden title="镜头回正 (R)" aria-label="镜头回正"><svg><use href="#centerView"/></svg>回正</button>
   <button id="diveSpot" hidden></button>
   <button id="whaleGuide" hidden></button>
@@ -9197,4 +9210,4 @@ body[data-view='wake'] #wake[data-focus] {
 </section>
 
 <div id="warning" role="alert" hidden></div>
-<script src="./tiderush-fb4d696346.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
+<script src="./tiderush-daa7b1d974.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
