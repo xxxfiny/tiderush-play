@@ -6725,12 +6725,11 @@ body[data-view='explore'] #lagoon {
   min-height: 3em;
 }
 #lagoon
-  :is(.seaTop, #seaHeading, #sonar, #diveControls, #swimHelp, #diveNote, #diveSpot, #depthPads) {
+  :is(.seaTop, #seaHeading, #sonar, #diveControls, #swimHelp, #diveNote, #diveSpot, #diveBoost) {
   position: absolute;
 }
 .seaTop,
-#diveControls,
-#depthPads {
+#diveControls {
   display: flex;
   align-items: center;
   gap: 0.62em;
@@ -6930,19 +6929,20 @@ body[data-view='explore'] #lagoon {
   border: 0.42em solid transparent;
   border-top-color: #ffe790;
 }
-#depthPads {
+#lagoon #diveBoost {
   bottom: var(--bottom);
-  right: var(--pad);
-  display: grid;
-  grid-template-columns: auto auto;
-  gap: 0.52em;
-}
-#depthPads [data-swim='fast'] {
-  grid-area: 1/2/3/3;
-  width: 4.2em;
+  right: max(var(--pad), env(safe-area-inset-right));
+  width: 4.66em;
   aspect-ratio: 1;
-  background: #087a87;
-  border: 2px solid #95fff5;
+  flex-direction: column;
+  gap: 0;
+  border: 2px solid #9ef9eb;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #0d9f9d, #04637b);
+}
+#lagoon #diveBoost:active {
+  color: #06384a;
+  background: linear-gradient(#cbfff1, #68ede2);
 }
 #diveStick {
   display: none;
@@ -7721,13 +7721,20 @@ body[data-view='wake'] #wake:is([data-mode='menu'], [data-mode='done'], [data-mo
 /* Keep both grid tracks after the last star. A finger releasing Guide
    must never find Restart under it when the guide button disappears. */
 #wake[data-mode='visit'] #wakeRaceBar {
+  display: grid;
   grid-template-rows: repeat(2, 1fr);
 }
 #wake[data-mode='visit'] #wakeHud {
   display: block;
 }
-#wake[data-mode='visit'] :is(#wakePads, #wakeRaceBar) {
-  display: grid;
+#wake[data-mode='visit'] #wakePads {
+  display: flex;
+}
+#wake[data-mode='visit'] #wakePads :is([data-swim='up'], [data-swim='down']) {
+  display: none;
+}
+#wake[data-mode='visit'] [data-swim='fast'] {
+  border-radius: 50%;
 }
 @media (min-width: 950px) and (pointer: fine) {
   #wake[data-mode='visit'] #wakeKeys {
@@ -8132,6 +8139,9 @@ body[data-view='wake'] #wake[data-focus] {
 @media (max-width: 650px) {
   #wakePlay {
     bottom: calc(var(--wbot) + 7.3em);
+  }
+  #wakePlay:has(#wakeRest[hidden]):has(#wakePet[hidden]) {
+    bottom: calc(var(--wbot) + 0.8em);
   }
   #wake #wakePlay button {
     padding-inline: 1.04em;
@@ -8943,10 +8953,8 @@ body[data-view='wake'] #wake[data-focus] {
     <button id="diveBag"><svg><use href="#boxIcon"/></svg><span></span></button>
   </div>
   <div id="diveStick"><i></i></div>
-  <div id="depthPads">
-    <button data-swim="up">↑ 上浮</button><button data-swim="fast">冲刺</button><button data-swim="down">↓ 下潜</button>
-  </div>
-  <small id="swimHelp">WASD 游动 · 空格上浮 · C 下潜 · Shift 冲刺 · 右侧拖动看四周 · R 回正</small>
+  <button id="diveBoost" data-swim="fast"><svg><use href="#go"/></svg>冲刺</button>
+  <small id="swimHelp">WASD 游动 · 右侧拖动环视和升降 · R 回正 · 空格上浮 · C 下潜 · Shift 冲刺</small>
 </section>
 <dialog id="nightChart" aria-labelledby="nightTitle">
   <div class="nightBanner">
@@ -9210,4 +9218,4 @@ body[data-view='wake'] #wake[data-focus] {
 </section>
 
 <div id="warning" role="alert" hidden></div>
-<script src="./tiderush-daa7b1d974.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
+<script src="./tiderush-d2df63878e.js" onerror="document.getElementById('loadLabel').textContent='请刷新重试'"></script></body></html>
